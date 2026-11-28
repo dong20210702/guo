@@ -420,10 +420,26 @@ def simplify_release(raw: dict | None, baseline_tag: str | None) -> dict | None:
         "published_at": raw.get("published_at") or raw.get("created_at") or "",
         "is_new": is_new,
         "assets": assets,
-        # 以下两项只在内存里用于关键词与报告，落盘前会剥掉
+        # 以下三项只在内存里用于关键词与报告，落盘前会剥掉
+        # （_body 会先截一段转存成 body，供 App 的活动流卡片显示）
         "_body": raw.get("body") or "",
         "_name": raw.get("name") or "",
+        "_html_url": raw.get("html_url") or "",
     }
+
+
+def truncate_notes(text: str, limit: int = 600) -> str:
+    """Release 正文只留开头一段。
+
+    卡片上最多显示四五行，而有的仓库 notes 上万字 —— 全量塞进 data.json
+    会让文件从 130KB 涨到 1MB 以上，弱网下等于把 App 刷新的成功率砍掉。
+    """
+    t = (text or "").strip()
+    if not t:
+        return ""
+    if len(t) <= limit:
+        return t
+    return t[:limit].rstrip() + "…"
 
 
 # ---------------------------------------------------------------- 状态机
@@ -574,10 +590,18 @@ def scan_repo(
     # --- 7) 边沿触发：只认「本轮新增」的动静
     alerts = decide_alerts(record, prev_repo, latest, book, cfg, now)
 
-    # 落盘前剥掉内部字段
+    # 落盘前剥掉内部字段。但正文要先截一段留下来 —— App 首页「有新版」是
+    # GitHub 探索页那种活动流，卡片上要显示 release notes 的前几行。
+    # 全量存会让 data.json 膨胀好几倍（有的仓库 notes 上万字），只留开头。
     if latest:
+        latest["body"] = truncate_notes(latest["_body"])
+        latest["html_url"] = latest.get("_html_url") or (
+            f"https://github.com/{record['full_name']}/releases/tag/{latest['tag']}"
+            if latest.get("tag") else ""
+        )
         latest.pop("_body", None)
         latest.pop("_name", None)
+        latest.pop("_html_url", None)
     record.pop("archived", None)
     return record, alerts
 
@@ -777,6 +801,41 @@ def _admission_reason(
 
 
 # ---------------------------------------------------------------- 报告
+
+
+def build_release_events(records: list[dict], limit: int = 40) -> list[dict]:
+    """把每个仓库的最新 Release 摊平成一条活动流，供 App 首页「有新版」渲染。
+
+    形状抄的是 GitHub 探索页：谁在什么时候发了哪个版本、notes 说了什么。
+    排序依据必须是 published_at 而不是 pushed_at —— 推代码不等于发版，
+    混在一起就变成「提交流」了，那个首页已经有。
+
+    只保留当前能拉到的「最新一个」版本，不做历史回溯：App 那边是按
+    时间倒序刷一遍，用户真正关心的是「最近谁发了新版」。
+    """
+    events: list[dict] = []
+    for r in records:
+        rel = r.get("latest_release") or {}
+        tag = rel.get("tag") or ""
+        if not tag or r.get("error"):
+            continue
+        full = r.get("full_name") or ""
+        owner = r.get("owner") or (full.split("/")[0] if "/" in full else "")
+        events.append(
+            {
+                "full_name": full,
+                "owner": owner,
+                "avatar": f"https://github.com/{owner}.png?size=96" if owner else "",
+                "tag": tag,
+                "published_at": rel.get("published_at") or "",
+                "body": rel.get("body") or "",
+                "html_url": rel.get("html_url")
+                or f"https://github.com/{full}/releases/tag/{tag}",
+                "is_new": bool(rel.get("is_new")),
+            }
+        )
+    events.sort(key=lambda e: e["published_at"] or "", reverse=True)
+    return events[:limit]
 
 
 def build_report(data: dict) -> str:
@@ -1165,6 +1224,7 @@ def run(args: argparse.Namespace) -> int:
         "schema_version": SCHEMA_VERSION,
         "stats": stats,
         "repos": records,
+        "releases": build_release_events(records),
         "rejected": rejected,
     }
     # _notes 只在生成报告时用，落盘前剔除
