@@ -1,16 +1,26 @@
-# 源追踪日报 · 2026-11-28 16:14
+# 源追踪日报 · 2026-11-28 16:35
 
-> 数据截至 2026-11-28 16:14（北京时间）｜ 29 个仓库 · 0 个有新 Release
+> 数据截至 2026-11-28 16:35（北京时间）｜ 32 个仓库 · 0 个有新 Release
+
+> ⚠️ 自动收录 3 个新仓库
 
 ## 🔴 需要立刻看（P0 命中 / 复活）
 
 ### chengxue-official/hongguoA  ★2  JavaScript
-- 11-28 15:55 更新 · 最近提交：`release: v2.3.2 (181)`
+- 11-28 16:34 更新 · 最近提交：`revert(release): 线上退回 2.3.0 (179)`
 - 🎯 命中：`取流`
 - 能力相关：`下载` `断点续传`
 - 去看：https://github.com/chengxue-official/hongguoA/commits
 
-### N3urda/hongguoTV  ★1886  Kotlin
+### smgcd/qiyuan-reader  ★0  Swift
+- 11-28 15:51 更新 · 最近提交：`Merge branch 'fix/comic-drama-layout-2026-11-28' — v0.50.2 漫画整页排版 + 短…`
+- 最新版本：`v0.50.2` · 11-28 15:52
+- 🎯 命中：`cenc` `解密`
+- 能力相关：`下载` `缓存` `选集` `sign` `sig`
+- 去看：https://github.com/smgcd/qiyuan-reader/commits
+- 产物：https://github.com/smgcd/qiyuan-reader/releases
+
+### N3urda/hongguoTV  ★1887  Kotlin
 - 11-28 13:58 更新 · 最近提交：`fix(playback): consolidate decoder and audio recovery for 0.16.21 (#1…`
 - 最新版本：`kotlin-v0.16.21` · 11-28 14:09
 - 🎯 命中：`medusa`
@@ -26,7 +36,7 @@
 - 去看：https://github.com/kid941005/hongguo-web/commits
 - 产物：https://github.com/kid941005/hongguo-web/releases
 
-### waligoraamodio288-rgb/hongguo-desktop-releases  ★6565  RELEASE_ONLY
+### waligoraamodio288-rgb/hongguo-desktop-releases  ★6567  RELEASE_ONLY
 - 最近推送：11-27 20:52
 - 最新版本：`v1.0.152` · 11-27 15:03
 - 🎯 命中：`cenc`
@@ -34,7 +44,7 @@
 - 去看：https://github.com/waligoraamodio288-rgb/hongguo-desktop-releases/commits
 - 产物：https://github.com/waligoraamodio288-rgb/hongguo-desktop-releases/releases
 
-### jackotom/hongguo-drama  ★2909  JavaScript
+### jackotom/hongguo-drama  ★2910  JavaScript
 - 11-27 12:50 更新 · 最近提交：`docs: 仅保留 8.5 版本说明`
 - 最新版本：`v8.5` · 11-27 02:13
 - 🎯 命中：`v1_` `video_detail`
@@ -64,13 +74,15 @@
 
 ## ⚪ 其余动态
 
-- 16:09 · [lingxiaoyiyu-hub/hongguo-duanju-download](https://github.com/lingxiaoyiyu-hub/hongguo-duanju-download) · 9★ · RELEASE_ONLY
-- 16:04 · [Ruizoy/hongguo-open-player](https://github.com/Ruizoy/hongguo-open-player) · 0★ · JavaScript · 最近：`1.1.0: global update banner (home-visible) + last-update-re…`
-- 15:46 · [zhaotoday/awesome-ai-video](https://github.com/zhaotoday/awesome-ai-video) · 68★ · RELEASE_ONLY
+- 16:34 · [richard3153/drama-studio](https://github.com/richard3153/drama-studio) · 1★ · Python · 最近：`fix(sfx): 全程序 bug 审查修复——四轨混音链路/原子写/配置冲值/UI 可操作性 (#108)`
+- 16:27 · [Ruizoy/hongguo-open-player](https://github.com/Ruizoy/hongguo-open-player) · 0★ · JavaScript · 最近：`1.1.2: pickUpdatePackage + patch flow tests`
+- 16:21 · [zhaotoday/awesome-ai-video](https://github.com/zhaotoday/awesome-ai-video) · 68★ · RELEASE_ONLY
+- 16:20 · [lingxiaoyiyu-hub/hongguo-duanju-download](https://github.com/lingxiaoyiyu-hub/hongguo-duanju-download) · 9★ · RELEASE_ONLY
+- 16:16 · [gm3087/sf-151-dydj-prod](https://github.com/gm3087/sf-151-dydj-prod) · 0★ · RELEASE_ONLY
 - 15:46 · [xycvip/HongGuoAPI](https://github.com/xycvip/HongGuoAPI) · 0★ · RELEASE_ONLY
-- 15:41 · [xuliang2024/minitv](https://github.com/xuliang2024/minitv) · 473★ · Python · 最近：`docs(readme): 更换商务咨询微信二维码`
+- 15:41 · [xuliang2024/minitv](https://github.com/xuliang2024/minitv) · 477★ · Python · 最近：`docs(readme): 更换商务咨询微信二维码`
 - 14:52 · [jiabenguiyin/hongguo-watch](https://github.com/jiabenguiyin/hongguo-watch) · 4★ · Kotlin · 最近：`发布 v0.5.9（versionCode 56）`
-- 14:46 · [margbug01/MyDouyin](https://github.com/margbug01/MyDouyin) · 63★ · Go · 最近：`版本 0.2.39：合并重复弹幕（次数升温胶囊）与本地屏蔽词`
+- 14:46 · [margbug01/MyDouyin](https://github.com/margbug01/MyDouyin) · 65★ · Go · 最近：`版本 0.2.39：合并重复弹幕（次数升温胶囊）与本地屏蔽词`
 - 14:25 · [xycvip/HongGuoTV](https://github.com/xycvip/HongGuoTV) · 15★ · Kotlin · 最近：`更新测试版 0.0.118 下载信息并递增版本号至 0.0.119`
 - 13:45 · [LiuWQ0809/hongguo-android](https://github.com/LiuWQ0809/hongguo-android) · 2★ · JavaScript · 最近：`接入同会话的安卓原生完整目录补取`
 - 13:44 · [AaronHsuu/hongguo-radar-cloud](https://github.com/AaronHsuu/hongguo-radar-cloud) · 1★ · Python · 最近：`更新红果榜单快照`
@@ -78,7 +90,7 @@
 - 12:57 · [wp995638a/hongguo-monitor](https://github.com/wp995638a/hongguo-monitor) · 0★ · Python · 最近：`chore: update generated monitoring data`
 - 12:43 · [never88gone/THLRedGuo](https://github.com/never88gone/THLRedGuo) · 245★ · Dart · 最近：`fix(macos): 修复 DMG 误用 App Store 签名与未展开权限导致的无法打开问题`
 - 12:42 · [pan8664716/HGTV](https://github.com/pan8664716/HGTV) · 1243★ · RELEASE_ONLY
-- 10:00 · [aston314/hongguo-tv-releases](https://github.com/aston314/hongguo-tv-releases) · 1643★ · JavaScript · 最近：`Document macOS and Windows desktop downloads`
+- 10:00 · [aston314/hongguo-tv-releases](https://github.com/aston314/hongguo-tv-releases) · 1644★ · JavaScript · 最近：`Document macOS and Windows desktop downloads`
 - 00:40 · [Xanerix/guoapp](https://github.com/Xanerix/guoapp) · 2378★ · Dart · 最近：`feat(player): 统一桌面播放器双键位与鼠标控制并改名为「控制」分组（#258）`
 - 11-27 23:00 · [jackherex/duanjuzhijia-down-phone](https://github.com/jackherex/duanjuzhijia-down-phone) · 266★ · RELEASE_ONLY
 
@@ -86,7 +98,7 @@
 
 全部仓库可访问。
 
-<details><summary>本轮被拒绝的新候选（18）</summary>
+<details><summary>本轮被拒绝的新候选（21）</summary>
 
 - `arsham6ix/decryptune` — 名称/描述未命中主题词，也未命中 P0
 - `azot-labs/shifro` — 名称/描述未命中主题词，也未命中 P0
@@ -106,5 +118,8 @@
 - `22JeanSim/fqnovel-deploy` — 超过 90 天无推送（212 天）
 - `autobcb/fqnovel-unidbg` — 超过 90 天无推送（310 天）
 - `changzhaoCZ/fqnovel-adrules` — 超过 90 天无推送（349 天）
+- `ch6vip/novel-sound` — 超出单轮上限 3 个
+- `yihuandeps/aigc-agent` — 超出单轮上限 3 个
+- `osdodo/ai-drama-studio` — 超出单轮上限 3 个
 
 </details>
