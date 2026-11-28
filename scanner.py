@@ -428,7 +428,7 @@ def simplify_release(raw: dict | None, baseline_tag: str | None) -> dict | None:
     }
 
 
-def truncate_notes(text: str, limit: int = 600) -> str:
+def truncate_notes(text: str, limit: int = 320) -> str:
     """Release 正文只留开头一段。
 
     卡片上最多显示四五行，而有的仓库 notes 上万字 —— 全量塞进 data.json
@@ -803,7 +803,7 @@ def _admission_reason(
 # ---------------------------------------------------------------- 报告
 
 
-def build_release_events(records: list[dict], limit: int = 40) -> list[dict]:
+def build_release_events(records: list[dict], limit: int = 24) -> list[dict]:
     """把每个仓库的最新 Release 摊平成一条活动流，供 App 首页「有新版」渲染。
 
     形状抄的是 GitHub 探索页：谁在什么时候发了哪个版本、notes 说了什么。
@@ -823,6 +823,8 @@ def build_release_events(records: list[dict], limit: int = 40) -> list[dict]:
         owner = r.get("owner") or (full.split("/")[0] if "/" in full else "")
         events.append(
             {
+                # App 点击卡片要跳详情页，而详情页按 databaseId 索引
+                "id": r.get("id") or 0,
                 "full_name": full,
                 "owner": owner,
                 "avatar": f"https://github.com/{owner}.png?size=96" if owner else "",
