@@ -112,11 +112,18 @@ def load_json(path: Path) -> dict | None:
         return None
 
 
-def write_json_atomic(path: Path, payload: Any) -> None:
-    """原子写：先写 .tmp 再 os.replace。中途崩溃不会留下半截文件。"""
+def write_json_atomic(path: Path, payload: Any, compact: bool = False) -> None:
+    """原子写：先写 .tmp 再 os.replace。中途崩溃不会留下半截文件。
+
+    compact=True 时不缩进 —— 精简快照是给弱网 App 下载的，缩进带来的空格
+    能占到三成体积，没必要为「人看着舒服」牺牲传输时间。
+    """
     tmp = path.with_suffix(path.suffix + ".tmp")
     with tmp.open("w", encoding="utf-8", newline="\n") as f:
-        json.dump(payload, f, ensure_ascii=False, indent=2)
+        if compact:
+            json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
+        else:
+            json.dump(payload, f, ensure_ascii=False, indent=2)
         f.write("\n")
         f.flush()
         os.fsync(f.fileno())
@@ -840,6 +847,68 @@ def build_release_events(records: list[dict], limit: int = 24) -> list[dict]:
     return events[:limit]
 
 
+def build_lite(data: dict) -> dict:
+    """精简快照：只留 App 列表 / 徽章 / 发布事件要用的字段。
+
+    为什么要单独一份：全量 data.json 已到 170KB，而 GitHub raw 和 jsDelivr
+    **都不返回 gzip**（实测没有 content-encoding），也就是要原样传 170KB。
+    用户实测链路 0.8~1.7 K/s，那是三分多钟 —— 超时怎么调都不可能成功。
+
+    精简版只砍量、不改语义：commits 从 10 条降到 2 条、message 截 60 字；
+    releases 从 24 条降到 8 条、body 截 120 字。全量里这些都还在，
+    详情页需要更多内容时再拉 data.json。
+    """
+    repos = []
+    for r in data.get("repos") or []:
+        rel = r.get("latest_release") or {}
+        repos.append(
+            {
+                "id": r.get("id") or 0,
+                "full_name": r.get("full_name") or "",
+                "description": r.get("description"),
+                "stars": r.get("stars") or 0,
+                "language": r.get("language"),
+                "pushed_at": r.get("pushed_at"),
+                "gap_days": r.get("gap_days"),
+                "state": r.get("state") or "ACTIVE",
+                "latest_release": (
+                    {
+                        "tag": rel.get("tag"),
+                        "published_at": rel.get("published_at"),
+                        "is_new": bool(rel.get("is_new")),
+                    }
+                    if rel.get("tag")
+                    else None
+                ),
+                "commits": [
+                    {
+                        "sha": c.get("sha") or "",
+                        "message": (c.get("message") or "")[:60],
+                        "date": c.get("date"),
+                    }
+                    for c in (r.get("commits") or [])[:2]
+                ],
+                "hits": r.get("hits") or {},
+                "error": r.get("error"),
+                "renamed_from": r.get("renamed_from"),
+            }
+        )
+
+    releases = []
+    for e in (data.get("releases") or [])[:8]:
+        item = dict(e)
+        item["body"] = (e.get("body") or "")[:120]
+        releases.append(item)
+
+    return {
+        "schema_version": data.get("schema_version", SCHEMA_VERSION),
+        "generated_at": data.get("generated_at"),
+        "stats": data.get("stats") or {},
+        "repos": repos,
+        "releases": releases,
+    }
+
+
 def build_report(data: dict) -> str:
     """0 次请求。按「P0 → 新 Release → 其余 → 失联」四档生成人读日报。
 
@@ -1090,6 +1159,7 @@ def run(args: argparse.Namespace) -> int:
     root = Path(args.root).resolve()
     config_path = Path(args.config).resolve() if args.config else root / "config.json"
     data_path = root / "data.json"
+    lite_path = root / "data-lite.json"
     report_path = root / "REPORT.md"
     state_path = root / "scan_state.json"
 
@@ -1261,6 +1331,7 @@ def run(args: argparse.Namespace) -> int:
 
     # ---- 落盘（原子写）
     write_json_atomic(data_path, data)
+    write_json_atomic(lite_path, build_lite(data), compact=True)
     write_text_atomic(report_path, report)
     if renamed or discovered:
         write_json_atomic(config_path, cfg)

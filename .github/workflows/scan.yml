@@ -50,7 +50,7 @@ jobs:
           set -eu
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in data.json REPORT.md config.json scan_state.json; do
+          for f in data.json data-lite.json REPORT.md config.json scan_state.json; do
             if [ -f "$f" ]; then git add "$f"; fi
           done
           if git diff --cached --quiet; then
