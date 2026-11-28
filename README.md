@@ -120,6 +120,11 @@ if prev_gap >= 21d and now_pushed < 24h and pushed_at != last_notified_pushed_at
 4. 单轮最多新增 3 个
 
 不合格的写进 `data.json` 的 `rejected` 数组并附原因——不静默消失，方便回头调规则。
+失联仓库（404）也会进 `rejected`，这样「配置里塞错名字」和「仓库真没了」都能在报告里看到。
+
+> ⚠️ **总量闸门**：每轮 3 个 × 9 轮/天 = 27 个/天，不设上限会无限膨胀，
+> 而每个仓库每轮要吃 2~3 次 core 请求。`config.json` 的 `admission.max_total`（当前 60）
+> 到顶后自动停止收录，想继续扩就调大它。实测首轮就收录了 3 个，第二轮又是 3 个。
 
 ## data.json 字段
 
@@ -186,12 +191,28 @@ pip install -r requirements.txt
 # dry-run：不写文件、不推送、不推进状态，只报「扫了多少 / 命中多少 / 会推几条」
 GITHUB_TOKEN=ghp_xxx python scanner.py --dry-run
 
+# 幂等/排障：跳过增量发现（发现阶段每轮都会补新候选，天然不可复现）
+GITHUB_TOKEN=ghp_xxx python scanner.py --no-discover
+
 # 真跑（会覆盖 data.json / REPORT.md / scan_state.json）
 GITHUB_TOKEN=ghp_xxx NTFY_TOPIC=hg-xxx python scanner.py
 ```
 
 本地真跑记得 `git checkout -- data.json REPORT.md scan_state.json` 收回，
 免得把本地时间戳的版本提交上去。
+
+## 幂等性实测结论
+
+连续两次 run 的 `data.json` 只有三类差异，都不是逻辑抖动：
+
+| 字段 | 差异原因 |
+|---|---|
+| `generated_at` | 每轮必然不同（验收时排除） |
+| `download_count` | 外部真实变化——几十秒内确实有人在下载 |
+| `stars` | 同上，有人点星 |
+| `gap_days` | 时间漂移，已从 2 位精度降到 1 位把窗口缩 10 倍 |
+
+排除这三类后两次 run 逐字节相同，说明没有随机字段、没有时间抖动。
 
 ## 容错
 
