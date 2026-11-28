@@ -1,10 +1,18 @@
-# 源追踪日报 · 2026-11-28 14:55
+# 源追踪日报 · 2026-11-28 15:01
 
-> 数据截至 2026-11-28 14:55（北京时间）｜ 20 个仓库 · 0 个有新 Release
+> 数据截至 2026-11-28 15:01（北京时间）｜ 23 个仓库 · 0 个有新 Release
 
 > ⚠️ 自动收录 3 个新仓库
 
 ## 🔴 需要立刻看（P0 命中 / 复活）
+
+### jiabenguiyin/hongguo-watch  ★4  Kotlin
+- 11-28 14:51 更新 · 最近提交：`发布 v0.5.9（versionCode 56）`
+- 最新版本：`v0.5.9` · 11-28 14:52
+- 🎯 命中：`签名`
+- 能力相关：`下载` `缓存`
+- 去看：https://github.com/jiabenguiyin/hongguo-watch/commits
+- 产物：https://github.com/jiabenguiyin/hongguo-watch/releases
 
 ### xycvip/HongGuoTV  ★15  Kotlin
 - 11-28 14:24 更新 · 最近提交：`更新测试版 0.0.118 下载信息并递增版本号至 0.0.119`
@@ -67,13 +75,20 @@
 - 去看：https://github.com/waligoraamodio288-rgb/hongguo-desktop-releases/commits
 - 产物：https://github.com/waligoraamodio288-rgb/hongguo-desktop-releases/releases
 
-### jackotom/hongguo-drama  ★2905  JavaScript
+### jackotom/hongguo-drama  ★2906  JavaScript
 - 11-27 12:50 更新 · 最近提交：`docs: 仅保留 8.5 版本说明`
 - 最新版本：`v8.5` · 11-27 02:13
 - 🎯 命中：`v1_` `video_detail` `签名`
 - 能力相关：`dlna` `下载`
 - 去看：https://github.com/jackotom/hongguo-drama/commits
 - 产物：https://github.com/jackotom/hongguo-drama/releases
+
+### m314dev/m314dl  ★52  Go
+- 11-27 05:52 更新 · 最近提交：`mux: when ffmpeg stops on a damaged frame, mux again dropping the cor…`
+- 最新版本：`v0.3.20` · 11-27 08:06
+- 🎯 命中：`sign` `sig`
+- 去看：https://github.com/m314dev/m314dl/commits
+- 产物：https://github.com/m314dev/m314dl/releases
 
 ### qq294716498/HongguoTV-Phone-TV-NoAds  ★102  Dart
 - 11-24 21:56 更新 · 最近提交：`docs: 下载入口更新到 0.1.60（修复不能播放）`
@@ -102,14 +117,12 @@
 
 全部仓库可访问。
 
-<details><summary>本轮被拒绝的新候选（28）</summary>
+<details><summary>本轮被拒绝的新候选（18）</summary>
 
-- `m314dev/m314dl` — 超出单轮上限 3 个
 - `arsham6ix/decryptune` — 名称/描述未命中主题词，也未命中 P0
 - `azot-labs/shifro` — 名称/描述未命中主题词，也未命中 P0
 - `frodobots-org/robocap-decryption-sdk` — 超过 90 天无推送（98 天）
 - `Hugoved/pydecrypt` — 超过 90 天无推送（134 天）
-- `Kopuz-org/cdm-host` — 超出单轮上限 3 个
 - `outhud/dashpipe` — 超过 90 天无推送（162 天）
 - `czkwg8/webmdec` — 超过 90 天无推送（189 天）
 - `Cr3zy-dev/CEncrypt` — 超过 90 天无推送（547 天）
@@ -124,13 +137,5 @@
 - `22JeanSim/fqnovel-deploy` — 超过 90 天无推送（212 天）
 - `autobcb/fqnovel-unidbg` — 超过 90 天无推送（310 天）
 - `changzhaoCZ/fqnovel-adrules` — 超过 90 天无推送（349 天）
-- `realen000/realen000-resources-02` — 超出单轮上限 3 个
-- `mengangs/RubyReel` — 超出单轮上限 3 个
-- `scobgish/scobgish-resources-02` — 超出单轮上限 3 个
-- `pencil102411-cell/shanggu-film-pipeline-fqllg` — 超出单轮上限 3 个
-- `rdfiyt/xiaobang-duanju` — 超出单轮上限 3 个
-- `efarsoft/DramaClip` — 超出单轮上限 3 个
-- `richard3153/drama-studio` — 超出单轮上限 3 个
-- `cooklep/cooklep-resources-02` — 超出单轮上限 3 个
 
 </details>
