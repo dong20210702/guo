@@ -1,0 +1,121 @@
+{
+  "schema_version": 2,
+  "_comment": "seed_repos 人工维护；discovered_repos 由 scanner.py 自动追加，想清空自动发现直接置空数组即可。keywords 改这里即可生效，无需改代码。",
+  "seed_repos": [
+    "Xanerix/guoapp",
+    "never88gone/THLRedGuo",
+    "N3urda/hongguoTV",
+    "qq294716498/HongguoTV-Phone-TV-NoAds",
+    "Erlmo/shortplay",
+    "pan8664716/HGTV",
+    "jackherex/duanjuzhijia-down-phone",
+    "jackotom/hongguo-drama",
+    "waligoraamodio288-rgb/hongguo-desktop-releases",
+    "aston314/hongguo-tv-releases",
+    "kiroswu/hongguo-shortdramabox"
+  ],
+  "discovered_repos": [
+    "Ruizoy/hongguo-open-player",
+    "xycvip/HongGuoTV",
+    "LiuWQ0809/hongguo-android",
+    "AaronHsuu/hongguo-radar-cloud",
+    "margbug01/MyDouyin",
+    "meimingqi222/openhongguo-web",
+    "wp995638a/hongguo-monitor",
+    "chengxue-official/hongguoA",
+    "kid941005/hongguo-web"
+  ],
+  "keywords": {
+    "P0": [
+      "cenc",
+      "widevine",
+      "drm",
+      "mp4decrypt",
+      "shaka",
+      "pssh",
+      "kid",
+      "key_id",
+      "v1_",
+      "video_model",
+      "video_detail",
+      "medusa",
+      "klink_egdi",
+      "bookapi",
+      "directory",
+      "100001",
+      "sign",
+      "sig",
+      "x-bogus",
+      "ttwid",
+      "签名",
+      "解密",
+      "取流",
+      "接口变更"
+    ],
+    "P1": [
+      "1080p",
+      "4k",
+      "hdr",
+      "倍速",
+      "投屏",
+      "dlna",
+      "下载",
+      "预读",
+      "缓存",
+      "免广告",
+      "断点续传",
+      "字幕",
+      "选集",
+      "连播"
+    ],
+    "P2": [
+      "apk",
+      "arm64",
+      "v7a",
+      "x86",
+      "portable",
+      "免安装",
+      "绿色版"
+    ]
+  },
+  "search": {
+    "_comment": "tier_a 每轮跑；tier_b 每 tier_b_every_n_runs 轮跑一次（按 run_index % n == 1 触发）。tier_c（cenc in:name,description）禁止单独使用，实测 1371 条绝大多数无关。",
+    "tier_a": [
+      "hongguo in:name,description",
+      "cenc decrypt",
+      "fqnovel in:name,description"
+    ],
+    "tier_b": [
+      "短剧 in:name,description"
+    ],
+    "per_page": 10,
+    "tier_b_every_n_runs": 3
+  },
+  "thresholds": {
+    "_comment": "revived_gap_days 用 21 而不是 60：这批仓库极度活跃，60 天等于永久失效。",
+    "revived_gap_days": 21,
+    "active_days": 21,
+    "release_gap_days": 7
+  },
+  "admission": {
+    "max_new_per_run": 3,
+    "max_total": 60,
+    "max_pushed_age_days": 90,
+    "name_keywords": [
+      "hongguo",
+      "guoapp",
+      "短剧",
+      "drama"
+    ]
+  },
+  "request": {
+    "commits_per_page": 20,
+    "releases_per_page": 3,
+    "serialize_above": 50,
+    "per_repo_sleep_sec": 0.2
+  },
+  "ntfy": {
+    "server": "https://ntfy.sh",
+    "topic_env": "NTFY_TOPIC"
+  }
+}
