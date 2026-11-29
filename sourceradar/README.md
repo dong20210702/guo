@@ -167,6 +167,20 @@ v1.0.7 之后取数正常了，但详情页「资源与下载」还是恒显示�
 | 诊断 / 额度 / 订阅管理（从设置进） | 回到设置，而不是跳首页 |
 | 首页 | 弹「要退出 SourceRadar 吗？」确认框（同 Media Vault：`手误点错` / `确认退出`） |
 
+### 扫库定时错峰与数据新鲜度提示（v1.0.13）
+
+- guo 的 `scan.yml` cron 从整点 `0 0-16/2` 改到 `:17`（`17 0-16/2 * * *`）。
+  GitHub Actions 的 `schedule` 在整点高峰会静默丢弃触发——2026-11-29 实测
+  16/18/20/22 点全部没跑，只有 14 点那次成功。错峰分钟能显著降低被丢弃的概率。
+- 首页「现在显示的是 HH:mm 的抓包数据」超过 6 小时会变红并给出说明，
+  避免把「上游定时任务没跑」误读成「App 没联网」；可去网络诊断看取数轨迹确认。
+- 顺带修掉误收的三类无关仓库：扫描侧 `admission.exclude_keywords` 直接拒收
+  Xposed 改包助手 / AI 视频生成 / 资源索引（优先级高于 `name_keywords` 和 P0），
+  App 侧 `RelevanceFilter` 同步兜底，历史快照里已带上的也会立刻消失。
+  2026-11-29 清退 `Daniaode/hongguo-module`、`zhaotoday/awesome-ai-video`、
+  `richard3153/drama-studio`：它们只是描述里带了「短剧/hongguo/drama」泛词，
+  实际不碰取流解密。
+
 ### R8 混淆与映射表归档（v1.0.12）
 
 release 包启用与 Media Vault 同款的 R8 全套：`minifyEnabled` + `shrinkResources`，

@@ -259,7 +259,9 @@ fun HomeScreen(
                 Text(
                     text = "现在显示的是 ${formatTime(state.dataAsOf)} 的抓包数据",
                     fontSize = 12.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = if (dataStaleHours(state.dataAsOf) >= STALE_DATA_HOURS)
+                        MaterialTheme.colorScheme.error
+                    else MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Spacer(Modifier.width(6.dp))
                 Text(
@@ -269,6 +271,20 @@ fun HomeScreen(
                     fontSize = 12.sp,
                     color = if (state.newRepoCount > 0) MaterialTheme.colorScheme.primary
                     else MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+
+            // 扫库是每 2 小时一轮（cron 08:17/10:17/…），快照却迟迟不更新时
+            // 必须让用户一眼看出来，否则「数据截至 14:01」会被当成 App 没联网。
+            // 阈值 6 小时 = 允许漏 2 轮（GitHub Actions 整点会静默丢弃），再久就是异常。
+            if (dataStaleHours(state.dataAsOf) >= STALE_DATA_HOURS) {
+                Text(
+                    text = "⚠ 抓库数据已超过 ${dataStaleHours(state.dataAsOf)} 小时未更新，" +
+                        "可能是上游定时任务未运行；下拉刷新只会重取同一份快照。" +
+                        "可到「网络诊断」查看取数轨迹确认。",
+                    fontSize = 11.sp,
+                    color = MaterialTheme.colorScheme.error,
+                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 2.dp),
                 )
             }
 
@@ -855,6 +871,16 @@ private fun languageColor(lang: String): Color = when (lang.lowercase(Locale.ROO
     "c" -> Color(0xFF555555)
     else -> Color(0xFF9E9E9E)
 }
+
+/** 快照时间距今多少小时；0 或未来时间返回 0（不误报）。 */
+private fun dataStaleHours(epochMillis: Long): Long {
+    if (epochMillis <= 0L) return 0L
+    val diff = System.currentTimeMillis() - epochMillis
+    return if (diff <= 0L) 0L else diff / 3_600_000L
+}
+
+/** 扫库 cron 每 2 小时一轮；允许漏 2 轮，超过 6 小时才算异常。 */
+private const val STALE_DATA_HOURS = 6L
 
 private fun formatTime(epochMillis: Long): String {
     if (epochMillis <= 0L) return "--:--"

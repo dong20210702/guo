@@ -35,12 +35,29 @@ object RelevanceFilter {
      */
     private val CURATED = setOf("xanerix/guoapp")
 
+    /**
+     * 负向词：命中任意一个直接判为无关，优先级高于 KEYWORDS / CURATED。
+     *
+     * 为什么需要：guo 管道的 name_keywords 是宽白名单（hongguo/短剧/drama），
+     * 2026-11-29 实测放进来了 Xposed 改包助手、AI 短剧生成流水线、AI 视频资源索引
+     * 三个和取流解密毫无关系的项目。扫描侧已加 exclude_keywords 阻断新增，
+     * 这里再兜一层，让历史快照里已经带上来的也立刻从列表消失。
+     * 同样只作用于内置/快照来源；用户自己加的仍由 RepoCatalogRepository 放行。
+     */
+    private val EXCLUDED = listOf(
+        "xposed", "awesome", "aigc", "comfyui", "ollama",
+        "ai-video", "ai 视频", "ai视频", "ai 短剧", "ai短剧",
+        "文生视频", "视频生成", "短剧生成", "短剧生产",
+        "资源索引", "资源汇总",
+    )
+
     fun matches(repo: Repo): Boolean = matches(repo.fullName, repo.description)
 
     fun matches(fullName: String, description: String?): Boolean {
         val lower = fullName.lowercase(Locale.ROOT)
-        if (lower in CURATED) return true
         val text = "$lower ${description.orEmpty()}".lowercase(Locale.ROOT)
+        if (EXCLUDED.any { text.contains(it) }) return false
+        if (lower in CURATED) return true
         return KEYWORDS.any { text.contains(it) }
     }
 

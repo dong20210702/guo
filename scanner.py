@@ -736,6 +736,7 @@ def discover(
     max_age = int(adm.get("max_pushed_age_days", 90))
     max_total = adm.get("max_total")
     name_kw = [str(k).lower() for k in (adm.get("name_keywords") or ["hongguo", "guoapp", "短剧", "drama"])]
+    exclude_kw = [str(k).lower() for k in (adm.get("exclude_keywords") or [])]
 
     # 总量闸门：每轮 3 个 × 9 轮/天 = 27 个/天，不设上限会无限膨胀，
     # 而每个仓库每轮要吃 2~3 次 core 请求。max_total 缺省时不做限制。
@@ -769,7 +770,7 @@ def discover(
             if not full or full.lower() in known:
                 continue
 
-            reason = _admission_reason(item, book, name_kw, max_age, now)
+            reason = _admission_reason(item, book, name_kw, exclude_kw, max_age, now)
             if reason:
                 _add_rejected(rejected, full, reason)
                 continue
@@ -792,9 +793,9 @@ def _add_rejected(rejected: list[dict], full_name: str, reason: str) -> None:
 
 
 def _admission_reason(
-    item: dict, book: KeywordBook, name_kw: list[str], max_age: int, now: datetime
+    item: dict, book: KeywordBook, name_kw: list[str], exclude_kw: list[str], max_age: int, now: datetime
 ) -> str | None:
-    """0 次请求。四条准入，返回拒绝原因（None 表示通过）。"""
+    """0 次请求。五条准入，返回拒绝原因（None 表示通过）。"""
     if item.get("fork"):
         return "fork"
     if item.get("archived"):
@@ -806,6 +807,11 @@ def _admission_reason(
         return f"超过 {max_age} 天无推送（{age:.0f} 天）"
 
     blob = f"{item.get('name') or ''} {item.get('description') or ''}".lower()
+    # 负向词优先级最高：AI 视频生成 / 资源索引 / Xposed 改包助手这类项目
+    # 描述里带「短剧/hongguo」就会被 name_keywords 放行，但它们不碰取流解密。
+    for bad in exclude_kw:
+        if bad in blob:
+            return f"命中排除词「{bad}」（非取流/解密方向）"
     if not (any(k in blob for k in name_kw) or book.has_p0(blob)):
         return "名称/描述未命中主题词，也未命中 P0"
     return None
