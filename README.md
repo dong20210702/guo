@@ -5,6 +5,13 @@
 
 数据产物对接 SourceRadar App 展示。
 
+## SourceRadar App 源码
+
+`sourceradar/` 子目录存放消费本管道快照的 Android App（包名 `io.sourceradar.repo_watch`）
+的完整源码。**本仓库只存代码**：SourceRadar 不在云端编译、不发 Release/tag，
+安装包一律在本地用 `./gradlew :app:assembleRelease` 构建（详见 `sourceradar/README.md`）。
+签名密钥库与口令均不进仓库，只在本地 `sourceradar/signing.properties` 保存。
+
 ## 一次 run 的产出（缺一即未完成）
 
 | 产物 | 面向 | 说明 |

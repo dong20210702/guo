@@ -426,6 +426,10 @@ def simplify_release(raw: dict | None, baseline_tag: str | None) -> dict | None:
         "tag": tag,
         "published_at": raw.get("published_at") or raw.get("created_at") or "",
         "is_new": is_new,
+        # GitHub 原生预发布标记。很多 DIY 客户端并不勾这个框，而是把 beta/local
+        # 直接写进 tag，所以 App 侧还会按 tag 名推断，这里是权威值优先。
+        "prerelease": bool(raw.get("prerelease")),
+        "draft": bool(raw.get("draft")),
         "assets": assets,
         # 以下三项只在内存里用于关键词与报告，落盘前会剥掉
         # （_body 会先截一段转存成 body，供 App 的活动流卡片显示）
@@ -841,6 +845,9 @@ def build_release_events(records: list[dict], limit: int = 24) -> list[dict]:
                 "html_url": rel.get("html_url")
                 or f"https://github.com/{full}/releases/tag/{tag}",
                 "is_new": bool(rel.get("is_new")),
+                # prerelease 由 GitHub 标记；tag 名里的 beta/alpha/rc 也一并暴露，
+                # App 侧两者取或，兼容没勾 prerelease 框的仓库。
+                "prerelease": bool(rel.get("prerelease")),
             }
         )
     events.sort(key=lambda e: e["published_at"] or "", reverse=True)
@@ -876,6 +883,7 @@ def build_lite(data: dict) -> dict:
                         "tag": rel.get("tag"),
                         "published_at": rel.get("published_at"),
                         "is_new": bool(rel.get("is_new")),
+                        "prerelease": bool(rel.get("prerelease")),
                     }
                     if rel.get("tag")
                     else None

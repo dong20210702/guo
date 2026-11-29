@@ -1,0 +1,31 @@
+# 批量查「我收藏的那 N 个仓库」的最新状态 —— 一次请求，按节点数计费。
+# nodes(ids:) 用的是 GitHub 全局 relay node id (R_kgDO...)，不是 databaseId (Long)。
+# 每次都带 rateLimit{cost remaining resetAt}，debug log 打出来，预算假设过时以实测为准。
+query BatchRepoStatus($ids: [ID!]!) {
+  nodes(ids: $ids) {
+    __typename
+    ... on Repository {
+      databaseId
+      name
+      nameWithOwner
+      description
+      stargazerCount
+      forkCount
+      pushedAt
+      isArchived
+      primaryLanguage {
+        name
+        color
+      }
+      latestRelease {
+        tagName
+        publishedAt
+      }
+    }
+  }
+  rateLimit {
+    cost
+    remaining
+    resetAt
+  }
+}

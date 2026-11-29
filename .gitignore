@@ -16,3 +16,7 @@ venv/
 
 # 注意：data.json / REPORT.md / config.json / scan_state.json 必须提交，
 # 它们是跨 run 的基线状态，不能进这里。
+
+# sourceradar/ 是 SourceRadar Android App 的源码（只存代码，不在云端编译）。
+# 该子目录自带 .gitignore，已排除 *.jks / signing.properties / build / dist / mapping；
+# release 安装包只在本地 assembleRelease 生成，绝不进本仓库。
