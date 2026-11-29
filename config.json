@@ -31,7 +31,6 @@
     "Kopuz-org/cdm-host",
     "xycvip/HongGuoAPI",
     "xuliang2024/minitv",
-    "lingxiaoyiyu-hub/hongguo-duanju-download",
     "smgcd/qiyuan-reader",
     "gm3087/sf-151-dydj-prod",
     "Zhaokangbo/hongguo-rust",
@@ -121,6 +120,11 @@
     "max_new_per_run": 3,
     "max_total": 60,
     "max_pushed_age_days": 90,
+    "_blacklist_comment": "精确黑名单：用户逐个判定为无关的仓库，full_name 全匹配、优先级最高。与 exclude_keywords 的区别是这里放「名字正规但实质无关」的项目（如付费下载器、LSPosed UI 模块），无法靠泛词安全区分，只能用精确名字。",
+    "blacklist": [
+      "lingxiaoyiyu-hub/hongguo-duanju-download",
+      "yz418748196/hongguo-landscape-lite"
+    ],
     "name_keywords": [
       "hongguo",
       "guoapp",
@@ -144,7 +148,14 @@
       "短剧生成",
       "短剧生产",
       "资源索引",
-      "资源汇总"
+      "资源汇总",
+      "免费试用",
+      "无水印",
+      "批量下载",
+      "果核",
+      "三源",
+      "轻量模块",
+      "横屏"
     ]
   },
   "request": {

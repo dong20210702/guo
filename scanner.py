@@ -737,6 +737,7 @@ def discover(
     max_total = adm.get("max_total")
     name_kw = [str(k).lower() for k in (adm.get("name_keywords") or ["hongguo", "guoapp", "短剧", "drama"])]
     exclude_kw = [str(k).lower() for k in (adm.get("exclude_keywords") or [])]
+    blacklist = {str(k).strip().lower() for k in (adm.get("blacklist") or [])}
 
     # 总量闸门：每轮 3 个 × 9 轮/天 = 27 个/天，不设上限会无限膨胀，
     # 而每个仓库每轮要吃 2~3 次 core 请求。max_total 缺省时不做限制。
@@ -768,6 +769,9 @@ def discover(
         for item in items:
             full = item.get("full_name") or ""
             if not full or full.lower() in known:
+                continue
+            if full.lower() in blacklist:
+                _add_rejected(rejected, full, "精确黑名单（用户判定无关）")
                 continue
 
             reason = _admission_reason(item, book, name_kw, exclude_kw, max_age, now)
@@ -1152,19 +1156,21 @@ def push_ntfy(server: str, topic: str, title: str, body: str, priority: str) -> 
 
 
 def build_targets(cfg: dict) -> list[dict]:
-    """0 次请求。种子与自动发现合并成待扫列表（去重，种子优先）。"""
+    """0 次请求。种子与自动发现合并成待扫列表（去重，种子优先）。
+
+    精确黑名单在这里也生效：即使 config 里还残留（手滑加回、改名前的旧记录），
+    也绝不再扫、不再写进 data.json。用户逐个判定为无关的仓库不能被泛词漏网。
+    """
+    blacklist = {str(n).strip().lower() for n in (cfg.get("admission") or {}).get("blacklist") or []}
     targets: list[dict] = []
     seen: set[str] = set()
-    for name in cfg.get("seed_repos") or []:
-        low = str(name).strip().lower()
-        if low and low not in seen:
+    for source in ("seed_repos", "discovered_repos"):
+        for name in cfg.get(source) or []:
+            low = str(name).strip().lower()
+            if not low or low in seen or low in blacklist:
+                continue
             seen.add(low)
-            targets.append({"full_name": str(name).strip(), "source": "seed"})
-    for name in cfg.get("discovered_repos") or []:
-        low = str(name).strip().lower()
-        if low and low not in seen:
-            seen.add(low)
-            targets.append({"full_name": str(name).strip(), "source": "discovered"})
+            targets.append({"full_name": str(name).strip(), "source": source[:-6]})
     return targets
 
 

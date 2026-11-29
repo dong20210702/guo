@@ -49,12 +49,25 @@ object RelevanceFilter {
         "ai-video", "ai 视频", "ai视频", "ai 短剧", "ai短剧",
         "文生视频", "视频生成", "短剧生成", "短剧生产",
         "资源索引", "资源汇总",
+        // 2026-11-29 第二批：付费下载器（果核）/ LSPosed 横屏 UI 模块。
+        // 名字是正规 hongguo 客户端，泛词拦不住，只能用描述里的特征词。
+        "免费试用", "无水印", "批量下载", "果核", "三源", "轻量模块", "横屏",
+    )
+
+    /**
+     * 精确黑名单：名字正规但经人工判定无关、且无法靠特征词安全区分的仓库。
+     * full_name 全匹配，优先级最高，与扫描侧 admission.blacklist 保持一致。
+     */
+    private val BLOCKED = setOf(
+        "lingxiaoyiyu-hub/hongguo-duanju-download",
+        "yz418748196/hongguo-landscape-lite",
     )
 
     fun matches(repo: Repo): Boolean = matches(repo.fullName, repo.description)
 
     fun matches(fullName: String, description: String?): Boolean {
         val lower = fullName.lowercase(Locale.ROOT)
+        if (lower in BLOCKED) return false
         val text = "$lower ${description.orEmpty()}".lowercase(Locale.ROOT)
         if (EXCLUDED.any { text.contains(it) }) return false
         if (lower in CURATED) return true
