@@ -1,24 +1,24 @@
-# 源追踪日报 · 2026-11-29 22:33
+# 源追踪日报 · 2026-11-29 22:46
 
-> 数据截至 2026-11-29 22:33（北京时间）｜ 40 个仓库 · 1 个有新 Release
+> 数据截至 2026-11-29 22:46（北京时间）｜ 39 个仓库 · 2 个有新 Release
 
-> ⚠️ 自动收录 2 个新仓库
+> ⚠️ 自动收录 1 个新仓库
 
 ## 🔴 需要立刻看（P0 命中 / 复活）
 
-### xycvip/HongGuoAPI  ★0  JavaScript
-- 11-29 22:29 更新 · 最近提交：`Add files via upload`
-- 🎯 命中：`directory`
-- 能力相关：`下载`
-- 去看：https://github.com/xycvip/HongGuoAPI/commits
-
 ### xycvip/HongGuoTV  ★15  Kotlin
-- 11-29 22:22 更新 · 最近提交：`启动起播与多项体验优化：预取首集取流地址、推迟后台补齐至起播后、JS runtime 全生命周期串行化修复 JNI 竞态、首页 hero …`
-- 最新版本：`hongguotv-bate-v0.0.121` · 11-29 14:01
+- 11-29 22:42 更新 · 最近提交：`修复出品方弹窗头像缺失：creatorList 解析补读 avatar，不再依赖二次请求`
+- 最新版本：`hongguotv-bate-v0.0.122`（新） · 11-29 22:35
 - 🎯 命中：`取流`
 - 能力相关：`下载` `缓存` `签名`
 - 去看：https://github.com/xycvip/HongGuoTV/commits
 - 产物：https://github.com/xycvip/HongGuoTV/releases
+
+### xycvip/HongGuoAPI  ★0  JavaScript
+- 11-29 22:39 更新 · 最近提交：`chore: release v1.0.4 [skip ci]`
+- 🎯 命中：`directory`
+- 能力相关：`下载` `签名`
+- 去看：https://github.com/xycvip/HongGuoAPI/commits
 
 ### kid941005/hongguo-web  ★95  JavaScript
 - 11-29 21:32 更新 · 最近提交：`docs: record local 8787 upgraded to v0.14.26`
@@ -28,7 +28,7 @@
 - 去看：https://github.com/kid941005/hongguo-web/commits
 - 产物：https://github.com/kid941005/hongguo-web/releases
 
-### N3urda/hongguoTV  ★1954  Kotlin
+### N3urda/hongguoTV  ★1955  Kotlin
 - 11-29 15:38 更新 · 最近提交：`fix(tv): HEVC 硬解兼容与 Android 5/6 更新安装（0.16.23） (#158)`
 - 最新版本：`kotlin-v0.16.23` · 11-29 15:50
 - 🎯 命中：`medusa`
@@ -94,20 +94,20 @@
 
 | 仓库 | 新 tag | 产物 | 时间 |
 |---|---|---|---|
-| [margbug01/MyDouyin](https://github.com/margbug01/MyDouyin/releases) | `v0.2.42` | `install.ps1`, `install.sh` 等 12 个 | 11-29 22:18 |
+| [xycvip/HongGuoTV](https://github.com/xycvip/HongGuoTV/releases) | `hongguotv-bate-v0.0.122` | `HongguoTV-0.0.122.apk`, `SHA256SUMS` 等 3 个 | 11-29 22:35 |
+| [skydeadpeng/hongguo-android-cast](https://github.com/skydeadpeng/hongguo-android-cast/releases) | `v0.12.99` | `Hongguo-0.12.99-phone-release-compatible-arm64-v8a.apk`, `Hongguo-0.12.99-phone-release-compatible-armeabi-v7a.apk` 等 6 个 | 11-29 22:33 |
 
 ## ⚪ 其余动态
 
-- 22:14 · [skydeadpeng/hongguo-android-cast](https://github.com/skydeadpeng/hongguo-android-cast) · 212★ · JavaScript · 最近：`release(android): publish 0.12.98 per-ABI feeds and release…`
-- 21:31 · [yangbin1322/hongguo-player](https://github.com/yangbin1322/hongguo-player) · 5284★ · RELEASE_ONLY
+- 22:38 · [kazuki-hehe/hongguo-desktop](https://github.com/kazuki-hehe/hongguo-desktop) · 0★ · RELEASE_ONLY
+- 22:25 · [margbug01/MyDouyin](https://github.com/margbug01/MyDouyin) · 87★ · Go · 最近：`发版脚本：不带版本号的 MyDouyin.exe 不再上传 R2`
+- 21:31 · [yangbin1322/hongguo-player](https://github.com/yangbin1322/hongguo-player) · 5287★ · RELEASE_ONLY
 - 20:53 · [seyhagit/hongguo-downloader-updates](https://github.com/seyhagit/hongguo-downloader-updates) · 0★ · RELEASE_ONLY
-- 20:48 · [lingxiaoyiyu-hub/hongguo-duanju-download](https://github.com/lingxiaoyiyu-hub/hongguo-duanju-download) · 10★ · RELEASE_ONLY
-- 20:42 · [yz418748196/hongguo-landscape-lite](https://github.com/yz418748196/hongguo-landscape-lite) · 0★ · RELEASE_ONLY
 - 20:13 · [chicring/MoviePilot-Plugins-Hongguo](https://github.com/chicring/MoviePilot-Plugins-Hongguo) · 0★ · Python · 最近：`v1.0.5: 优先入库的剧最先下载`
 - 19:05 · [pan8664716/HGTV](https://github.com/pan8664716/HGTV) · 1283★ · RELEASE_ONLY
 - 18:08 · [AaronHsuu/hongguo-radar-cloud](https://github.com/AaronHsuu/hongguo-radar-cloud) · 1★ · Python · 最近：`更新红果榜单快照`
 - 17:33 · [Ruizoy/hongguo-open-player](https://github.com/Ruizoy/hongguo-open-player) · 0★ · JavaScript · 最近：`Release 1.1.7: bump package-lock version`
-- 17:09 · [waligoraamodio288-rgb/hongguo-desktop-releases](https://github.com/waligoraamodio288-rgb/hongguo-desktop-releases) · 6683★ · RELEASE_ONLY
+- 17:09 · [waligoraamodio288-rgb/hongguo-desktop-releases](https://github.com/waligoraamodio288-rgb/hongguo-desktop-releases) · 6685★ · RELEASE_ONLY
 - 13:51 · [alanbulan/hongguo-shadowrocket](https://github.com/alanbulan/hongguo-shadowrocket) · 0★ · RELEASE_ONLY
 - 13:23 · [DevOpsOldman/hongguo-tv-android](https://github.com/DevOpsOldman/hongguo-tv-android) · 0★ · Kotlin · 最近：`Fix update dialog on Leanback by using platform AlertDialog.`
 - 12:53 · [jiabenguiyin/hongguo-watch](https://github.com/jiabenguiyin/hongguo-watch) · 5★ · Kotlin · 最近：`Merge pull request #79 from jiabenguiyin/cursor/settings-ab…`
@@ -121,8 +121,10 @@
 
 - `smgcd/qiyuan-reader` — 404 已失联（删除 / 私有化 / 被限制）
 
-<details><summary>本轮被拒绝的新候选（19）</summary>
+<details><summary>本轮被拒绝的新候选（21）</summary>
 
+- `lingxiaoyiyu-hub/hongguo-duanju-download` — 精确黑名单（用户判定无关）
+- `yz418748196/hongguo-landscape-lite` — 精确黑名单（用户判定无关）
 - `arsham6ix/decryptune` — 名称/描述未命中主题词，也未命中 P0
 - `azot-labs/shifro` — 名称/描述未命中主题词，也未命中 P0
 - `frodobots-org/robocap-decryption-sdk` — 超过 90 天无推送（99 天）
@@ -135,7 +137,7 @@
 - `x3fang/fqnovel` — 超过 90 天无推送（108 天）
 - `rui2423/fqnovel.txt` — 超过 90 天无推送（116 天）
 - `Astralpole/fqnovel-downloader-docker` — 超过 90 天无推送（117 天）
-- `leey668/fqnovel` — 超过 90 天无推送（123 天）
+- `leey668/fqnovel` — 超过 90 天无推送（124 天）
 - `Astralpole/fqnovel-dl-render` — 超过 90 天无推送（175 天）
 - `xiaotian2333/FQNovel-Web` — 超过 90 天无推送（183 天）
 - `22JeanSim/fqnovel-deploy` — 超过 90 天无推送（213 天）
