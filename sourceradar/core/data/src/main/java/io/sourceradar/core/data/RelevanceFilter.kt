@@ -52,6 +52,8 @@ object RelevanceFilter {
         // 2026-11-29 第二批：付费下载器（果核）/ LSPosed 横屏 UI 模块。
         // 名字是正规 hongguo 客户端，泛词拦不住，只能用描述里的特征词。
         "免费试用", "无水印", "批量下载", "果核", "三源", "轻量模块", "横屏",
+        // 2026-11-30：去广告规则 / 越狱净化插件（cdm-host 与 hongguo-web 保留，不动）。
+        "shadowrocket", "去广告", "越狱", "净化",
     )
 
     /**
@@ -61,6 +63,8 @@ object RelevanceFilter {
     private val BLOCKED = setOf(
         "lingxiaoyiyu-hub/hongguo-duanju-download",
         "yz418748196/hongguo-landscape-lite",
+        "alanbulan/hongguo-shadowrocket",
+        "5hux1n/hongguofn",
     )
 
     fun matches(repo: Repo): Boolean = matches(repo.fullName, repo.description)
