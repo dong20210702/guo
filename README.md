@@ -30,18 +30,29 @@ data.json                  全量快照（自动生成，必须提交）
 REPORT.md                  人读日报（自动生成，必须提交）
 scan_state.json            run_index + Release 基线（自动生成，必须提交）
 requirements.txt           requests / tzdata 两个
-.github/workflows/scan.yml 定时 + 手动触发
+.github/workflows/scan.yml      定时 + 手动触发（主扫描）
+.github/workflows/watchdog.yml  新鲜度看门狗（陈旧时补触发 Scan）
 ```
 
 ## 触发时间
 
-`0 0-16/2 * * *`（UTC）→ 北京时间 **08:00, 10:00, …, 22:00, 24:00**，每天 9 轮。
+`17 0-16/2 * * *`（UTC）→ 北京时间 **08:17, 10:17, …, 22:17, 24:17**，每天 9 轮。
 
+- 用 `:17` 而非整点：GitHub schedule 在整点高峰会延迟 15~60 分钟、偶发静默丢弃。
 - 支持 `workflow_dispatch` 手动触发。
 - **没有 `on: push`**：workflow 会 commit `data.json`，加了就是自己触发自己，无限循环烧额度。
 - `concurrency: scan / cancel-in-progress: false`：手动与定时撞车时串行，不互相踩。
-- GitHub 的 schedule 在整点高峰会延迟 15~60 分钟、偶发静默丢弃，
-  所以日报写的是「数据截至 HH:mm」= 实际生成时刻，不假装准点。
+- 日报写的是「数据截至 HH:mm」= 实际生成时刻，不假装准点。
+
+### 看门狗（纯 GitHub 兜底）
+
+`watchdog.yml` 每小时 `:09`/`:39` 两个错峰点检查 `data-lite.json` 的 `generated_at`：
+
+- 距今 < 3 小时 → 跳过；≥ 3 小时且当前没有 Scan 在跑/排队 → 用 PAT 补触发一次 `scan.yml`。
+- 高密度错峰点是为了对抗 GitHub schedule 的单点静默丢弃（曾出现整轮没跑、数据卡在 08:41）。
+- 补触发必须用 Secret `DISPATCH_TOKEN`（PAT）：`GITHUB_TOKEN` 触发的 workflow 不会再触发别的
+  workflow（GitHub 防递归限制）。PAT 加密存放，不落源码。
+- 完全在 GitHub 云端运行，不依赖本地机器或第三方 cron 服务。
 
 ## 情报提取逻辑（这才是重点）
 

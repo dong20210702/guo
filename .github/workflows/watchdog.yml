@@ -1,0 +1,90 @@
+name: Watchdog
+
+# 纯 GitHub 兜底：定时检查 data-lite.json 新鲜度，陈旧则补触发 Scan。
+# 背景：GitHub schedule 在高峰会随机丢弃单个时间点（实测 2026-11-30 的 10:17 整轮没跑，
+# 数据卡在 08:41）。本机 WorkBuddy 自动化已取消，改用本 workflow 全云端实现，
+# 不依赖用户电脑开不开机、也不用第三方 cron 服务。
+#
+# 用每小时 2 个错峰点（:09/:39）高密度覆盖：即便单点被丢弃，剩下的命中概率极高。
+# 检查很轻（读一个 contents API），几乎不耗额度；只有陈旧才 dispatch 主扫描。
+#
+# 补触发必须用 PAT：GITHUB_TOKEN 触发的 workflow 不会再触发别的 workflow（防递归限制），
+# PAT 加密存于 Secret DISPATCH_TOKEN，不落源码。
+on:
+  schedule:
+    - cron: "9,39 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: watchdog
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: 检查新鲜度并按需补触发
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DISPATCH_TOKEN: ${{ secrets.DISPATCH_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import os, json, urllib.request
+          from datetime import datetime, timezone
+
+          repo  = os.environ['REPO']
+          gh    = os.environ['GH_TOKEN']
+          pat   = os.environ['DISPATCH_TOKEN']
+
+          def api(url, token=None, accept=None):
+              headers = {'Accept': accept or 'application/vnd.github+json',
+                         'User-Agent': 'sr-watchdog'}
+              if token:
+                  headers['Authorization'] = f'token {token}'
+              return urllib.request.urlopen(
+                  urllib.request.Request(url, headers=headers), timeout=30)
+
+          # 1) contents API 直读原始文件，绕开 raw/jsDelivr 的缓存
+          try:
+              data = json.load(api(
+                  f'https://api.github.com/repos/{repo}/contents/data-lite.json?ref=main',
+                  gh, 'application/vnd.github.raw+json'))
+          except Exception as e:
+              print('::error::读取快照失败:', e)
+              raise
+
+          gen = datetime.fromisoformat(data['generated_at'])
+          hours = (datetime.now(timezone.utc) - gen).total_seconds() / 3600
+          print(f"generated_at={data['generated_at']}  距今 {hours:.2f}h")
+
+          if hours < 3:
+              print('::notice::数据新鲜，跳过')
+              raise SystemExit(0)
+
+          # 2) 已有 Scan 在跑/排队则不重复 dispatch
+          for status in ('in_progress', 'queued'):
+              runs = json.load(api(
+                  f'https://api.github.com/repos/{repo}/actions/runs?status={status}&per_page=100',
+                  gh))
+              if any(x['name'] == 'Scan' for x in runs.get('workflow_runs', [])):
+                  print(f'::notice::已有 Scan {status}，跳过')
+                  raise SystemExit(0)
+
+          # 3) 用 PAT 补触发（GITHUB_TOKEN 无法触发另一个 workflow）
+          req = urllib.request.Request(
+              f'https://api.github.com/repos/{repo}/actions/workflows/scan.yml/dispatches',
+              data=json.dumps({'ref': 'main'}).encode(),
+              method='POST',
+              headers={'Authorization': f'token {pat}',
+                       'Accept': 'application/vnd.github+json',
+                       'Content-Type': 'application/json',
+                       'User-Agent': 'sr-watchdog'})
+          resp = urllib.request.urlopen(req, timeout=30)
+          print(f'::warning::数据陈旧 {hours:.1f}h，已补触发 Scan (HTTP {resp.status})')
+          PY
