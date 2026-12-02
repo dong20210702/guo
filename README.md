@@ -30,8 +30,9 @@ data.json                  全量快照（自动生成，必须提交）
 REPORT.md                  人读日报（自动生成，必须提交）
 scan_state.json            run_index + Release 基线（自动生成，必须提交）
 requirements.txt           requests / tzdata 两个
-.github/workflows/scan.yml      定时 + 手动触发（主扫描）
-.github/workflows/watchdog.yml  新鲜度看门狗（陈旧时补触发 Scan）
+.github/workflows/scan.yml       定时 + 手动触发（主扫描）
+.github/workflows/watchdog.yml   新鲜度看门狗 A（:09/:39，陈旧时补触发 Scan）
+.github/workflows/watchdog-b.yml 新鲜度看门狗 B（:24/:54，与 A 错峰叠加命中率）
 ```
 
 ## 触发时间
@@ -46,12 +47,15 @@ requirements.txt           requests / tzdata 两个
 
 ### 看门狗（纯 GitHub 兜底）
 
-`watchdog.yml` 每小时 `:09`/`:39` 两个错峰点检查 `data-lite.json` 的 `generated_at`：
+两个独立 workflow 做双重覆盖，检查 `data-lite.json` 的 `generated_at`：
 
+- `watchdog.yml`：每小时 `:09`/`:39`；`watchdog-b.yml`：每小时 `:24`/`:54`。
+  两者用独立 concurrency 组、错峰 15 分钟，使命中率叠加。
 - 距今 < 3 小时 → 跳过；≥ 3 小时且当前没有 Scan 在跑/排队 → 用 PAT 补触发一次 `scan.yml`。
-- 高密度错峰点是为了对抗 GitHub schedule 的单点静默丢弃（曾出现整轮没跑、数据卡在 08:41）。
-- 补触发必须用 Secret `DISPATCH_TOKEN`（PAT）：`GITHUB_TOKEN` 触发的 workflow 不会再触发别的
-  workflow（GitHub 防递归限制）。PAT 加密存放，不落源码。
+  各自带「无 Scan 在跑」检查，两个同时命中也只补触发一次，不会重复扫描。
+- 高密度错峰点是为了对抗 GitHub schedule 的单点延迟/丢弃：实测单个 watchdog 53 小时仅命中
+  3 次、曾出现 5 小时空窗；`GITHUB_TOKEN` 触发的 workflow 不能再触发别的 workflow（防递归），
+  故补触发必须用 Secret `DISPATCH_TOKEN`（PAT，加密存放，不落源码）。
 - 完全在 GitHub 云端运行，不依赖本地机器或第三方 cron 服务。
 
 ## 情报提取逻辑（这才是重点）
