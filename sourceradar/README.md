@@ -167,6 +167,19 @@ v1.0.7 之后取数正常了，但详情页「资源与下载」还是恒显示�
 | 诊断 / 额度 / 订阅管理（从设置进） | 回到设置，而不是跳首页 |
 | 首页 | 弹「要退出 SourceRadar 吗？」确认框（同 Media Vault：`手误点错` / `确认退出`） |
 
+### 严格只留安卓客户端，屏蔽桌面版/模块插件（v1.0.16）
+
+- 按用户判定收紧仓库准入：**屏蔽 Windows/Mac 桌面版、模块插件类、以及非客户端工具**
+  （数据源/监控/DNS/下载器/镜像/域名/商业服务等），只保留有安卓版本更新的客户端。
+- guo 扫描侧：`admission.blacklist` 从 4 个扩到 45 个（精确列出全部要清退的仓库），
+  下一轮扫描自动从 `data.json` 移除；新增 `admission.platform_filter`，对新发现的仓库
+  按 android/desktop/plugin/tool 信号判定，含 Android 的多端仓库照常保留，纯 iOS/Web/
+  桌面版/描述含糊的一律拒收（严格模式）。另修正 `giuem/ichiwa-hongguo` 的拼写。
+- App 侧：`RelevanceFilter.BLOCKED` 同步扩展，历史快照里已带上的仓库立即从列表消失。
+  用户手动添加/收藏的仓库不受影响（`isStarred || isCustom` 仍放行）。
+- 快照仓库数 64 → 23，保留的全是安卓手机/TV/手表客户端或含 Android 的多端客户端。
+  继续保留 `Kopuz-org/cdm-host`（CENC 技术参考）与 `kid941005/hongguo-web`（第三方客户端）。
+
 ### 清退去广告规则与越狱净化插件（v1.0.15）
 
 - 新增两个黑名单仓库：`alanbulan/hongguo-shadowrocket`（Shadowrocket 域名拦截去广告，
