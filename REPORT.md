@@ -1,10 +1,26 @@
-# 源追踪日报 · 2026-12-04 22:26
+# 源追踪日报 · 2026-12-05 06:00
 
-> 数据截至 2026-12-04 22:26（北京时间）｜ 25 个仓库 · 0 个有新 Release
+> 数据截至 2026-12-05 06:00（北京时间）｜ 26 个仓库 · 4 个有新 Release
 
-> ⚠️ 自动收录 2 个新仓库
+> ⚠️ 自动收录 1 个新仓库
 
 ## 🔴 需要立刻看（P0 命中 / 复活）
+
+### jycao2/hongguoTV  ★198  Kotlin
+- 12-05 01:06 更新 · 最近提交：`chore(release): 0.37.2 更新日志压到 5 条（发布脚本上限）`
+- 最新版本：`kotlin-v0.37.2-build.70` · 12-05 01:11
+- 🎯 命中：`medusa`
+- 能力相关：`倍速` `连播` `签名`
+- 去看：https://github.com/jycao2/hongguoTV/commits
+- 产物：https://github.com/jycao2/hongguoTV/releases
+
+### jiabenguiyin/hongguo-watch  ★67  Kotlin
+- 12-04 22:58 更新 · 最近提交：`Merge pull request #100 from jiabenguiyin/cursor/universal-apk-only-6…`
+- 最新版本：`v0.6.6`（新） · 12-04 22:45
+- 🎯 命中：`video_detail` `medusa` `bookapi` `directory`
+- 能力相关：`签名`
+- 去看：https://github.com/jiabenguiyin/hongguo-watch/commits
+- 产物：https://github.com/jiabenguiyin/hongguo-watch/releases
 
 ### wowzhhlm/hongguo-tv-huawei-screen  ★1  Kotlin
 - 12-04 20:15 更新 · 最近提交：`v0.24.5 修复分集只下发 bytevc2 导致的播放失败`
@@ -14,7 +30,7 @@
 - 去看：https://github.com/wowzhhlm/hongguo-tv-huawei-screen/commits
 - 产物：https://github.com/wowzhhlm/hongguo-tv-huawei-screen/releases
 
-### skydeadpeng/hongguo-android-cast  ★275  Java
+### skydeadpeng/hongguo-android-cast  ★277  Java
 - 12-04 19:58 更新 · 最近提交：`release(android): publish 0.13.21 phone+tv and 0.1.47 tvNative per-AB…`
 - 最新版本：`v0.13.21` · 12-04 19:53
 - 🎯 命中：`medusa`
@@ -46,15 +62,7 @@
 - 去看：https://github.com/skeyboy/flutter_hongguo/commits
 - 产物：https://github.com/skeyboy/flutter_hongguo/releases
 
-### jiabenguiyin/hongguo-watch  ★66  Kotlin
-- 12-03 18:32 更新 · 最近提交：`Merge pull request #96 from jiabenguiyin/cursor/detail-directory-fall…`
-- 最新版本：`v0.6.5` · 12-03 18:43
-- 🎯 命中：`video_detail` `medusa` `bookapi` `directory`
-- 能力相关：`签名`
-- 去看：https://github.com/jiabenguiyin/hongguo-watch/commits
-- 产物：https://github.com/jiabenguiyin/hongguo-watch/releases
-
-### N3urda/hongguoTV  ★2204  Kotlin
+### N3urda/hongguoTV  ★2212  Kotlin
 - 12-03 08:59 更新 · 最近提交：`Merge pull request #183 from N3urda/codex/fix-issue-179-lf-fallback`
 - 最新版本：`kotlin-v0.16.30` · 12-03 09:58
 - 🎯 命中：`video_model`
@@ -70,7 +78,7 @@
 - 去看：https://github.com/qq294716498/HongguoTV-Phone-TV-NoAds/commits
 - 产物：https://github.com/qq294716498/HongguoTV-Phone-TV-NoAds/releases
 
-### kid941005/hongguo-web  ★120  JavaScript
+### kid941005/hongguo-web  ★121  JavaScript
 - 12-01 14:09 更新 · 最近提交：`fix(红果): 改用 preload 接口恢复全集高清播放`
 - 最新版本：`v0.14.29` · 12-01 14:10
 - 🎯 命中：`cenc` `video_model` `解密`
@@ -86,7 +94,7 @@
 - 去看：https://github.com/PUITO/hongguoTV/commits
 - 产物：https://github.com/PUITO/hongguoTV/releases
 
-### miaoxiaohu/hongguoTV  ★35  Kotlin
+### miaoxiaohu/hongguoTV  ★36  Kotlin
 - 11-27 06:47 更新 · 最近提交：`docs: 源解析检测改为每小时一趟，更正检测脚本位置`
 - 最新版本：`kotlin-v1.0.2` · 11-27 01:15
 - 🎯 命中：`v1_` `medusa` `bookapi` `directory`
@@ -96,52 +104,50 @@
 
 ## 🟡 有新版本
 
-本轮没有新 Release。
+| 仓库 | 新 tag | 产物 | 时间 |
+|---|---|---|---|
+| [jiaguoliang2022/hongguo](https://github.com/jiaguoliang2022/hongguo/releases) | `tangsanguo-4.7.7` | `santangguo-4.7.7.apk`, `update.json` | 12-05 01:16 |
+| [xiaobei206/hongguoTV-next](https://github.com/xiaobei206/hongguoTV-next/releases) | `v0.1.43` | `hongguoTV-next-v0.1.43-release-certificate.txt`, `hongguoTV-next-v0.1.43-RELEASE-SHA256SUMS.txt` 等 3 个 | 12-05 00:11 |
+| [jiabenguiyin/hongguo-watch](https://github.com/jiabenguiyin/hongguo-watch/releases) | `v0.6.6` | `hongguo-watch-0.6.6-universal.apk`, `SHA256SUMS.txt` | 12-04 22:45 |
+| [Erlmo/shortplay](https://github.com/Erlmo/shortplay/releases) | `3.2.17` | `shortplay-3.2.17-android-arm32.apk`, `shortplay-3.2.17-android-arm64.apk` 等 3 个 | 12-04 22:55 |
 
 ## ⚪ 其余动态
 
-- 22:15 · [jiaguoliang2022/hongguo](https://github.com/jiaguoliang2022/hongguo) · 4★ · Kotlin · 最近：`下载站细节：移动端按钮与版本表改卡片式、更新摘要收敛、锚点偏移`
-- 22:11 · [ch6vip/novel-sound](https://github.com/ch6vip/novel-sound) · 1927★ · Dart · 最近：`Merge pull request #580 from ch6vip/feat/cached-library-typ…`
-- 21:55 · [DearLicy/Dramora](https://github.com/DearLicy/Dramora) · 163★ · Dart · 最近：`chore: refresh verified official sources [skip ci]`
-- 17:24 · [xycvip/HongGuoTV](https://github.com/xycvip/HongGuoTV) · 19★ · Kotlin · 最近：`更新测试版 0.0.142 下载信息并递增版本号至 0.0.143`
-- 15:11 · [xiaobei206/hongguoTV-next](https://github.com/xiaobei206/hongguoTV-next) · 0★ · Kotlin · 最近：`release: prepare v0.1.42 final`
+- 01:15 · [ch6vip/novel-sound](https://github.com/ch6vip/novel-sound) · 1930★ · Dart · 最近：`Merge pull request #580 from ch6vip/feat/cached-library-typ…`
+- 12-04 21:55 · [DearLicy/Dramora](https://github.com/DearLicy/Dramora) · 164★ · Dart · 最近：`chore: refresh verified official sources [skip ci]`
+- 12-04 17:24 · [xycvip/HongGuoTV](https://github.com/xycvip/HongGuoTV) · 19★ · Kotlin · 最近：`更新测试版 0.0.142 下载信息并递增版本号至 0.0.143`
 
 ## 🚫 已失联
 
 全部仓库可访问。
 
-<details><summary>本轮被拒绝的新候选（35）</summary>
+<details><summary>本轮被拒绝的新候选（26）</summary>
 
-- `yuchen0x1/HongGuo-PC` — 精确黑名单（用户判定无关）
-- `kennynokoo/hongguo-tv-releases` — 精确黑名单（用户判定无关）
-- `xiuyiwang96-collab/hongguo-short-drama-dns` — 精确黑名单（用户判定无关）
-- `xiuyiwang96-collab/hongguo-manju-dns` — 精确黑名单（用户判定无关）
-- `margbug01/MyDouyin` — 精确黑名单（用户判定无关）
-- `KEJIYUNB/hongguo` — 精确黑名单（用户判定无关）
-- `Zhaokangbo/hongguo-rust` — 精确黑名单（用户判定无关）
-- `xycvip/HongGuoAPI` — 精确黑名单（用户判定无关）
+- `wangluoba12/hongguo` — 命中模块/插件信号「模块」
 - `AaronHsuu/hongguo-radar-cloud` — 精确黑名单（用户判定无关）
+- `sssdex/dsh-hongguo` — 命中模块/插件信号「插件」
+- `jycao2/hongguoTV-updates` — 未命中安卓客户端信号（严格只留安卓）
+- `xiaobei206/hongguoTV` — 未命中安卓客户端信号（严格只留安卓）
+- `lonnnnnng/hongguo-app` — 未命中安卓客户端信号（严格只留安卓）
+- `davncl-star/hghub-hongguo-plugins` — 命中模块/插件信号「插件」
 - `ChenRue/sodamusic-cache-dumper` — 命中桌面版信号「macos」（无安卓版本）
 - `arsham6ix/decryptune` — 名称/描述未命中主题词，也未命中 P0
 - `m314dev/m314dl` — 精确黑名单（用户判定无关）
 - `azot-labs/shifro` — 名称/描述未命中主题词，也未命中 P0
 - `frodobots-org/robocap-decryption-sdk` — 精确黑名单（用户判定无关）
-- `Hugoved/pydecrypt` — 超过 90 天无推送（140 天）
+- `Hugoved/pydecrypt` — 超过 90 天无推送（141 天）
 - `outhud/dashpipe` — 超过 90 天无推送（169 天）
 - `czkwg8/webmdec` — 超过 90 天无推送（196 天）
 - `Cr3zy-dev/CEncrypt` — 超过 90 天无推送（553 天）
 - `svier0/fqnovelapi` — 名称/描述未命中主题词，也未命中 P0
-- `x3fang/fqnovel` — 超过 90 天无推送（113 天）
+- `x3fang/fqnovel` — 超过 90 天无推送（114 天）
 - `rui2423/fqnovel.txt` — 超过 90 天无推送（121 天）
 - `Astralpole/fqnovel-downloader-docker` — 超过 90 天无推送（122 天）
-- `leey668/fqnovel` — 超过 90 天无推送（128 天）
+- `leey668/fqnovel` — 超过 90 天无推送（129 天）
 - `Astralpole/fqnovel-dl-render` — 超过 90 天无推送（180 天）
 - `xiaotian2333/FQNovel-Web` — 超过 90 天无推送（188 天）
-- `22JeanSim/fqnovel-deploy` — 超过 90 天无推送（218 天）
+- `22JeanSim/fqnovel-deploy` — 超过 90 天无推送（219 天）
 - `autobcb/fqnovel-unidbg` — 超过 90 天无推送（316 天）
 - `changzhaoCZ/fqnovel-adrules` — 超过 90 天无推送（355 天）
-- `Sxuan-Coder/open-apex-drama` — 命中排除词「ai短剧」（非取流/解密方向）
-- `qiufengyi58-sys/-` — 未命中安卓客户端信号（严格只留安卓）
-- …其余 5 条见 data.json
 
 </details>
