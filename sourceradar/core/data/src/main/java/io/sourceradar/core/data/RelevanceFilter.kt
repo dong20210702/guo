@@ -70,6 +70,9 @@ object RelevanceFilter {
         // 与 guo scanner 的 admission.blacklist 保持一致；扫描侧已不再扫这些仓库，
         // 这里兜底让历史快照里已带上来的也立刻从列表消失。
         // 含 Android 的多端仓库（flutter_hongguo/guoapp/shortplay 等）按用户确认保留。
+        // 2026-12-04 补漏：纯桌面版 Mac/Windows Electron（仅 dmg/AppImage，无 APK），
+        // 初版误判为「原 Android 客户端」放行，实为无安卓包的桌面客户端。
+        "jackotom/hongguo-drama",
         "kennynokoo/hongguo-tv-releases",
         "margbug01/MyDouyin",
         "Zhaokangbo/hongguo-rust",

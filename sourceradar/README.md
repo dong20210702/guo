@@ -167,6 +167,13 @@ v1.0.7 之后取数正常了，但详情页「资源与下载」还是恒显示�
 | 诊断 / 额度 / 订阅管理（从设置进） | 回到设置，而不是跳首页 |
 | 首页 | 弹「要退出 SourceRadar 吗？」确认框（同 Media Vault：`手误点错` / `确认退出`） |
 
+### 补漏：清退纯桌面版 jackotom/hongguo-drama（v1.0.17）
+
+- `jackotom/hongguo-drama`（[暂停维护] 红果短剧桌面版）初版被误判为「原 Android 客户端」放行，
+  实为 Mac/Windows Electron 桌面客户端，Release 全是 `.dmg`/`.AppImage`，**无任何安卓包**。
+- guo `admission.blacklist` 加入该仓库；App `RelevanceFilter.BLOCKED` 同步兜底，
+  下一轮扫描与本地快照都会把它清退。
+
 ### 严格只留安卓客户端，屏蔽桌面版/模块插件（v1.0.16）
 
 - 按用户判定收紧仓库准入：**屏蔽 Windows/Mac 桌面版、模块插件类、以及非客户端工具**
