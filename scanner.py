@@ -738,6 +738,7 @@ def discover(
     name_kw = [str(k).lower() for k in (adm.get("name_keywords") or ["hongguo", "guoapp", "短剧", "drama"])]
     exclude_kw = [str(k).lower() for k in (adm.get("exclude_keywords") or [])]
     blacklist = {str(k).strip().lower() for k in (adm.get("blacklist") or [])}
+    pf = adm.get("platform_filter") or {}
 
     # 总量闸门：每轮 3 个 × 9 轮/天 = 27 个/天，不设上限会无限膨胀，
     # 而每个仓库每轮要吃 2~3 次 core 请求。max_total 缺省时不做限制。
@@ -774,7 +775,7 @@ def discover(
                 _add_rejected(rejected, full, "精确黑名单（用户判定无关）")
                 continue
 
-            reason = _admission_reason(item, book, name_kw, exclude_kw, max_age, now)
+            reason = _admission_reason(item, book, name_kw, exclude_kw, max_age, now, pf)
             if reason:
                 _add_rejected(rejected, full, reason)
                 continue
@@ -796,10 +797,44 @@ def _add_rejected(rejected: list[dict], full_name: str, reason: str) -> None:
     rejected.append({"full_name": full_name, "reason": reason})
 
 
+def platform_reason(blob: str, pf: dict) -> str | None:
+    """0 次请求。平台过滤：严格只留安卓客户端（含多端但带安卓的也算）。
+
+    判定顺序（2026-12-04 用户确认）：
+      1. 命中桌面版信号（windows/desktop/电脑版/免安卓模拟器…）→ 拒收，除非同串含安卓信号；
+      2. 命中模块/插件/工具信号 → 一律拒收（这类即使写成「安卓模块」也不要）；
+      3. 命中安卓信号（android/安卓/apk/Android TV…）→ 通过；
+      4. 其余（纯 iOS/Web/数据源/描述含糊）→ 拒收（严格模式，宁可漏不可错收）。
+
+    存量仓库不走这里：它们由 admission.blacklist 精确控制并经 build_targets 清退。
+    本函数只作用于「新发现」的仓库，避免误伤用户逐个确认过的存量白名单。
+    """
+    if not pf or not pf.get("enabled"):
+        return None
+    android = [str(k).lower() for k in (pf.get("android_signals") or [])]
+    desktop = [str(k).lower() for k in (pf.get("desktop_signals") or [])]
+    plugin = [str(k).lower() for k in (pf.get("plugin_signals") or [])]
+    tool = [str(k).lower() for k in (pf.get("tool_signals") or [])]
+    has_android = any(k in blob for k in android)
+    for bad in desktop:
+        if bad in blob and not has_android:
+            return f"命中桌面版信号「{bad}」（无安卓版本）"
+    for bad in plugin:
+        if bad in blob:
+            return f"命中模块/插件信号「{bad}」"
+    for bad in tool:
+        if bad in blob:
+            return f"命中非客户端工具信号「{bad}」"
+    if not has_android:
+        return "未命中安卓客户端信号（严格只留安卓）"
+    return None
+
+
 def _admission_reason(
-    item: dict, book: KeywordBook, name_kw: list[str], exclude_kw: list[str], max_age: int, now: datetime
+    item: dict, book: KeywordBook, name_kw: list[str], exclude_kw: list[str], max_age: int,
+    now: datetime, pf: dict | None = None,
 ) -> str | None:
-    """0 次请求。五条准入，返回拒绝原因（None 表示通过）。"""
+    """0 次请求。准入判定，返回拒绝原因（None 表示通过）。pf=平台过滤规则。"""
     if item.get("fork"):
         return "fork"
     if item.get("archived"):
@@ -818,6 +853,11 @@ def _admission_reason(
             return f"命中排除词「{bad}」（非取流/解密方向）"
     if not (any(k in blob for k in name_kw) or book.has_p0(blob)):
         return "名称/描述未命中主题词，也未命中 P0"
+    # 平台过滤：严格只留安卓客户端（桌面版 / 模块插件 / 非客户端工具一律拒收）
+    if pf:
+        reason = platform_reason(blob, pf)
+        if reason:
+            return reason
     return None
 
 
