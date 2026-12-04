@@ -1,8 +1,8 @@
-# 源追踪日报 · 2026-12-04 22:13
+# 源追踪日报 · 2026-12-04 22:26
 
-> 数据截至 2026-12-04 22:13（北京时间）｜ 24 个仓库 · 1 个有新 Release
+> 数据截至 2026-12-04 22:26（北京时间）｜ 25 个仓库 · 0 个有新 Release
 
-> ⚠️ 自动收录 1 个新仓库
+> ⚠️ 自动收录 2 个新仓库
 
 ## 🔴 需要立刻看（P0 命中 / 复活）
 
@@ -14,7 +14,7 @@
 - 去看：https://github.com/wowzhhlm/hongguo-tv-huawei-screen/commits
 - 产物：https://github.com/wowzhhlm/hongguo-tv-huawei-screen/releases
 
-### skydeadpeng/hongguo-android-cast  ★274  Java
+### skydeadpeng/hongguo-android-cast  ★275  Java
 - 12-04 19:58 更新 · 最近提交：`release(android): publish 0.13.21 phone+tv and 0.1.47 tvNative per-AB…`
 - 最新版本：`v0.13.21` · 12-04 19:53
 - 🎯 命中：`medusa`
@@ -54,7 +54,7 @@
 - 去看：https://github.com/jiabenguiyin/hongguo-watch/commits
 - 产物：https://github.com/jiabenguiyin/hongguo-watch/releases
 
-### N3urda/hongguoTV  ★2201  Kotlin
+### N3urda/hongguoTV  ★2204  Kotlin
 - 12-03 08:59 更新 · 最近提交：`Merge pull request #183 from N3urda/codex/fix-issue-179-lf-fallback`
 - 最新版本：`kotlin-v0.16.30` · 12-03 09:58
 - 🎯 命中：`video_model`
@@ -86,14 +86,6 @@
 - 去看：https://github.com/PUITO/hongguoTV/commits
 - 产物：https://github.com/PUITO/hongguoTV/releases
 
-### jackotom/hongguo-drama  ★3043  JavaScript
-- 11-28 18:36 更新 · 最近提交：`docs: 发布暂停更新公告 [skip ci]`
-- 最新版本：`v8.5` · 11-27 02:13
-- 🎯 命中：`v1_` `video_detail`
-- 能力相关：`dlna` `下载` `签名`
-- 去看：https://github.com/jackotom/hongguo-drama/commits
-- 产物：https://github.com/jackotom/hongguo-drama/releases
-
 ### miaoxiaohu/hongguoTV  ★35  Kotlin
 - 11-27 06:47 更新 · 最近提交：`docs: 源解析检测改为每小时一趟，更正检测脚本位置`
 - 最新版本：`kotlin-v1.0.2` · 11-27 01:15
@@ -104,12 +96,13 @@
 
 ## 🟡 有新版本
 
-| 仓库 | 新 tag | 产物 | 时间 |
-|---|---|---|---|
-| [jiaguoliang2022/hongguo](https://github.com/jiaguoliang2022/hongguo/releases) | `tangsanguo-4.7.3` | `santangguo-4.7.3-source.zip`, `santangguo-4.7.3.apk` 等 3 个 | 12-04 22:02 |
+本轮没有新 Release。
 
 ## ⚪ 其余动态
 
+- 22:15 · [jiaguoliang2022/hongguo](https://github.com/jiaguoliang2022/hongguo) · 4★ · Kotlin · 最近：`下载站细节：移动端按钮与版本表改卡片式、更新摘要收敛、锚点偏移`
+- 22:11 · [ch6vip/novel-sound](https://github.com/ch6vip/novel-sound) · 1927★ · Dart · 最近：`Merge pull request #580 from ch6vip/feat/cached-library-typ…`
+- 21:55 · [DearLicy/Dramora](https://github.com/DearLicy/Dramora) · 163★ · Dart · 最近：`chore: refresh verified official sources [skip ci]`
 - 17:24 · [xycvip/HongGuoTV](https://github.com/xycvip/HongGuoTV) · 19★ · Kotlin · 最近：`更新测试版 0.0.142 下载信息并递增版本号至 0.0.143`
 - 15:11 · [xiaobei206/hongguoTV-next](https://github.com/xiaobei206/hongguoTV-next) · 0★ · Kotlin · 最近：`release: prepare v0.1.42 final`
 
@@ -117,15 +110,15 @@
 
 全部仓库可访问。
 
-<details><summary>本轮被拒绝的新候选（28）</summary>
+<details><summary>本轮被拒绝的新候选（35）</summary>
 
+- `yuchen0x1/HongGuo-PC` — 精确黑名单（用户判定无关）
 - `kennynokoo/hongguo-tv-releases` — 精确黑名单（用户判定无关）
 - `xiuyiwang96-collab/hongguo-short-drama-dns` — 精确黑名单（用户判定无关）
 - `xiuyiwang96-collab/hongguo-manju-dns` — 精确黑名单（用户判定无关）
 - `margbug01/MyDouyin` — 精确黑名单（用户判定无关）
 - `KEJIYUNB/hongguo` — 精确黑名单（用户判定无关）
 - `Zhaokangbo/hongguo-rust` — 精确黑名单（用户判定无关）
-- `yuchen0x1/HongGuo-PC` — 精确黑名单（用户判定无关）
 - `xycvip/HongGuoAPI` — 精确黑名单（用户判定无关）
 - `AaronHsuu/hongguo-radar-cloud` — 精确黑名单（用户判定无关）
 - `ChenRue/sodamusic-cache-dumper` — 命中桌面版信号「macos」（无安卓版本）
@@ -147,5 +140,8 @@
 - `22JeanSim/fqnovel-deploy` — 超过 90 天无推送（218 天）
 - `autobcb/fqnovel-unidbg` — 超过 90 天无推送（316 天）
 - `changzhaoCZ/fqnovel-adrules` — 超过 90 天无推送（355 天）
+- `Sxuan-Coder/open-apex-drama` — 命中排除词「ai短剧」（非取流/解密方向）
+- `qiufengyi58-sys/-` — 未命中安卓客户端信号（严格只留安卓）
+- …其余 5 条见 data.json
 
 </details>
