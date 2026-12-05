@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-05T10:18:36+08:00",
+  "generated_at": "2026-12-06T03:05:25+08:00",
   "mode": "light",
   "requests": {
     "core": 18,
     "readme_raw": 18
   },
   "stats": {
-    "CANDIDATE": 1,
-    "WATCH": 8,
-    "NO_SIGNAL": 8,
-    "GONE": 1,
+    "CANDIDATE": 2,
+    "WATCH": 7,
+    "NO_SIGNAL": 7,
+    "GONE": 2,
     "ERROR": 0
   },
-  "cursor": 8,
+  "cursor": 16,
   "items": [
     {
       "full_name": "chengxue-official/hongguoA",
@@ -20,7 +20,7 @@
       "still_blacklisted": true,
       "description": "",
       "language": "JavaScript",
-      "pushed_at": "2026-12-04T13:40:25Z",
+      "pushed_at": "2026-12-05T11:01:55Z",
       "archived": false,
       "stars": 2,
       "tier": "B",
@@ -34,48 +34,24 @@
       "recommendation": "建议人工确认后从 blacklist 移除，下一轮扫描即会重新纳入"
     },
     {
-      "full_name": "alanbulan/hongguo-shadowrocket",
+      "full_name": "owen800q/samsung-hongguo-drama",
       "priority": false,
       "still_blacklisted": true,
-      "description": "红果短剧去广告 Shadowrocket 模块（合并版）：广告接口 + 素材 + 视频本体三层拦截，无需 HTTPS 解密",
-      "language": null,
-      "pushed_at": "2026-11-29T05:51:27Z",
+      "description": "",
+      "language": "JavaScript",
+      "pushed_at": "2026-12-05T06:52:29Z",
       "archived": false,
-      "stars": 0,
+      "stars": 2,
       "tier": "A",
       "tier_signals": [
-        "解密"
-      ],
-      "android_signal": false,
-      "desktop_conflict": false,
-      "reasons": [
-        "命中排除词「shadowrocket」（非取流/解密方向）",
-        "命中模块/插件信号「模块」"
-      ],
-      "status": "WATCH",
-      "recommendation": "仍有技术信号，但当前未满足准入规则，继续观察"
-    },
-    {
-      "full_name": "dddmiku/hongguo-desktop",
-      "priority": false,
-      "still_blacklisted": true,
-      "description": "独立源码架构的红果桌面播放器 · Electron / React / TypeScript",
-      "language": "TypeScript",
-      "pushed_at": "2026-12-03T14:13:10Z",
-      "archived": false,
-      "stars": 49,
-      "tier": "A",
-      "tier_signals": [
-        "取流",
+        "cenc",
         "解密"
       ],
       "android_signal": true,
-      "desktop_conflict": true,
-      "reasons": [
-        "命中桌面版信号「桌面」（描述中无安卓版本）"
-      ],
-      "status": "WATCH",
-      "recommendation": "仍有技术信号，但当前未满足准入规则，继续观察"
+      "desktop_conflict": false,
+      "reasons": [],
+      "status": "CANDIDATE",
+      "recommendation": "建议人工确认后从 blacklist 移除，下一轮扫描即会重新纳入"
     },
     {
       "full_name": "frodobots-org/robocap-decryption-sdk",
@@ -128,13 +104,19 @@
       "still_blacklisted": true,
       "description": "Fast HLS and DASH (m3u8, mpd) downloader in one Go binary. Decrypts CENC and cbcs in process, no mp4decrypt. Live recording, IPTV lists, subtitles, resume, restream to HLS/TS/DASH.",
       "language": "Go",
-      "pushed_at": "2026-12-01T18:49:41Z",
+      "pushed_at": "2026-12-05T02:41:56Z",
       "archived": false,
       "stars": 54,
       "tier": "A",
       "tier_signals": [
+        "aes-ctr",
+        "cdm",
         "cenc",
-        "decrypt"
+        "decrypt",
+        "saio",
+        "saiz",
+        "senc",
+        "widevine"
       ],
       "android_signal": false,
       "desktop_conflict": false,
@@ -150,9 +132,9 @@
       "still_blacklisted": true,
       "description": "开源原生抖音桌面客户端 & 红果短剧电脑版（macOS / Windows）｜Go + MyGo 非 Electron、免安卓模拟器，支持引力场、原生硬解不写盘、流式解密与弹幕评论 · Native Douyin & Hongguo Short Drama desktop client",
       "language": "Go",
-      "pushed_at": "2026-12-04T13:21:17Z",
+      "pushed_at": "2026-12-05T17:00:35Z",
       "archived": false,
-      "stars": 1478,
+      "stars": 1880,
       "tier": "A",
       "tier_signals": [
         "cenc",
@@ -192,6 +174,28 @@
       "recommendation": "仍有技术信号，但当前未满足准入规则，继续观察"
     },
     {
+      "full_name": "OOIUa/hongguo-ios",
+      "priority": false,
+      "still_blacklisted": true,
+      "description": "红果短剧 iOS版 · 原生 SwiftUI 客户端 · 支持账号登录、播放历史、收藏、倍速、自动连播、弹幕等，绿色纯净版，去除无用模块，极简安装包",
+      "language": "Swift",
+      "pushed_at": "2026-12-04T05:22:27Z",
+      "archived": false,
+      "stars": 32,
+      "tier": "A",
+      "tier_signals": [
+        "cenc",
+        "解密"
+      ],
+      "android_signal": false,
+      "desktop_conflict": false,
+      "reasons": [
+        "命中模块/插件信号「模块」"
+      ],
+      "status": "WATCH",
+      "recommendation": "仍有技术信号，但当前未满足准入规则，继续观察"
+    },
+    {
       "full_name": "Zhaokangbo/hongguo-rust",
       "priority": true,
       "still_blacklisted": true,
@@ -217,40 +221,20 @@
       "recommendation": "仍有技术信号，但当前未满足准入规则，继续观察"
     },
     {
-      "full_name": "5hux1n/hongguofn",
+      "full_name": "524176178-debug/hongguo-ios",
       "priority": false,
       "still_blacklisted": true,
-      "description": "红果短剧 iOS 越狱插件安装包与使用说明",
-      "language": null,
-      "pushed_at": "2026-11-29T18:50:29Z",
+      "description": "",
+      "language": "JavaScript",
+      "pushed_at": "2026-12-01T07:09:06Z",
       "archived": false,
-      "stars": 10,
+      "stars": 1,
       "tier": "C",
       "tier_signals": [],
       "android_signal": false,
       "desktop_conflict": false,
       "reasons": [
-        "命中排除词「越狱」（非取流/解密方向）",
-        "命中模块/插件信号「插件」"
-      ],
-      "status": "NO_SIGNAL",
-      "recommendation": "无 A/B 级技术信号，维持黑名单"
-    },
-    {
-      "full_name": "it00021hot/hongguo-desktop",
-      "priority": false,
-      "still_blacklisted": true,
-      "description": "",
-      "language": "Rust",
-      "pushed_at": "2026-12-03T11:47:06Z",
-      "archived": false,
-      "stars": 48,
-      "tier": "C",
-      "tier_signals": [],
-      "android_signal": true,
-      "desktop_conflict": true,
-      "reasons": [
-        "命中桌面版信号「desktop」（描述中无安卓版本）"
+        "名称/描述/README 均未命中安卓客户端信号"
       ],
       "status": "NO_SIGNAL",
       "recommendation": "无 A/B 级技术信号，维持黑名单"
@@ -273,50 +257,50 @@
       "recommendation": "无 A/B 级技术信号，维持黑名单"
     },
     {
-      "full_name": "kennynokoo/hongguo-tv-releases",
+      "full_name": "kazuki-hehe/hongguo-desktop",
       "priority": false,
-      "still_blacklisted": true,
-      "description": "紅果 Hongguo Windows 桌面客户端",
-      "language": null,
-      "pushed_at": "2026-12-04T13:57:49Z",
-      "archived": false,
-      "stars": 1,
-      "tier": "C",
-      "tier_signals": [],
-      "android_signal": false,
-      "desktop_conflict": true,
-      "reasons": [
-        "命中桌面版信号「windows」（描述中无安卓版本）"
-      ],
-      "status": "NO_SIGNAL",
-      "recommendation": "无 A/B 级技术信号，维持黑名单"
-    },
-    {
-      "full_name": "kiroswu/hongguo-shortdramabox",
-      "priority": false,
-      "still_blacklisted": true,
-      "description": "红果短剧电脑版，非官方，极致小巧（约6M）、免安装、免登录、无广告、跨平台（支持Windows、MacOS和Linux）、跨设备。免费使用！QQ群211651420",
-      "language": "TypeScript",
-      "pushed_at": "2026-12-04T03:03:54Z",
-      "archived": false,
-      "stars": 657,
-      "tier": "C",
-      "tier_signals": [],
-      "android_signal": false,
-      "desktop_conflict": true,
-      "reasons": [
-        "命中桌面版信号「windows」（描述中无安卓版本）"
-      ],
-      "status": "NO_SIGNAL",
-      "recommendation": "无 A/B 级技术信号，维持黑名单"
-    },
-    {
-      "full_name": "xycvip/HongGuoAPI",
-      "priority": true,
       "still_blacklisted": true,
       "description": "",
       "language": null,
-      "pushed_at": "2026-12-04T12:36:02Z",
+      "pushed_at": "2026-11-29T14:38:26Z",
+      "archived": false,
+      "stars": 0,
+      "tier": "C",
+      "tier_signals": [],
+      "android_signal": false,
+      "desktop_conflict": true,
+      "reasons": [
+        "命中桌面版信号「desktop」（描述中无安卓版本）"
+      ],
+      "status": "NO_SIGNAL",
+      "recommendation": "无 A/B 级技术信号，维持黑名单"
+    },
+    {
+      "full_name": "KEJIYUNB/hongguo",
+      "priority": false,
+      "still_blacklisted": true,
+      "description": "红果免费短剧模块",
+      "language": "Kotlin",
+      "pushed_at": "2026-12-04T13:10:39Z",
+      "archived": false,
+      "stars": 194,
+      "tier": "C",
+      "tier_signals": [],
+      "android_signal": true,
+      "desktop_conflict": false,
+      "reasons": [
+        "命中模块/插件信号「模块」"
+      ],
+      "status": "NO_SIGNAL",
+      "recommendation": "无 A/B 级技术信号，维持黑名单"
+    },
+    {
+      "full_name": "Ruizoy/hongguo-open-player",
+      "priority": false,
+      "still_blacklisted": true,
+      "description": "",
+      "language": "JavaScript",
+      "pushed_at": "2026-11-30T02:12:51Z",
       "archived": false,
       "stars": 0,
       "tier": "C",
@@ -330,17 +314,36 @@
       "recommendation": "无 A/B 级技术信号，维持黑名单"
     },
     {
-      "full_name": "yuchen0x1/HongGuo-PC",
-      "priority": false,
+      "full_name": "xycvip/HongGuoAPI",
+      "priority": true,
       "still_blacklisted": true,
-      "description": "红果短剧 Windows 桌面客户端，支持搜索、播放、追剧、下载管理、断点续看和本地剧库。",
-      "language": "JavaScript",
-      "pushed_at": "2026-12-04T14:26:17Z",
+      "description": "",
+      "language": null,
+      "pushed_at": "2026-12-05T17:37:32Z",
       "archived": false,
-      "stars": 13,
+      "stars": 0,
       "tier": "C",
       "tier_signals": [],
       "android_signal": false,
+      "desktop_conflict": false,
+      "reasons": [
+        "名称/描述/README 均未命中安卓客户端信号"
+      ],
+      "status": "NO_SIGNAL",
+      "recommendation": "无 A/B 级技术信号，维持黑名单"
+    },
+    {
+      "full_name": "yangbin1322/hongguo-player",
+      "priority": false,
+      "still_blacklisted": true,
+      "description": "红果短剧电脑版 · 不用安卓模拟器，直接在 Windows / macOS 上刷红果短剧 · 国内下载: hongguo.235698.xyz · 打不开用蓝奏云 (无需密码): wwalp.lanzout.com/b0rbj88ji",
+      "language": null,
+      "pushed_at": "2026-12-03T11:16:45Z",
+      "archived": false,
+      "stars": 5964,
+      "tier": "C",
+      "tier_signals": [],
+      "android_signal": true,
       "desktop_conflict": true,
       "reasons": [
         "命中桌面版信号「windows」（描述中无安卓版本）"
@@ -349,28 +352,15 @@
       "recommendation": "无 A/B 级技术信号，维持黑名单"
     },
     {
-      "full_name": "yz418748196/hongguo-landscape-lite",
-      "priority": false,
-      "still_blacklisted": true,
-      "description": "红果短剧 Google Play 版 7.3.1.32 的平板横屏轻量模块，基于 KEJIYUNB/hongguo 1.0.1。",
-      "language": null,
-      "pushed_at": "2026-11-29T12:42:52Z",
-      "archived": false,
-      "stars": 0,
-      "tier": "C",
-      "tier_signals": [],
-      "android_signal": true,
-      "desktop_conflict": false,
-      "reasons": [
-        "命中排除词「轻量模块」（非取流/解密方向）",
-        "命中模块/插件信号「模块」"
-      ],
-      "status": "NO_SIGNAL",
-      "recommendation": "无 A/B 级技术信号，维持黑名单"
-    },
-    {
       "full_name": "smgcd/qiyuan-reader",
       "priority": true,
+      "still_blacklisted": true,
+      "status": "GONE",
+      "reason": "仓库不可达 / 已私有化 / 被限制"
+    },
+    {
+      "full_name": "waligoraamodio288-rgb/hongguo-desktop-releases",
+      "priority": false,
       "still_blacklisted": true,
       "status": "GONE",
       "reason": "仓库不可达 / 已私有化 / 被限制"

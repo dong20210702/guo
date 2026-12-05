@@ -1,33 +1,26 @@
 # 黑名单轻量复审
 
-生成时间：2026-12-05T10:18:36+08:00 · 模式：light · 本轮 core 请求 18 次（README 走 raw，不耗 core）
+生成时间：2026-12-06T03:05:25+08:00 · 模式：light · 本轮 core 请求 18 次（README 走 raw，不耗 core）
 
 > 本清单**不修改白名单**。确认某仓库现在符合要求后，请手动从 `config.json` 的 `admission.blacklist` 移除其 `full_name`，下一轮扫描即会重新纳入。
 
-本轮结果：建议放回 1 · 继续观察 8 · 无技术信号 8 · 失联 1 · 异常 0
+本轮结果：建议放回 2 · 继续观察 7 · 无技术信号 7 · 失联 2 · 异常 0
 
-## 建议人工确认后放回（1）
+## 建议人工确认后放回（2）
 
 技术信号 A/B 且已满足安卓客户端准入。
 
-- **chengxue-official/hongguoA** `[优先复审]` · tier=B · 语言=JavaScript · 最近推送=2026-12-04T13:40:25Z
+- **chengxue-official/hongguoA** `[优先复审]` · tier=B · 语言=JavaScript · 最近推送=2026-12-05T11:01:55Z
   - 技术信号：directory
   - 建议：建议人工确认后从 blacklist 移除，下一轮扫描即会重新纳入
+- **owen800q/samsung-hongguo-drama** · tier=A · 语言=JavaScript · 最近推送=2026-12-05T06:52:29Z
+  - 技术信号：cenc, 解密
+  - 建议：建议人工确认后从 blacklist 移除，下一轮扫描即会重新纳入
 
-## 技术相关但暂不符合（8）
+## 技术相关但暂不符合（7）
 
 仍有 CENC / 解密 / 取流信号，但平台或类型规则未通过；后期维护可能转正。
 
-- **alanbulan/hongguo-shadowrocket** · tier=A · 语言=- · 最近推送=2026-11-29T05:51:27Z
-  - 技术信号：解密
-  - 描述：红果短剧去广告 Shadowrocket 模块（合并版）：广告接口 + 素材 + 视频本体三层拦截，无需 HTTPS 解密
-  - 未通过原因：命中排除词「shadowrocket」（非取流/解密方向）；命中模块/插件信号「模块」
-  - 建议：仍有技术信号，但当前未满足准入规则，继续观察
-- **dddmiku/hongguo-desktop** · tier=A · 语言=TypeScript · 最近推送=2026-12-03T14:13:10Z
-  - 技术信号：取流, 解密
-  - 描述：独立源码架构的红果桌面播放器 · Electron / React / TypeScript
-  - 未通过原因：命中桌面版信号「桌面」（描述中无安卓版本）
-  - 建议：仍有技术信号，但当前未满足准入规则，继续观察
 - **frodobots-org/robocap-decryption-sdk** `[优先复审]` · tier=A · 语言=Python · 最近推送=2026-12-01T06:46:00Z
   - 技术信号：cenc, decrypt
   - 描述：Python and Ruby SDKs for RoboCap customer-side decryption: manage RSA key bundles and vaults, import/delete keys, unwrap CENC content   keys, decrypt MP4/CENC m
@@ -38,12 +31,12 @@
   - 描述：红果/河马/西饭三源短剧下载器｜1080p无水印MP4批量下载、ByteVC2自动解密、在线播放、上新监控｜果核短剧下载（Windows免安装单文件，免费试用）
   - 未通过原因：命中排除词「免费试用」（非取流/解密方向）；命中非客户端工具信号「监控」
   - 建议：仍有技术信号，但当前未满足准入规则，继续观察
-- **m314dev/m314dl** `[优先复审]` · tier=A · 语言=Go · 最近推送=2026-12-01T18:49:41Z
-  - 技术信号：cenc, decrypt
+- **m314dev/m314dl** `[优先复审]` · tier=A · 语言=Go · 最近推送=2026-12-05T02:41:56Z
+  - 技术信号：aes-ctr, cdm, cenc, decrypt, saio, saiz, senc, widevine
   - 描述：Fast HLS and DASH (m3u8, mpd) downloader in one Go binary. Decrypts CENC and cbcs in process, no mp4decrypt. Live recording, IPTV lists, subtitles, resume, rest
   - 未通过原因：命中非客户端工具信号「downloader」
   - 建议：仍有技术信号，但当前未满足准入规则，继续观察
-- **margbug01/MyDouyin** `[优先复审]` · tier=A · 语言=Go · 最近推送=2026-12-04T13:21:17Z
+- **margbug01/MyDouyin** `[优先复审]` · tier=A · 语言=Go · 最近推送=2026-12-05T17:00:35Z
   - 技术信号：cenc, moov, 解密
   - 描述：开源原生抖音桌面客户端 & 红果短剧电脑版（macOS / Windows）｜Go + MyGo 非 Electron、免安卓模拟器，支持引力场、原生硬解不写盘、流式解密与弹幕评论 · Native Douyin & Hongguo Short Drama desktop client
   - 未通过原因：命中桌面版信号「windows」（描述中无安卓版本）
@@ -53,51 +46,51 @@
   - 描述：Unofficial web client for Hongguo short dramas (Go + Vue 3, login-free, client-side CENC decryption & HEIC decoding)
   - 未通过原因：名称/描述/README 均未命中安卓客户端信号
   - 建议：仍有技术信号，但当前未满足准入规则，继续观察
+- **OOIUa/hongguo-ios** · tier=A · 语言=Swift · 最近推送=2026-12-04T05:22:27Z
+  - 技术信号：cenc, 解密
+  - 描述：红果短剧 iOS版 · 原生 SwiftUI 客户端 · 支持账号登录、播放历史、收藏、倍速、自动连播、弹幕等，绿色纯净版，去除无用模块，极简安装包
+  - 未通过原因：命中模块/插件信号「模块」
+  - 建议：仍有技术信号，但当前未满足准入规则，继续观察
 - **Zhaokangbo/hongguo-rust** `[优先复审]` · tier=A · 语言=Rust · 最近推送=2026-12-04T12:38:48Z
   - 技术信号：cenc, moov, saio, saiz, 解密
   - 描述：红果短剧 Windows 电脑版开源客户端 (Hongguo Short Drama Desktop Player) — Rust + Tauri 2 + libmpv 原生构建，免模拟器，支持 1080P、原站弹幕、扫码登录双向同步、WebDAV/NAS 与本地影院
   - 未通过原因：命中桌面版信号「windows」（描述中无安卓版本）
   - 建议：仍有技术信号，但当前未满足准入规则，继续观察
 
-## 无技术信号（8）
+## 无技术信号（7）
 
 README 与描述均无 A/B 级技术信号，维持黑名单。
 
-- **5hux1n/hongguofn** · tier=C · 语言=- · 最近推送=2026-11-29T18:50:29Z
-  - 描述：红果短剧 iOS 越狱插件安装包与使用说明
-  - 未通过原因：命中排除词「越狱」（非取流/解密方向）；命中模块/插件信号「插件」
-  - 建议：无 A/B 级技术信号，维持黑名单
-- **it00021hot/hongguo-desktop** · tier=C · 语言=Rust · 最近推送=2026-12-03T11:47:06Z
-  - 未通过原因：命中桌面版信号「desktop」（描述中无安卓版本）
+- **524176178-debug/hongguo-ios** · tier=C · 语言=JavaScript · 最近推送=2026-12-01T07:09:06Z
+  - 未通过原因：名称/描述/README 均未命中安卓客户端信号
   - 建议：无 A/B 级技术信号，维持黑名单
 - **Jerryx333/hongguo-oss** `[优先复审]` · tier=C · 语言=Swift · 最近推送=2026-12-03T17:00:41Z
   - 描述：红果短剧非官方开源客户端（iOS，安卓规划中），GPL-3.0，基于 OOIUa/hongguo-ios 独立维护
   - 建议：无 A/B 级技术信号，维持黑名单
-- **kennynokoo/hongguo-tv-releases** · tier=C · 语言=- · 最近推送=2026-12-04T13:57:49Z
-  - 描述：紅果 Hongguo Windows 桌面客户端
-  - 未通过原因：命中桌面版信号「windows」（描述中无安卓版本）
+- **kazuki-hehe/hongguo-desktop** · tier=C · 语言=- · 最近推送=2026-11-29T14:38:26Z
+  - 未通过原因：命中桌面版信号「desktop」（描述中无安卓版本）
   - 建议：无 A/B 级技术信号，维持黑名单
-- **kiroswu/hongguo-shortdramabox** · tier=C · 语言=TypeScript · 最近推送=2026-12-04T03:03:54Z
-  - 描述：红果短剧电脑版，非官方，极致小巧（约6M）、免安装、免登录、无广告、跨平台（支持Windows、MacOS和Linux）、跨设备。免费使用！QQ群211651420
-  - 未通过原因：命中桌面版信号「windows」（描述中无安卓版本）
+- **KEJIYUNB/hongguo** · tier=C · 语言=Kotlin · 最近推送=2026-12-04T13:10:39Z
+  - 描述：红果免费短剧模块
+  - 未通过原因：命中模块/插件信号「模块」
   - 建议：无 A/B 级技术信号，维持黑名单
-- **xycvip/HongGuoAPI** `[优先复审]` · tier=C · 语言=- · 最近推送=2026-12-04T12:36:02Z
+- **Ruizoy/hongguo-open-player** · tier=C · 语言=JavaScript · 最近推送=2026-11-30T02:12:51Z
   - 未通过原因：名称/描述/README 均未命中安卓客户端信号
   - 建议：无 A/B 级技术信号，维持黑名单
-- **yuchen0x1/HongGuo-PC** · tier=C · 语言=JavaScript · 最近推送=2026-12-04T14:26:17Z
-  - 描述：红果短剧 Windows 桌面客户端，支持搜索、播放、追剧、下载管理、断点续看和本地剧库。
+- **xycvip/HongGuoAPI** `[优先复审]` · tier=C · 语言=- · 最近推送=2026-12-05T17:37:32Z
+  - 未通过原因：名称/描述/README 均未命中安卓客户端信号
+  - 建议：无 A/B 级技术信号，维持黑名单
+- **yangbin1322/hongguo-player** · tier=C · 语言=- · 最近推送=2026-12-03T11:16:45Z
+  - 描述：红果短剧电脑版 · 不用安卓模拟器，直接在 Windows / macOS 上刷红果短剧 · 国内下载: hongguo.235698.xyz · 打不开用蓝奏云 (无需密码): wwalp.lanzout.com/b0rbj88ji
   - 未通过原因：命中桌面版信号「windows」（描述中无安卓版本）
   - 建议：无 A/B 级技术信号，维持黑名单
-- **yz418748196/hongguo-landscape-lite** · tier=C · 语言=- · 最近推送=2026-11-29T12:42:52Z
-  - 描述：红果短剧 Google Play 版 7.3.1.32 的平板横屏轻量模块，基于 KEJIYUNB/hongguo 1.0.1。
-  - 未通过原因：命中排除词「轻量模块」（非取流/解密方向）；命中模块/插件信号「模块」
-  - 建议：无 A/B 级技术信号，维持黑名单
 
-## 已失联（1）
+## 已失联（2）
 
 仓库 404 / 私有化 / 被限制，下一轮仍会重试。
 
 - **smgcd/qiyuan-reader** `[优先复审]` · tier=- · 语言=- · 最近推送=-
+- **waligoraamodio288-rgb/hongguo-desktop-releases** · tier=- · 语言=- · 最近推送=-
 
 ## 复审异常（0）
 
