@@ -29,10 +29,14 @@ config.json                种子清单 + 三级关键词 + 阈值 + 准入规�
 data.json                  全量快照（自动生成，必须提交）
 REPORT.md                  人读日报（自动生成，必须提交）
 scan_state.json            run_index + Release 基线（自动生成，必须提交）
+recheck.json               黑名单复审候选清单（机器读，自动生成，必须提交）
+RECHECK.md                 黑名单复审候选清单（人读，自动生成，必须提交）
+recheck_state.json         复审轮转游标 + 历史（自动生成，必须提交）
 requirements.txt           requests / tzdata 两个
 .github/workflows/scan.yml       定时 + 手动触发（主扫描）
 .github/workflows/watchdog.yml   新鲜度看门狗 A（:09/:39，陈旧时补触发 Scan）
 .github/workflows/watchdog-b.yml 新鲜度看门狗 B（:24/:54，与 A 错峰叠加命中率）
+.github/workflows/recheck.yml    黑名单轻量复审（每 2 天，UTC 11:00）
 ```
 
 ## 触发时间
@@ -57,6 +61,25 @@ requirements.txt           requests / tzdata 两个
   3 次、曾出现 5 小时空窗；`GITHUB_TOKEN` 触发的 workflow 不能再触发别的 workflow（防递归），
   故补触发必须用 Secret `DISPATCH_TOKEN`（PAT，加密存放，不落源码）。
 - 完全在 GitHub 云端运行，不依赖本地机器或第三方 cron 服务。
+
+### 黑名单轻量复审（每 2 天）
+
+当初不符合要求而被清退的仓库，后期维护后可能又符合了。这套复审只**产出候选清单**，
+绝不自动放行——黑名单是逐个判定过的，不能让机器推翻人工结论。
+
+- `.github/workflows/recheck.yml`：`0 11 */2 * *`（UTC）→ 北京 19:00，每 2 天 1 次。
+  UTC 11:00 不在 Scan 的扫描小时（0,2,…,16 的 `:17`），和 watchdog 的 `:09/:24/:39/:54`
+  也错开 9 分钟以上；`concurrency: recheck` 独立分组，不与主扫描互踩。
+- `python scanner.py --recheck`：每轮约 18 次 core（10 个 `admission.recheck.priority`
+  全复审 + `normal_per_run=8` 个常规仓库按游标轮转，若干轮覆盖全部 46 个），
+  README 走 raw 不耗 core。实测峰值远低于 `GITHUB_TOKEN` 的 1000 次/小时。
+- 判定口径：`description` 决定桌面/插件/工具否决（README 里出现的 Windows/module 不算），
+  README 前 3000 字符只用来补安卓信号；"免安卓模拟器"这类反话先剔除，所以纯桌面版
+  即使 README 里有「安卓」也不会被误判成安卓客户端，只会进「继续观察」。
+- 产出 `recheck.json` / `RECHECK.md`，分「建议放回 / 继续观察 / 无技术信号 / 失联 / 异常」五档。
+  **不修改白名单**：确认某仓库后要人工从 `config.json` 的 `admission.blacklist`
+  移除其 `full_name`，下一轮主扫描才会重新纳入。
+- `python scanner.py --recheck --dry-run` 只打印不落盘，也不推进轮转游标。
 
 ## 情报提取逻辑（这才是重点）
 
@@ -218,6 +241,12 @@ GITHUB_TOKEN=ghp_xxx python scanner.py --no-discover
 
 # 真跑（会覆盖 data.json / REPORT.md / scan_state.json）
 GITHUB_TOKEN=ghp_xxx NTFY_TOPIC=hg-xxx python scanner.py
+
+# 黑名单复审 dry-run：只打印候选统计，不落盘、不推进游标
+GITHUB_TOKEN=ghp_xxx python scanner.py --recheck --dry-run
+
+# 黑名单复审真跑（只写 recheck.json / RECHECK.md / recheck_state.json，不动白名单）
+GITHUB_TOKEN=ghp_xxx python scanner.py --recheck
 ```
 
 本地真跑记得 `git checkout -- data.json REPORT.md scan_state.json` 收回，

@@ -1494,6 +1494,307 @@ def run(args: argparse.Namespace) -> int:
     return 0
 
 
+# ---------------------------------------------------------------- 黑名单轻量复审
+
+
+def _recheck_targets(cfg: dict, state: dict) -> tuple[list[str], int, int]:
+    """0 次请求。优先组每轮全复审，其余黑名单按游标轮转，避免 46 个全量重扫浪费 core。
+
+    priority 是「技术相关但被平台/类型规则误伤的少数」，由人工从历史技术信号里挑出；
+    已不在黑名单里的（用户手工放行过）不再复审——它们已被正常扫描覆盖。
+    """
+    adm = cfg.get("admission") or {}
+    rc = adm.get("recheck") or {}
+    blacklist = [str(k).strip() for k in (adm.get("blacklist") or []) if str(k).strip()]
+    bl = {n.lower() for n in blacklist}
+    priority = [
+        p for p in (str(k).strip() for k in (rc.get("priority") or []))
+        if p and p.lower() in bl
+    ]
+    pl = {p.lower() for p in priority}
+    normal = [n for n in blacklist if n.lower() not in pl]
+    per = max(0, int(rc.get("normal_per_run", 8)))
+    n_normal = len(normal)
+    cursor = int(state.get("cursor") or 0) % n_normal if n_normal else 0
+    picked = list(dict.fromkeys(priority + normal[cursor:cursor + per]))
+    next_cursor = (cursor + per) % n_normal if n_normal else 0
+    return picked, next_cursor, n_normal
+
+
+def _recheck_platform(
+    name: str, description: str, readme: str, pf: dict
+) -> tuple[str | None, bool, bool]:
+    """0 次请求。复审专用平台判定：README 只补安卓信号，不拿它的 windows/module 误伤。
+
+    常规 discover() 只看 name+description（严格模式），这是当初清退这批仓库的口径。
+    复审要发现「后来加了安卓支持但没改描述」的仓库，所以把 README 前 3000 字符
+    也纳入安卓信号；但桌面/插件/工具的否决仍只看 description——README 里随便一个
+    "Windows"/"module" 就一票否决的话，几乎全部仓库都会被挡掉，复审就没有意义了。
+
+    两个防误判（2026-12-05 实测踩到）：
+      · "免安卓模拟器" / "不用安卓模拟器" 里的「安卓」是反话，剔除后再找安卓信号，
+        否则所有纯桌面版都会因为这句常见宣传语被当成安卓客户端。
+      · 描述命中桌面版信号但描述本身没有安卓信号时，即便 README 里提到安卓，
+        也只标 desktop_conflict=True 降级到 WATCH，绝不进「建议放回」。
+
+    返回 (拒绝原因, 是否命中安卓信号, 描述级桌面版冲突)。
+    """
+    if not pf or not pf.get("enabled"):
+        return None, True, False
+    desc_raw = f"{name} {description}".lower()
+    desc = desc_raw
+    head = (readme or "")[:3000].lower()
+    # 反话短语先剔除，否则「免安卓模拟器」会命中 android_signals 里的「安卓」；
+    # desktop_hit 仍用原文判定——这句本身就是桌面版信号，不能一起剔掉。
+    for negated in ("免安卓模拟器", "不用安卓模拟器", "无需安卓模拟器", "不需要安卓模拟器"):
+        desc = desc.replace(negated, "")
+        head = head.replace(negated, "")
+    android = [str(k).lower() for k in (pf.get("android_signals") or [])]
+    has_android_desc = any(k in desc for k in android)
+    has_android = has_android_desc or any(k in head for k in android)
+    desktop_hit = next(
+        (str(b).lower() for b in (pf.get("desktop_signals") or []) if str(b).lower() in desc_raw),
+        None,
+    )
+
+    # 模块/插件/非客户端工具一票否决，与 platform_reason() 保持一致
+    for group, label in (
+        ("plugin_signals", "模块/插件信号"),
+        ("tool_signals", "非客户端工具信号"),
+    ):
+        for bad in (str(k).lower() for k in (pf.get(group) or [])):
+            if bad in desc:
+                return f"命中{label}「{bad}」", has_android, False
+    if desktop_hit and not has_android_desc:
+        return f"命中桌面版信号「{desktop_hit}」（描述中无安卓版本）", has_android, True
+    if not has_android:
+        return "名称/描述/README 均未命中安卓客户端信号", has_android, False
+    return None, has_android, False
+
+
+def _recheck_one(
+    session: requests.Session,
+    full_name: str,
+    cfg: dict,
+    book: KeywordBook,
+    guard: Callable[[], None],
+    now: datetime,
+) -> dict:
+    """core 1 次（meta，改名 2 次）+ raw README 若干次。产出单个仓库的复审结论。
+
+    绝不写 config/data/state——判定与放行是两件事，放行必须人工确认。
+    """
+    adm = cfg.get("admission") or {}
+    rc = adm.get("recheck") or {}
+    pf = adm.get("platform_filter") or {}
+    max_age = int(adm.get("max_pushed_age_days", 90))
+    name_kw = [str(k).lower() for k in (adm.get("name_keywords") or [])]
+    exclude_kw = [str(k).lower() for k in (adm.get("exclude_keywords") or [])]
+    priority = {str(k).lower() for k in (rc.get("priority") or [])}
+
+    item: dict = {
+        "full_name": full_name,
+        "priority": full_name.lower() in priority,
+        "still_blacklisted": True,
+    }
+    try:
+        status, meta, relocated = fetch_repo_meta(session, full_name, guard)
+    except RateLimitExceeded:
+        raise
+    except Exception as exc:
+        item.update(status="ERROR", reason=f"meta 请求异常: {type(exc).__name__}: {exc}")
+        return item
+
+    if status != "ok" or not meta:
+        item.update(
+            status="GONE" if status == "gone" else "ERROR",
+            reason="仓库不可达 / 已私有化 / 被限制" if status == "gone" else "meta 请求失败",
+        )
+        return item
+
+    item["full_name"] = meta.get("full_name") or full_name
+    item["description"] = meta.get("description") or ""
+    item["language"] = meta.get("language")
+    item["pushed_at"] = meta.get("pushed_at")
+    item["archived"] = bool(meta.get("archived"))
+    item["stars"] = meta.get("stargazers_count") or 0
+    if relocated:
+        item["renamed_from"] = relocated
+
+    max_chars = int((cfg.get("tech_tier") or {}).get("README_MAX_CHARS", 20000))
+    readme = fetch_readme(session, item["full_name"], max_chars)
+    p0 = book.match([item["description"], readme])["P0"]
+    tier, signals = classify_tier(item["description"], readme, p0, cfg)
+    item["tier"] = tier
+    item["tier_signals"] = signals
+
+    # 复用既有准入里的 fork / archived / 时效 / 排除词 / 主题词判定，
+    # 但 pf=None 跳过平台过滤——平台规则由上面的 _recheck_platform 用 README 补信号后判定。
+    base_reason = _admission_reason(
+        {
+            "name": item["full_name"].split("/")[-1],
+            "description": item["description"],
+            "fork": bool(meta.get("fork")),
+            "archived": bool(meta.get("archived")),
+            "pushed_at": meta.get("pushed_at"),
+        },
+        book, name_kw, exclude_kw, max_age, now, None,
+    )
+    platform_reason_value, has_android, desktop_conflict = _recheck_platform(
+        item["full_name"], item["description"], readme, pf
+    )
+    item["android_signal"] = has_android
+    item["desktop_conflict"] = desktop_conflict
+    item["reasons"] = [r for r in (base_reason, platform_reason_value) if r]
+
+    if tier in ("A", "B") and not item["reasons"]:
+        item["status"] = "CANDIDATE"
+        item["recommendation"] = "建议人工确认后从 blacklist 移除，下一轮扫描即会重新纳入"
+    elif tier in ("A", "B"):
+        item["status"] = "WATCH"
+        item["recommendation"] = "仍有技术信号，但当前未满足准入规则，继续观察"
+    else:
+        item["status"] = "NO_SIGNAL"
+        item["recommendation"] = "无 A/B 级技术信号，维持黑名单"
+    return item
+
+
+def _build_recheck_md(payload: dict) -> str:
+    """0 次请求。人读清单，明确写着「不自动放行」。"""
+    st = payload["stats"]
+    lines = [
+        "# 黑名单轻量复审",
+        "",
+        f"生成时间：{payload['generated_at']} · 模式：light · "
+        f"本轮 core 请求 {payload['requests']['core']} 次（README 走 raw，不耗 core）",
+        "",
+        "> 本清单**不修改白名单**。确认某仓库现在符合要求后，请手动从 `config.json` "
+        "的 `admission.blacklist` 移除其 `full_name`，下一轮扫描即会重新纳入。",
+        "",
+        "本轮结果：建议放回 "
+        f"{st.get('CANDIDATE', 0)} · 继续观察 {st.get('WATCH', 0)} · "
+        f"无技术信号 {st.get('NO_SIGNAL', 0)} · 失联 {st.get('GONE', 0)} · "
+        f"异常 {st.get('ERROR', 0)}",
+        "",
+    ]
+    groups = [
+        ("CANDIDATE", "建议人工确认后放回", "技术信号 A/B 且已满足安卓客户端准入。"),
+        ("WATCH", "技术相关但暂不符合", "仍有 CENC / 解密 / 取流信号，但平台或类型规则未通过；后期维护可能转正。"),
+        ("NO_SIGNAL", "无技术信号", "README 与描述均无 A/B 级技术信号，维持黑名单。"),
+        ("GONE", "已失联", "仓库 404 / 私有化 / 被限制，下一轮仍会重试。"),
+        ("ERROR", "复审异常", "请求失败，下一轮重试。"),
+    ]
+    for key, title, desc in groups:
+        subset = [i for i in payload["items"] if i.get("status") == key]
+        lines += [f"## {title}（{len(subset)}）", "", desc, ""]
+        if not subset:
+            lines += ["_无_", ""]
+            continue
+        for i in subset:
+            tag = " `[优先复审]`" if i.get("priority") else ""
+            lines.append(
+                f"- **{i['full_name']}**{tag} · tier={i.get('tier', '-')} · "
+                f"语言={i.get('language') or '-'} · 最近推送={i.get('pushed_at') or '-'}"
+            )
+            if i.get("tier_signals"):
+                lines.append(f"  - 技术信号：{', '.join(i['tier_signals'])}")
+            if i.get("description"):
+                lines.append(f"  - 描述：{i['description'][:160]}")
+            if i.get("reasons"):
+                lines.append(f"  - 未通过原因：{'；'.join(i['reasons'])}")
+            if i.get("recommendation"):
+                lines.append(f"  - 建议：{i['recommendation']}")
+        lines.append("")
+    return "\n".join(lines)
+
+
+def run_recheck(args: argparse.Namespace) -> int:
+    """黑名单轻量复审（--recheck）：每 2 天 1 次，只产出候选清单，不改 config / data。"""
+    root = Path(args.root).resolve()
+    config_path = Path(args.config).resolve() if args.config else root / "config.json"
+    out_path = root / "recheck.json"
+    md_path = root / "RECHECK.md"
+    state_path = root / "recheck_state.json"
+
+    cfg = load_json(config_path) or {}
+    if not cfg.get("seed_repos"):
+        log(f"! 配置为空或缺少 seed_repos: {config_path}")
+        return 1
+    rc = (cfg.get("admission") or {}).get("recheck") or {}
+    if rc.get("enabled", True) is False:
+        log("· admission.recheck.enabled=false，跳过复审")
+        return 0
+
+    state = load_json(state_path) or {}
+    targets, next_cursor, n_normal = _recheck_targets(cfg, state)
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    if not token:
+        log("! 未检测到 GITHUB_TOKEN：匿名 core 只有 60/h，复审约 18 次仍可跑但没余量")
+    session = make_session(token)
+    guard_cfg = cfg.get("request") or {}
+    guard = Guard(
+        every=max(1, int(guard_cfg.get("serialize_above", 50))),
+        sleep_sec=float(guard_cfg.get("per_repo_sleep_sec", 0.2)),
+    )
+    book = KeywordBook(cfg)
+    now = now_utc()
+
+    n_priority = sum(1 for n in targets if n.lower() in {str(p).lower() for p in (rc.get("priority") or [])})
+    log(
+        f"· 轻量复审 {len(targets)} 个黑名单仓库"
+        f"（优先 {n_priority} + 常规轮转 {len(targets) - n_priority}，常规池 {n_normal} 个）"
+    )
+    items: list[dict] = []
+    for name in targets:
+        try:
+            item = _recheck_one(session, name, cfg, book, guard, now)
+        except RateLimitExceeded as exc:
+            log(f"! {exc} → 中断复审，保留上一版清单")
+            return 1
+        except Exception as exc:
+            item = {"full_name": name, "status": "ERROR", "reason": f"{type(exc).__name__}: {exc}"}
+        items.append(item)
+        log(
+            f"  · {item['full_name']}: {item.get('status')} tier={item.get('tier', '-')} "
+            f"{','.join(item.get('tier_signals') or [])[:60]}"
+        )
+
+    order = {"CANDIDATE": 0, "WATCH": 1, "NO_SIGNAL": 2, "GONE": 3, "ERROR": 4}
+    items.sort(key=lambda x: (order.get(x.get("status"), 9), x["full_name"].lower()))
+    stats = {k: sum(1 for i in items if i.get("status") == k) for k in order}
+    payload = {
+        "generated_at": iso_bj(),
+        "mode": "light",
+        "requests": {"core": len(targets), "readme_raw": len(targets)},
+        "stats": stats,
+        "cursor": next_cursor,
+        "items": items,
+        "note": "本清单不修改白名单；确认后请手动从 config.json 的 admission.blacklist 移除对应 full_name",
+    }
+
+    if args.dry_run:
+        print(json.dumps(
+            {k: payload[k] for k in ("generated_at", "mode", "requests", "stats", "cursor")},
+            ensure_ascii=False, indent=2,
+        ))
+        for i in items:
+            print(f"  {i.get('status'):10} {i['full_name']}  {','.join(i.get('tier_signals') or [])}")
+        log("· dry-run：未写入任何文件，未推进游标")
+        return 0
+
+    write_json_atomic(out_path, payload)
+    write_text_atomic(md_path, _build_recheck_md(payload))
+    write_json_atomic(state_path, {
+        "last_run": payload["generated_at"],
+        "cursor": next_cursor,
+        "history": (state.get("history") or [])[-9:] + [
+            {"generated_at": payload["generated_at"], "stats": stats}
+        ],
+    })
+    log(f"· 复审完成：{stats}")
+    return 0
+
+
 def _apply_renames(names: list[str], pairs: list[tuple[str, str]]) -> list[str]:
     """0 次请求。把配置里的旧名字替换成 301 后的新名字，去重保序。"""
     mapping = {old.lower(): new for old, new in pairs}
@@ -1512,7 +1813,10 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(
         description="GitHub 第三方短剧客户端更新情报扫描器",
         formatter_class=argparse.RawDescriptionHelpFormatter,
-        epilog="示例：python scanner.py --dry-run   # 只打印会扫多少、推几条，不落盘",
+        epilog=(
+            "示例：python scanner.py --dry-run   # 只打印会扫多少、推几条，不落盘\n"
+            "      python scanner.py --recheck --dry-run   # 复审黑名单，只打印候选清单，不落盘"
+        ),
     )
     ap.add_argument("--dry-run", action="store_true", help="不写文件、不推送、不推进状态")
     ap.add_argument(
@@ -1522,10 +1826,15 @@ def main(argv: list[str] | None = None) -> int:
     )
     ap.add_argument("--config", default=None, help="config.json 路径（默认脚本同目录）")
     ap.add_argument("--root", default=str(Path(__file__).resolve().parent), help="工作目录（测试用）")
+    ap.add_argument(
+        "--recheck",
+        action="store_true",
+        help="轻量复审黑名单仓库，产出 recheck.json / RECHECK.md，不改白名单",
+    )
     args = ap.parse_args(argv)
 
     try:
-        return run(args)
+        return run_recheck(args) if args.recheck else run(args)
     except RateLimitExceeded as exc:
         log(f"! {exc}")
         return 1

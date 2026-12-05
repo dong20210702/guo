@@ -325,6 +325,23 @@
         "出海",
         "商务合作"
       ]
+    },
+    "recheck": {
+      "_comment": "黑名单轻量复审：每 2 天 1 次（recheck.yml，UTC 11:00 错峰扫描小时）。priority 每轮全复审——这些是技术相关但被平台/类型规则误伤的少数；normal_per_run 从其余黑名单按游标轮转，若干轮覆盖全部。只产出 recheck.json / RECHECK.md 候选清单，绝不自动改 blacklist/seed/discovered。",
+      "enabled": true,
+      "priority": [
+        "m314dev/m314dl",
+        "frodobots-org/robocap-decryption-sdk",
+        "xycvip/HongGuoAPI",
+        "meimingqi222/openhongguo-web",
+        "lingxiaoyiyu-hub/hongguo-duanju-download",
+        "margbug01/MyDouyin",
+        "jerryx333/hongguo-oss",
+        "zhaokangbo/hongguo-rust",
+        "chengxue-official/hongguoA",
+        "smgcd/qiyuan-reader"
+      ],
+      "normal_per_run": 8
     }
   },
   "request": {
