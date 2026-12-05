@@ -127,6 +127,47 @@
       "绿色版"
     ]
   },
+  "tech_tier": {
+    "_comment": "技术分档（项目目的：找 CENC/aes-ctr 逐帧解密+moov 补丁的相同实现与修复参考）。A=有解密/取流实现证据，B=仅有接口痕迹(video_model/medusa 等)，C=纯客户端壳子(无任何技术信号)。扫描器读 README(raw，不耗 core 额度)+description+提交 P0 综合判定，写入快照 tier 字段；App 本地兜底只用 description+hits。改信号词无需改代码。",
+    "enabled": true,
+    "README_MAX_CHARS": 20000,
+    "A_signal": [
+      "cenc",
+      "aes-ctr",
+      "aesctr",
+      "moov",
+      "decrypt",
+      "解密",
+      "取流",
+      "widevine",
+      "cdm",
+      "pssh",
+      "senc",
+      "saio",
+      "saiz",
+      "clearkey"
+    ],
+    "A_p0": [
+      "cenc",
+      "解密",
+      "取流"
+    ],
+    "B_p0": [
+      "video_model",
+      "video_detail",
+      "medusa",
+      "bookapi",
+      "klink_egdi",
+      "v1_",
+      "directory",
+      "接口变更"
+    ],
+    "B_signal": [
+      "m3u8",
+      "mpd",
+      "dash"
+    ]
+  },
   "search": {
     "_comment": "tier_a 每轮跑；tier_b 每 tier_b_every_n_runs 轮跑一次（按 run_index % n == 1 触发）。tier_c（cenc in:name,description）禁止单独使用，实测 1371 条绝大多数无关。",
     "tier_a": [

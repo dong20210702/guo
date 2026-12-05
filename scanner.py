@@ -356,6 +356,27 @@ def fetch_commits(
     return None
 
 
+def fetch_readme(
+    session: requests.Session, full_name: str, max_chars: int = 20000
+) -> str:
+    """读 README 正文做技术分档判定。走 raw.githubusercontent.com，不消耗 core 额度。
+
+    失败（无 README / 网络抖）一律返回空串，绝不让分档判定中断扫描。
+    只取开头 max_chars 字符——技术信号（cenc/moov/aes-ctr）几乎都在前段。
+    """
+    for branch in ("main", "master"):
+        try:
+            r = session.get(
+                f"https://raw.githubusercontent.com/{full_name}/{branch}/README.md",
+                timeout=20,
+            )
+            if r.status_code == 200 and r.text:
+                return r.text[:max_chars].lower()
+        except requests.RequestException:
+            pass
+    return ""
+
+
 def classify_repo_kind(meta: dict, commits: list[dict], asset_total: int) -> str:
     """0 次请求。RELEASE_ONLY 的仓库读 commit 只会得到 "v1.2.3"，别浪费额度。
 
@@ -524,6 +545,8 @@ def scan_repo(
         "latest_release": None,
         "commits": [],
         "hits": {"P0": [], "P1": [], "P2": []},
+        "tier": "C",
+        "tier_signals": [],
         "error": None,
         "renamed_from": None,
     }
@@ -597,6 +620,16 @@ def scan_repo(
         texts.append(latest["_body"])
         texts.extend(a["name"] for a in latest["assets"])
     record["hits"] = book.match(texts)
+
+    # --- 6b) 技术分档（README 走 raw，不耗 core 额度；失败退化成只用描述+P0）
+    tc = cfg.get("tech_tier") or {}
+    max_chars = int(tc.get("README_MAX_CHARS", 20000))
+    readme = fetch_readme(session, actual_name, max_chars)
+    tier, tier_signals = classify_tier(
+        record["description"], readme, record["hits"].get("P0") or [], cfg
+    )
+    record["tier"] = tier
+    record["tier_signals"] = tier_signals
 
     # --- 7) 边沿触发：只认「本轮新增」的动静
     alerts = decide_alerts(record, prev_repo, latest, book, cfg, now)
@@ -797,6 +830,39 @@ def _add_rejected(rejected: list[dict], full_name: str, reason: str) -> None:
     rejected.append({"full_name": full_name, "reason": reason})
 
 
+def classify_tier(
+    description: str, readme: str, p0_hits: list[str], cfg: dict
+) -> tuple[str, list[str]]:
+    """0 次请求。技术分档：项目目的是找 CENC/aes-ctr 逐帧解密 + moov 补丁的相同实现。
+
+    A = 有解密/取流实现证据（README 强信号 或 提交 P0 命中核心词）
+    B = 仅有接口痕迹（video_model/medusa/bookapi 等 P0 或 m3u8 等协议词）
+    C = 纯客户端壳子（无任何技术信号）
+
+    返回 (tier, 命中信号列表)。信号词全部来自 config.json 的 tech_tier 段，
+    改判定口径无需改代码。description 也纳入——App 本地兜底只有这两个字段。
+    """
+    tc = cfg.get("tech_tier") or {}
+    if not tc.get("enabled", True):
+        return "C", []
+    a_signal = [str(k).lower() for k in (tc.get("A_signal") or [])]
+    a_p0 = [str(k).lower() for k in (tc.get("A_p0") or [])]
+    b_p0 = [str(k).lower() for k in (tc.get("B_p0") or [])]
+    b_signal = [str(k).lower() for k in (tc.get("B_signal") or [])]
+
+    # 描述 + README 合并成技术文本；提交 P0 单独判定
+    blob = f"{description or ''} {readme or ''}".lower()
+    p0 = [str(k).lower() for k in (p0_hits or [])]
+
+    hits_a = [k for k in a_signal if k in blob] + [k for k in a_p0 if k in p0]
+    if hits_a:
+        return "A", sorted(set(hits_a))
+    hits_b = [k for k in b_p0 if k in p0] + [k for k in b_signal if k in blob]
+    if hits_b:
+        return "B", sorted(set(hits_b))
+    return "C", []
+
+
 def platform_reason(blob: str, pf: dict) -> str | None:
     """0 次请求。平台过滤：严格只留安卓客户端（含多端但带安卓的也算）。
 
@@ -947,6 +1013,7 @@ def build_lite(data: dict) -> dict:
                     for c in (r.get("commits") or [])[:2]
                 ],
                 "hits": r.get("hits") or {},
+                "tier": r.get("tier") or "C",
                 "error": r.get("error"),
                 "renamed_from": r.get("renamed_from"),
             }
@@ -1285,6 +1352,8 @@ def run(args: argparse.Namespace) -> int:
                 "latest_release": (prev or {}).get("latest_release"),
                 "commits": (prev or {}).get("commits", []),
                 "hits": (prev or {}).get("hits", {"P0": [], "P1": [], "P2": []}),
+                "tier": (prev or {}).get("tier", "C"),
+                "tier_signals": (prev or {}).get("tier_signals", []),
                 "error": f"扫描异常: {exc}",
                 "renamed_from": None,
             }
