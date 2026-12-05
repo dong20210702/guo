@@ -1,14 +1,1977 @@
 {
-  "generated_at": "2026-12-05T15:46:25+08:00",
+  "generated_at": "2026-12-05T21:42:04+08:00",
   "schema_version": 2,
   "stats": {
-    "total": 28,
-    "active": 27,
+    "total": 29,
+    "active": 28,
     "revived": 0,
     "lost": 0,
-    "new_release": 5
+    "new_release": 7
   },
   "repos": [
+    {
+      "id": 1461386790,
+      "full_name": "jiabenguiyin/hongguo-watch",
+      "owner": "jiabenguiyin",
+      "description": "红果短剧手表轻量客户端",
+      "stars": 67,
+      "forks": 0,
+      "language": "Kotlin",
+      "repo_kind": "MIXED",
+      "source": "discovered",
+      "pushed_at": "2026-12-05T13:40:49Z",
+      "gap_days": 0.0,
+      "state": "ACTIVE",
+      "last_notified_pushed_at": null,
+      "latest_release": {
+        "tag": "v0.6.6",
+        "published_at": "2026-12-04T14:45:26Z",
+        "is_new": false,
+        "prerelease": false,
+        "draft": false,
+        "assets": [
+          {
+            "name": "hongguo-watch-0.6.6-universal.apk",
+            "size": 20375318,
+            "download_count": 602,
+            "url": "https://github.com/jiabenguiyin/hongguo-watch/releases/download/v0.6.6/hongguo-watch-0.6.6-universal.apk"
+          },
+          {
+            "name": "SHA256SUMS.txt",
+            "size": 302,
+            "download_count": 3,
+            "url": "https://github.com/jiabenguiyin/hongguo-watch/releases/download/v0.6.6/SHA256SUMS.txt"
+          }
+        ],
+        "body": "## 更新内容\n- 修复已知问题\n- 优化体验（含：主推通用合包免选 ABI；首页推荐首屏对齐榜单快路径）\n\n## 安装包\n- **通用包：** `hongguo-watch-0.6.6-universal.apk`（同时含 ARM64 + ARM32）\n\nAndroid 7.0+ · versionCode 63 · 可使用同签名的旧版本覆盖安装",
+        "html_url": "https://github.com/jiabenguiyin/hongguo-watch/releases/tag/v0.6.6"
+      },
+      "commits": [
+        {
+          "sha": "0713276",
+          "message": "Merge pull request #101 from jiabenguiyin/cursor/lowend-crash-brightness-cefc",
+          "date": "2026-12-05T11:55:13Z"
+        },
+        {
+          "sha": "f6011ec",
+          "message": "fix: 低端表冷启动加固、亮度可到 0%、登录头像",
+          "date": "2026-12-05T10:54:54Z"
+        },
+        {
+          "sha": "8bfd3db",
+          "message": "Merge pull request #100 from jiabenguiyin/cursor/universal-apk-only-6391",
+          "date": "2026-12-04T14:58:53Z"
+        },
+        {
+          "sha": "1d5c09d",
+          "message": "chore(release): 以后只产出并上传 universal APK",
+          "date": "2026-12-04T14:54:46Z"
+        },
+        {
+          "sha": "aa0f73d",
+          "message": "Merge pull request #99 from jiabenguiyin/cursor/release-v0.6.6-d0cb",
+          "date": "2026-12-04T14:45:18Z"
+        },
+        {
+          "sha": "fc21231",
+          "message": "chore(release): 升版 v0.6.6 / versionCode 63",
+          "date": "2026-12-04T14:42:28Z"
+        },
+        {
+          "sha": "6c7e2e5",
+          "message": "Merge pull request #98 from jiabenguiyin/cursor/home-snappy-first-paint-d0cb",
+          "date": "2026-12-04T14:42:02Z"
+        },
+        {
+          "sha": "38258ab",
+          "message": "Merge pull request #97 from jiabenguiyin/cursor/universal-apk-primary-7671",
+          "date": "2026-12-04T14:41:57Z"
+        },
+        {
+          "sha": "d19f40b",
+          "message": "fix(home): HomeFeedCache 改用普通 File 读写，修 JVM 单测",
+          "date": "2026-12-04T14:38:20Z"
+        },
+        {
+          "sha": "85dff3d",
+          "message": "fix(home): 推荐首屏对齐榜单快路径，去掉半圈慢出",
+          "date": "2026-12-04T14:33:59Z"
+        },
+        {
+          "sha": "6ce967a",
+          "message": "chore(release): 主推 universal 合包，统一发行文件名",
+          "date": "2026-12-04T14:27:07Z"
+        },
+        {
+          "sha": "00454fa",
+          "message": "Merge pull request #96 from jiabenguiyin/cursor/detail-directory-fallback-e07a",
+          "date": "2026-12-03T10:32:17Z"
+        },
+        {
+          "sha": "392a4ef",
+          "message": "fix(detail): multi_video_detail 空包时用 bookapi 目录兜底",
+          "date": "2026-12-03T10:29:00Z"
+        },
+        {
+          "sha": "7aae5b1",
+          "message": "test: add live probe for empty multi_video_detail",
+          "date": "2026-12-03T09:50:01Z"
+        },
+        {
+          "sha": "9458422",
+          "message": "Merge pull request #93 from jiabenguiyin/cursor/remove-metasec-blurb-13b9",
+          "date": "2026-12-02T11:08:22Z"
+        },
+        {
+          "sha": "630bee7",
+          "message": "fix(settings): 去掉 MetaSec 真签下方长说明",
+          "date": "2026-12-02T11:04:17Z"
+        },
+        {
+          "sha": "191e102",
+          "message": "Merge pull request #92 from jiabenguiyin/cursor/release-0.6.4-cc83",
+          "date": "2026-12-02T10:51:17Z"
+        },
+        {
+          "sha": "c4b94aa",
+          "message": "chore: 升版至 0.6.4（versionCode 61）",
+          "date": "2026-12-02T10:47:40Z"
+        },
+        {
+          "sha": "e87a065",
+          "message": "Merge pull request #91 from jiabenguiyin/cursor/metasec-empty-fallback-cc83",
+          "date": "2026-12-02T10:47:31Z"
+        },
+        {
+          "sha": "3fcaeec",
+          "message": "fix(playback): MetaSec 实验签空响应回落 Medusa V5",
+          "date": "2026-12-02T10:19:52Z"
+        }
+      ],
+      "hits": {
+        "P0": [
+          "video_detail",
+          "medusa",
+          "bookapi",
+          "directory"
+        ],
+        "P1": [
+          "签名"
+        ],
+        "P2": [
+          "apk",
+          "arm64"
+        ]
+      },
+      "tier": "B",
+      "tier_signals": [
+        "bookapi",
+        "directory",
+        "medusa",
+        "video_detail"
+      ],
+      "error": null,
+      "renamed_from": null
+    },
+    {
+      "id": 1482374187,
+      "full_name": "jiaguoliang2022/hongguo",
+      "owner": "jiaguoliang2022",
+      "description": "",
+      "stars": 13,
+      "forks": 1,
+      "language": "Kotlin",
+      "repo_kind": "RELEASE_ONLY",
+      "source": "seed",
+      "pushed_at": "2026-12-05T13:39:01Z",
+      "gap_days": 0.0,
+      "state": "ACTIVE",
+      "last_notified_pushed_at": null,
+      "latest_release": {
+        "tag": "tangsanguo-4.7.34",
+        "published_at": "2026-12-05T13:35:20Z",
+        "is_new": true,
+        "prerelease": false,
+        "draft": false,
+        "assets": [
+          {
+            "name": "santangguo-4.7.34-source.zip",
+            "size": 12999355,
+            "download_count": 0,
+            "url": "https://github.com/jiaguoliang2022/hongguo/releases/download/tangsanguo-4.7.34/santangguo-4.7.34-source.zip"
+          },
+          {
+            "name": "santangguo-4.7.34.apk",
+            "size": 34119135,
+            "download_count": 0,
+            "url": "https://github.com/jiaguoliang2022/hongguo/releases/download/tangsanguo-4.7.34/santangguo-4.7.34.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 1150,
+            "download_count": 0,
+            "url": "https://github.com/jiaguoliang2022/hongguo/releases/download/tangsanguo-4.7.34/update.json"
+          }
+        ],
+        "body": "Banner标题左对齐去掉金色；小智入口去掉绿色；排行榜行只留前三红并加分隔线\n\nsha256: 8009676371f0aa4146120438a8ccd31f3ba3ae43a3d81d9593852d1e55bb5f93",
+        "html_url": "https://github.com/jiaguoliang2022/hongguo/releases/tag/tangsanguo-4.7.34"
+      },
+      "commits": [
+        {
+          "sha": "d6505b9",
+          "message": "release 4.7.35: 自动构建更新清单",
+          "date": "2026-12-05T13:41:38Z"
+        },
+        {
+          "sha": "753d152",
+          "message": "release 4.7.35: 同步源码快照",
+          "date": "2026-12-05T13:38:52Z"
+        },
+        {
+          "sha": "4d917e7",
+          "message": "release 4.7.34: 自动构建更新清单",
+          "date": "2026-12-05T13:35:14Z"
+        },
+        {
+          "sha": "9e08920",
+          "message": "release 4.7.34: 同步源码快照",
+          "date": "2026-12-05T13:31:47Z"
+        },
+        {
+          "sha": "ab190f5",
+          "message": "release 4.7.33: 自动构建更新清单",
+          "date": "2026-12-05T13:26:56Z"
+        },
+        {
+          "sha": "63df7f0",
+          "message": "release 4.7.33: 同步源码快照",
+          "date": "2026-12-05T13:24:17Z"
+        },
+        {
+          "sha": "9e9fce3",
+          "message": "release 4.7.32: 自动构建更新清单",
+          "date": "2026-12-05T13:16:37Z"
+        },
+        {
+          "sha": "080d37e",
+          "message": "release 4.7.32: 同步源码快照",
+          "date": "2026-12-05T13:14:01Z"
+        },
+        {
+          "sha": "81d1272",
+          "message": "release 4.7.31: 自动构建更新清单",
+          "date": "2026-12-05T13:03:40Z"
+        },
+        {
+          "sha": "3077a83",
+          "message": "release 4.7.31: 同步源码快照",
+          "date": "2026-12-05T13:00:13Z"
+        },
+        {
+          "sha": "5084424",
+          "message": "release 4.7.30: 自动构建更新清单",
+          "date": "2026-12-05T12:54:28Z"
+        },
+        {
+          "sha": "7ca34a9",
+          "message": "release 4.7.30: 同步源码快照",
+          "date": "2026-12-05T12:51:11Z"
+        },
+        {
+          "sha": "3716cac",
+          "message": "release 4.7.29: 自动构建更新清单",
+          "date": "2026-12-05T12:43:37Z"
+        },
+        {
+          "sha": "04b2677",
+          "message": "release 4.7.29: 同步源码快照",
+          "date": "2026-12-05T12:40:42Z"
+        },
+        {
+          "sha": "b1638e7",
+          "message": "release 4.7.28: 自动构建更新清单",
+          "date": "2026-12-05T12:38:54Z"
+        },
+        {
+          "sha": "ee9b601",
+          "message": "release 4.7.28: 同步源码快照",
+          "date": "2026-12-05T12:29:49Z"
+        },
+        {
+          "sha": "3901c1f",
+          "message": "release 4.7.27: 自动构建更新清单",
+          "date": "2026-12-05T11:04:12Z"
+        },
+        {
+          "sha": "b8b2b79",
+          "message": "release 4.7.27: 同步源码快照",
+          "date": "2026-12-05T11:01:20Z"
+        },
+        {
+          "sha": "51c025d",
+          "message": "docs: 4.7.27 更新记录（详情页首屏直接复用心跳海报）",
+          "date": "2026-12-05T11:01:08Z"
+        },
+        {
+          "sha": "6ceb575",
+          "message": "release 4.7.26: 自动构建更新清单",
+          "date": "2026-12-05T10:04:01Z"
+        }
+      ],
+      "hits": {
+        "P0": [],
+        "P1": [],
+        "P2": [
+          "apk"
+        ]
+      },
+      "tier": "C",
+      "tier_signals": [],
+      "error": null,
+      "renamed_from": null
+    },
+    {
+      "id": 1418290969,
+      "full_name": "never88gone/THLRedGuo",
+      "owner": "never88gone",
+      "description": "iOS,android,macos,windows,tvOS,鸿蒙,红果,短剧,全平台,没有服务器",
+      "stars": 352,
+      "forks": 42,
+      "language": "Dart",
+      "repo_kind": "MIXED",
+      "source": "seed",
+      "pushed_at": "2026-12-05T13:36:44Z",
+      "gap_days": 0.0,
+      "state": "ACTIVE",
+      "last_notified_pushed_at": null,
+      "latest_release": {
+        "tag": "v1.0.0",
+        "published_at": "2026-11-07T15:12:04Z",
+        "is_new": false,
+        "prerelease": false,
+        "draft": false,
+        "assets": [
+          {
+            "name": "SHA256SUMS.txt",
+            "size": 104,
+            "download_count": 0,
+            "url": "https://github.com/never88gone/THLRedGuo/releases/download/v1.0.0/SHA256SUMS.txt"
+          },
+          {
+            "name": "testflight-release.json",
+            "size": 423,
+            "download_count": 3,
+            "url": "https://github.com/never88gone/THLRedGuo/releases/download/v1.0.0/testflight-release.json"
+          },
+          {
+            "name": "THLRedLook-1.0.0+263391737-arm64-v8a.apk",
+            "size": 35055698,
+            "download_count": 102,
+            "url": "https://github.com/never88gone/THLRedGuo/releases/download/v1.0.0/THLRedLook-1.0.0%2B263391737-arm64-v8a.apk"
+          },
+          {
+            "name": "THLRedLook-1.0.0+263391737-armeabi-v7a.apk",
+            "size": 43174892,
+            "download_count": 34,
+            "url": "https://github.com/never88gone/THLRedGuo/releases/download/v1.0.0/THLRedLook-1.0.0%2B263391737-armeabi-v7a.apk"
+          },
+          {
+            "name": "THLRedLook-1.0.0+263391737-ios.ipa",
+            "size": 47488459,
+            "download_count": 13,
+            "url": "https://github.com/never88gone/THLRedGuo/releases/download/v1.0.0/THLRedLook-1.0.0%2B263391737-ios.ipa"
+          },
+          {
+            "name": "THLRedLook-1.0.0+263391737-macos.dmg",
+            "size": 76296884,
+            "download_count": 8,
+            "url": "https://github.com/never88gone/THLRedGuo/releases/download/v1.0.0/THLRedLook-1.0.0%2B263391737-macos.dmg"
+          },
+          {
+            "name": "THLRedLook-1.0.0+263391737-x86_64.apk",
+            "size": 36757246,
+            "download_count": 9,
+            "url": "https://github.com/never88gone/THLRedGuo/releases/download/v1.0.0/THLRedLook-1.0.0%2B263391737-x86_64.apk"
+          },
+          {
+            "name": "THLRedLook-1.0.0+263391738-windows-x64.zip",
+            "size": 93397563,
+            "download_count": 42,
+            "url": "https://github.com/never88gone/THLRedGuo/releases/download/v1.0.0/THLRedLook-1.0.0%2B263391738-windows-x64.zip"
+          },
+          {
+            "name": "THLRedLook-1.0.0-harmonyos-signed.hap",
+            "size": 4845618,
+            "download_count": 0,
+            "url": "https://github.com/never88gone/THLRedGuo/releases/download/v1.0.0/THLRedLook-1.0.0-harmonyos-signed.hap"
+          },
+          {
+            "name": "THLRedLook-1.0.0-tvos-signed.ipa",
+            "size": 21508242,
+            "download_count": 4,
+            "url": "https://github.com/never88gone/THLRedGuo/releases/download/v1.0.0/THLRedLook-1.0.0-tvos-signed.ipa"
+          },
+          {
+            "name": "THLRedLook-1.0.0-tvos-unsigned-app.zip",
+            "size": 17831880,
+            "download_count": 3,
+            "url": "https://github.com/never88gone/THLRedGuo/releases/download/v1.0.0/THLRedLook-1.0.0-tvos-unsigned-app.zip"
+          },
+          {
+            "name": "THLRedLook-1.0.0-tvos-unsigned.ipa",
+            "size": 17831880,
+            "download_count": 3,
+            "url": "https://github.com/never88gone/THLRedGuo/releases/download/v1.0.0/THLRedLook-1.0.0-tvos-unsigned.ipa"
+          }
+        ],
+        "body": "## 糖葫芦Haw (THLRedLook) v1.0.0 正式发布\n\n> 🕒 **最近滚动更新**：2026-12-05 17:49 (北京时间) · **最新构建号**：`Build 263391737` · **Git 提交**：`d98fe2515661023e10f548394776af5cb7ee529d`\n> 💡 *本项目采用持续集成，每次提交均自动构建各端安装包并更新发布。若页面缓存显示较早时间，请以本说明和安装包构建号为准。*\n\n全平台独立运行的短剧与流媒体聚合播放器，内置官方标准规范的数据源，支持端侧独立解析与在线播放。无需注册登录，开箱即用。\n\n### 📦 最新跨平台安装包直接下载（Build 26339173…",
+        "html_url": "https://github.com/never88gone/THLRedGuo/releases/tag/v1.0.0"
+      },
+      "commits": [
+        {
+          "sha": "6a06252",
+          "message": "fix(player): eliminate transient red buffering indicator flash and clarify prev/next episode switch hints",
+          "date": "2026-12-05T13:36:41Z"
+        },
+        {
+          "sha": "d98fe25",
+          "message": "feat(sync): add WebDAV sync with AES encryption, custom filename and anti-loop conflict alert",
+          "date": "2026-12-05T09:35:10Z"
+        },
+        {
+          "sha": "30dd740",
+          "message": "fix(reserve): send int64 item_id array and preserve itemId on unsubscribe/delete",
+          "date": "2026-12-05T09:24:08Z"
+        },
+        {
+          "sha": "89a2c5a",
+          "message": "fix: isolate feed and account data per active source after switching",
+          "date": "2026-12-05T07:17:43Z"
+        },
+        {
+          "sha": "d8d7aa6",
+          "message": "docs(release): 更新 2026-12-05 版本更新描述与 TestFlight 更新说明",
+          "date": "2026-12-05T02:49:31Z"
+        },
+        {
+          "sha": "da16f96",
+          "message": "fix(offline,download): 离线播放器支持倍速选择并拦截已下载剧集重复下载",
+          "date": "2026-12-05T02:47:44Z"
+        },
+        {
+          "sha": "837c32b",
+          "message": "fix(offline-player): 支持触屏与鼠标手势左右拖动调整播放进度",
+          "date": "2026-12-05T00:11:56Z"
+        },
+        {
+          "sha": "86fd510",
+          "message": "fix(macos): 启用 Developer ID 签名公证与 iCloud 同步支持",
+          "date": "2026-12-04T23:46:32Z"
+        },
+        {
+          "sha": "cc9e5e8",
+          "message": "feat(cover,sync,download): support off-thread JS cover hooks, HLS download, and iCloud source persistence",
+          "date": "2026-12-04T23:30:15Z"
+        },
+        {
+          "sha": "8f00b6b",
+          "message": "build(windows): bundle complete MSVC runtime and package portable single-folder zip for GitHub releases",
+          "date": "2026-12-03T12:52:52Z"
+        },
+        {
+          "sha": "9c9aad3",
+          "message": "fix(offline): prevent fullscreen revert caused by watch progress rebuilds, orientation scope overrides, and window transition races",
+          "date": "2026-12-03T09:09:17Z"
+        },
+        {
+          "sha": "47927e3",
+          "message": "feat(export): support choosing Files/Photos on iOS and local filesystem (with SAF) on other OSes",
+          "date": "2026-12-03T09:02:30Z"
+        },
+        {
+          "sha": "d3fe055",
+          "message": "perf(tv): optimize Android TV rendering, focus navigation, image cache, and player rebuilds",
+          "date": "2026-12-03T05:38:21Z"
+        },
+        {
+          "sha": "5664377",
+          "message": "feat(harmonyos): sync latest Flutter features, pure-JSON source, and taskpool CENC playback (build 263362300)",
+          "date": "2026-12-02T15:06:27Z"
+        },
+        {
+          "sha": "d7f80d3",
+          "message": "feat(source,ci): 统一纯JSON数据源规范并区分dev/main自动化发布策略",
+          "date": "2026-12-02T11:47:20Z"
+        },
+        {
+          "sha": "94a0661",
+          "message": "fix(feed,offline,macos): 修复推荐返回自动隐藏、离线播放全屏与macOS检测闪退及登录异常",
+          "date": "2026-12-02T11:20:57Z"
+        },
+        {
+          "sha": "00d5be7",
+          "message": "fix(player): 修复后台音频播放听剧模式下小视口与加载态恢复视频按钮不可见问题",
+          "date": "2026-12-01T15:09:39Z"
+        },
+        {
+          "sha": "58ba416",
+          "message": "feat(tvos): keep player page on PiP start, restore to original page, and replace active PiP on new playback",
+          "date": "2026-12-01T14:57:42Z"
+        },
+        {
+          "sha": "7e9d6e1",
+          "message": "fix(tvos): reliably restore player UI from PiP and prevent dual audio playback",
+          "date": "2026-12-01T13:26:40Z"
+        },
+        {
+          "sha": "50e4dcd",
+          "message": "fix(tvos): isolate drawer focus and verify no gesture penetration via UI tests",
+          "date": "2026-12-01T11:15:42Z"
+        }
+      ],
+      "hits": {
+        "P0": [
+          "cenc"
+        ],
+        "P1": [
+          "倍速",
+          "下载",
+          "缓存",
+          "sign",
+          "sig",
+          "签名"
+        ],
+        "P2": [
+          "apk",
+          "arm64",
+          "v7a",
+          "x86",
+          "portable",
+          "免安装"
+        ]
+      },
+      "tier": "A",
+      "tier_signals": [
+        "cenc",
+        "解密"
+      ],
+      "error": null,
+      "renamed_from": null
+    },
+    {
+      "id": 1484699101,
+      "full_name": "mariotong/hongguo-multi-tv",
+      "owner": "mariotong",
+      "description": "7-in-1 Android TV streaming client powered by unified OpenAPI (Hongguo Short Dramas, Douyin, Bilibili, YouTube, TikTok, Renren, MyTV)",
+      "stars": 0,
+      "forks": 0,
+      "language": "Kotlin",
+      "repo_kind": "SOURCE",
+      "source": "discovered",
+      "pushed_at": "2026-12-05T13:18:48Z",
+      "gap_days": 0.0,
+      "state": "ACTIVE",
+      "last_notified_pushed_at": null,
+      "latest_release": null,
+      "commits": [
+        {
+          "sha": "3c0484e",
+          "message": "feat: initial open-source release of Hongguo Multi-TV Android TV client",
+          "date": "2026-12-05T13:18:13Z"
+        }
+      ],
+      "hits": {
+        "P0": [],
+        "P1": [],
+        "P2": []
+      },
+      "tier": "B",
+      "tier_signals": [
+        "dash"
+      ],
+      "error": null,
+      "renamed_from": null
+    },
+    {
+      "id": 1445507321,
+      "full_name": "xycvip/HongGuoTV",
+      "owner": "xycvip",
+      "description": "非官方红果短剧 Android 客户端，支持 Android 手机、Android TV 和电视盒子。Kotlin + Media3 / ExoPlayer，提供短剧浏览、在线播放和双播放器无缝接续。",
+      "stars": 20,
+      "forks": 3,
+      "language": "Kotlin",
+      "repo_kind": "MIXED",
+      "source": "discovered",
+      "pushed_at": "2026-12-05T12:40:55Z",
+      "gap_days": 0.0,
+      "state": "ACTIVE",
+      "last_notified_pushed_at": null,
+      "latest_release": {
+        "tag": "hongguotv-bate-v0.0.147",
+        "published_at": "2026-12-05T12:40:54Z",
+        "is_new": true,
+        "prerelease": false,
+        "draft": false,
+        "assets": [
+          {
+            "name": "HongguoTV-0.0.147.apk",
+            "size": 5934469,
+            "download_count": 34,
+            "url": "https://github.com/xycvip/HongGuoTV/releases/download/hongguotv-bate-v0.0.147/HongguoTV-0.0.147.apk"
+          },
+          {
+            "name": "SHA256SUMS",
+            "size": 88,
+            "download_count": 1,
+            "url": "https://github.com/xycvip/HongGuoTV/releases/download/hongguotv-bate-v0.0.147/SHA256SUMS"
+          },
+          {
+            "name": "update.json",
+            "size": 671,
+            "download_count": 40,
+            "url": "https://github.com/xycvip/HongGuoTV/releases/download/hongguotv-bate-v0.0.147/update.json"
+          }
+        ],
+        "body": "# 红果TV测试版 0.0.147\n\n- 应用包名：com.x.hongguotv.bate\n- versionCode：147\n- APK大小：5934469 字节\n- SHA-256：2ed8907ac46f73005b05d6bcff1d78afa5372d08e90bd4b2b6da868e78427b37\n\n## 更新说明\n【其他功能与问题修复】\n- 新增弹幕跟随画面旋转选项（默认开启）\n- 修复旋转后画面/弹幕异常并全面对齐 N3urda 弹幕驱动\n\n> 此版本为独立测试包，使用产品签名；不会上传或修改 AppDownload。",
+        "html_url": "https://github.com/xycvip/HongGuoTV/releases/tag/hongguotv-bate-v0.0.147"
+      },
+      "commits": [
+        {
+          "sha": "18fa96a",
+          "message": "更新测试版 0.0.147 下载信息并递增版本号至 0.0.148",
+          "date": "2026-12-05T12:40:54Z"
+        },
+        {
+          "sha": "8f91f0e",
+          "message": "新增弹幕跟随画面旋转选项（默认开启）",
+          "date": "2026-12-05T12:34:30Z"
+        },
+        {
+          "sha": "cf42295",
+          "message": "修复旋转后画面/弹幕异常并全面对齐 N3urda 弹幕驱动",
+          "date": "2026-12-05T12:18:39Z"
+        },
+        {
+          "sha": "763d6c9",
+          "message": "更新测试版 0.0.146 下载信息并递增版本号至 0.0.147",
+          "date": "2026-12-05T08:59:40Z"
+        },
+        {
+          "sha": "f0d14c5",
+          "message": "修复旋转卡死与弹幕黑块：对齐 N3urda 方案并移除弹幕帧率选项",
+          "date": "2026-12-05T08:39:23Z"
+        },
+        {
+          "sha": "2dcdecc",
+          "message": "更新测试版 0.0.145 下载信息并递增版本号至 0.0.146",
+          "date": "2026-12-05T06:57:38Z"
+        },
+        {
+          "sha": "3bace5c",
+          "message": "播放页增强：快进缩略图、选集进度、剩余时间、环境光、倍速联动",
+          "date": "2026-12-05T06:49:57Z"
+        },
+        {
+          "sha": "621e6f3",
+          "message": "更新测试版 0.0.144 下载信息并递增版本号至 0.0.145",
+          "date": "2026-12-05T04:43:19Z"
+        },
+        {
+          "sha": "a3c69ab",
+          "message": "修复入场胶囊闪退：painterResource 不支持 <inset> drawable",
+          "date": "2026-12-05T04:37:12Z"
+        },
+        {
+          "sha": "901d972",
+          "message": "更新测试版 0.0.143 下载信息并递增版本号至 0.0.144",
+          "date": "2026-12-05T04:32:12Z"
+        },
+        {
+          "sha": "27fe6bc",
+          "message": "播放页体验增强、画面旋转与登录区号自定义",
+          "date": "2026-12-05T04:25:33Z"
+        },
+        {
+          "sha": "efd1814",
+          "message": "更新测试版 0.0.142 下载信息并递增版本号至 0.0.143",
+          "date": "2026-12-04T09:24:06Z"
+        },
+        {
+          "sha": "2c6730e",
+          "message": "播放页控制栏重构与调试面板增强",
+          "date": "2026-12-04T09:16:55Z"
+        },
+        {
+          "sha": "d7147e8",
+          "message": "更新测试版 0.0.141 下载信息并递增版本号至 0.0.142",
+          "date": "2026-12-04T03:22:10Z"
+        },
+        {
+          "sha": "9e7da95",
+          "message": "Fix duplicate content in README.md",
+          "date": "2026-12-04T03:19:53Z"
+        },
+        {
+          "sha": "965703b",
+          "message": "Revise playback capabilities disaster recovery details",
+          "date": "2026-12-04T03:18:00Z"
+        },
+        {
+          "sha": "b3e01c1",
+          "message": "Revise README for playback capabilities and build info",
+          "date": "2026-12-03T15:17:39Z"
+        },
+        {
+          "sha": "5ed8d0e",
+          "message": "修复播放中途签名过期：重取时回传 avoidUrl 强制刷新签名换线",
+          "date": "2026-12-03T14:46:20Z"
+        },
+        {
+          "sha": "9abf63a",
+          "message": "修复安装器在无未知来源设置页的 TV 上无法启动",
+          "date": "2026-12-03T13:30:46Z"
+        },
+        {
+          "sha": "91d230c",
+          "message": "Update README.md",
+          "date": "2026-12-03T10:54:45Z"
+        }
+      ],
+      "hits": {
+        "P0": [],
+        "P1": [
+          "倍速",
+          "下载",
+          "选集",
+          "签名"
+        ],
+        "P2": [
+          "apk"
+        ]
+      },
+      "tier": "A",
+      "tier_signals": [
+        "取流"
+      ],
+      "error": null,
+      "renamed_from": null
+    },
+    {
+      "id": 1378921346,
+      "full_name": "N3urda/hongguoTV",
+      "owner": "N3urda",
+      "description": "安卓 TV 红果短剧客户端",
+      "stars": 2251,
+      "forks": 346,
+      "language": "Kotlin",
+      "repo_kind": "MIXED",
+      "source": "seed",
+      "pushed_at": "2026-12-05T12:32:43Z",
+      "gap_days": 0.0,
+      "state": "ACTIVE",
+      "last_notified_pushed_at": null,
+      "latest_release": {
+        "tag": "kotlin-v0.16.32",
+        "published_at": "2026-12-05T07:46:25Z",
+        "is_new": true,
+        "prerelease": false,
+        "draft": false,
+        "assets": [
+          {
+            "name": "hongguotv-kotlin-0.16.32-android5.apk",
+            "size": 5353060,
+            "download_count": 431,
+            "url": "https://github.com/N3urda/hongguoTV/releases/download/kotlin-v0.16.32/hongguotv-kotlin-0.16.32-android5.apk"
+          },
+          {
+            "name": "hongguotv-kotlin-0.16.32-android6-arm32-v7a.apk",
+            "size": 3570038,
+            "download_count": 274,
+            "url": "https://github.com/N3urda/hongguoTV/releases/download/kotlin-v0.16.32/hongguotv-kotlin-0.16.32-android6-arm32-v7a.apk"
+          },
+          {
+            "name": "hongguotv-kotlin-0.16.32-android6-arm64-v8a.apk",
+            "size": 3570038,
+            "download_count": 347,
+            "url": "https://github.com/N3urda/hongguoTV/releases/download/kotlin-v0.16.32/hongguotv-kotlin-0.16.32-android6-arm64-v8a.apk"
+          },
+          {
+            "name": "hongguotv-kotlin-0.16.32-android6.apk",
+            "size": 3570038,
+            "download_count": 1803,
+            "url": "https://github.com/N3urda/hongguoTV/releases/download/kotlin-v0.16.32/hongguotv-kotlin-0.16.32-android6.apk"
+          },
+          {
+            "name": "hongguotv-kotlin-v0.16.32-source.zip",
+            "size": 13592033,
+            "download_count": 45,
+            "url": "https://github.com/N3urda/hongguoTV/releases/download/kotlin-v0.16.32/hongguotv-kotlin-v0.16.32-source.zip"
+          },
+          {
+            "name": "SHA256SUMS",
+            "size": 617,
+            "download_count": 110,
+            "url": "https://github.com/N3urda/hongguoTV/releases/download/kotlin-v0.16.32/SHA256SUMS"
+          },
+          {
+            "name": "update.json",
+            "size": 907,
+            "download_count": 1892,
+            "url": "https://github.com/N3urda/hongguoTV/releases/download/kotlin-v0.16.32/update.json"
+          }
+        ],
+        "body": "hongguoTV 0.16.32（versionCode 53），Android 5.0+。\n\n- 缩短手机起播和切集等待。自动画质下并行校验已取得地址的两档片头，高清校验超时后可更快播放已准备的档位（#194）。\n- 实际分辨率和解码能力校验通过时仍优先播放 1080P。已在 Android 16 手机模拟器上用真实片源验证连续播放和双向切集。\n\n原发布证书签名，可同签名覆盖安装并保留本机记录。旧 0.9 更新器不识别 API21 元数据，首次需手动安装，请勿先卸载。\n\n源码提交：308118966a101da7f79327816ff53c5deae7a2bd。附 Android 6+ ARM32（android6-arm32-…",
+        "html_url": "https://github.com/N3urda/hongguoTV/releases/tag/kotlin-v0.16.32"
+      },
+      "commits": [
+        {
+          "sha": "3081189",
+          "message": "发布红果 TV 0.16.32 (#195)",
+          "date": "2026-12-05T07:35:32Z"
+        },
+        {
+          "sha": "86fbbda",
+          "message": "并行校验播放片头，缩短手机起播等待 (#194)",
+          "date": "2026-12-05T07:03:58Z"
+        },
+        {
+          "sha": "6aa774a",
+          "message": "修复播放停滞与电视兼容性，发布 0.16.31",
+          "date": "2026-12-05T05:09:09Z"
+        },
+        {
+          "sha": "4b6cb2a",
+          "message": "Merge pull request #183 from N3urda/codex/fix-issue-179-lf-fallback",
+          "date": "2026-12-03T00:59:48Z"
+        },
+        {
+          "sha": "b993185",
+          "message": "fix(playback): restore fresh anonymous sessions for 0.16.30",
+          "date": "2026-12-03T00:55:18Z"
+        },
+        {
+          "sha": "0eb01bf",
+          "message": "test(playback): align app fixtures with single-episode requests",
+          "date": "2026-12-02T15:41:03Z"
+        },
+        {
+          "sha": "dbfd925",
+          "message": "fix(playback): adapt single-episode model protocol for preview",
+          "date": "2026-12-02T15:38:55Z"
+        },
+        {
+          "sha": "4086293",
+          "message": "chore(release): prepare Kotlin 0.16.29",
+          "date": "2026-12-02T11:38:40Z"
+        },
+        {
+          "sha": "a22d474",
+          "message": "fix(playback): try current LF model after empty tab responses",
+          "date": "2026-12-02T11:38:40Z"
+        },
+        {
+          "sha": "da6f095",
+          "message": "fix(playback): try LF when B and HL return empty models (#179)",
+          "date": "2026-12-02T10:13:59Z"
+        },
+        {
+          "sha": "4098874",
+          "message": "Merge pull request #177 from N3urda/codex/release-0.16.28",
+          "date": "2026-12-02T08:53:44Z"
+        },
+        {
+          "sha": "31fe7db",
+          "message": "chore(release): prepare Kotlin 0.16.28",
+          "date": "2026-12-02T08:31:44Z"
+        },
+        {
+          "sha": "a809a57",
+          "message": "feat(player): expose quality and optional network speed (#168)",
+          "date": "2026-12-02T08:31:44Z"
+        },
+        {
+          "sha": "991246a",
+          "message": "fix(playback): try the alternate route after an empty response (#168)",
+          "date": "2026-12-02T08:23:37Z"
+        },
+        {
+          "sha": "e68942f",
+          "message": "fix(player): keep controls readable in light themes",
+          "date": "2026-12-02T07:02:02Z"
+        },
+        {
+          "sha": "6bf6f0f",
+          "message": "fix(tv): improve danmaku, comments and dialog themes",
+          "date": "2026-12-02T06:58:40Z"
+        },
+        {
+          "sha": "2efbd6e",
+          "message": "fix(tv): show network causes on content loading failures",
+          "date": "2026-12-02T06:58:17Z"
+        },
+        {
+          "sha": "2cb6244",
+          "message": "fix(playback): preserve device registration content type (#172)",
+          "date": "2026-12-02T05:38:21Z"
+        },
+        {
+          "sha": "022d40e",
+          "message": "fix(playback): resync legacy audio after rebuffering (#173)",
+          "date": "2026-12-02T05:38:21Z"
+        },
+        {
+          "sha": "ce464ba",
+          "message": "Merge pull request #170 from N3urda/codex/release-0.16.27",
+          "date": "2026-12-01T11:59:21Z"
+        }
+      ],
+      "hits": {
+        "P0": [],
+        "P1": [
+          "1080p",
+          "签名"
+        ],
+        "P2": [
+          "apk",
+          "arm64",
+          "v7a"
+        ]
+      },
+      "tier": "C",
+      "tier_signals": [],
+      "error": null,
+      "renamed_from": null
+    },
+    {
+      "id": 1484272818,
+      "full_name": "capsopasme/hongguo-android",
+      "owner": "capsopasme",
+      "description": "",
+      "stars": 1,
+      "forks": 0,
+      "language": "Kotlin",
+      "repo_kind": "MIXED",
+      "source": "discovered",
+      "pushed_at": "2026-12-05T12:30:00Z",
+      "gap_days": 0.0,
+      "state": "ACTIVE",
+      "last_notified_pushed_at": null,
+      "latest_release": {
+        "tag": "v0.9.4",
+        "published_at": "2026-12-05T12:30:01Z",
+        "is_new": true,
+        "prerelease": false,
+        "draft": false,
+        "assets": [
+          {
+            "name": "hongguo-android-0.9.4-source.zip",
+            "size": 6373799,
+            "download_count": 1,
+            "url": "https://github.com/capsopasme/hongguo-android/releases/download/v0.9.4/hongguo-android-0.9.4-source.zip"
+          },
+          {
+            "name": "hongguo-android-0.9.4.apk",
+            "size": 5418591,
+            "download_count": 4,
+            "url": "https://github.com/capsopasme/hongguo-android/releases/download/v0.9.4/hongguo-android-0.9.4.apk"
+          },
+          {
+            "name": "SHA256SUMS-0.9.4.txt",
+            "size": 269,
+            "download_count": 1,
+            "url": "https://github.com/capsopasme/hongguo-android/releases/download/v0.9.4/SHA256SUMS-0.9.4.txt"
+          },
+          {
+            "name": "update.json",
+            "size": 1910,
+            "download_count": 3,
+            "url": "https://github.com/capsopasme/hongguo-android/releases/download/v0.9.4/update.json"
+          }
+        ],
+        "body": "### 下载管理全面升级\n- 「已下载」按剧分组，最新下载的剧排在最前；每部剧显示封面、已下载集数和占用空间，正在下载的剧还会显示当前集的进度和网速。\n- 点开一部剧列出它的各集：已下载的集点一下直接从本机播放（不联网，断网也能立刻开播，有观看记录时从上次的位置继续）；下载中的集显示进度、已下大小和网速。\n- 每一集都能暂停、继续、重试；也可以「暂停本剧 / 开始本剧」，或在列表顶部「全部暂停 / 全部开始」。\n- 「编辑」后可以多选剧或单集，全选后一次删除，删除前会确认。\n- 断点续传：暂停、断网或 App 被系统关闭后，从已下载的位置继续，不必从头再下。\n- 网络恢复、从移动数据切到 Wi-Fi、关闭省电模式时，等待中的下载会自…",
+        "html_url": "https://github.com/capsopasme/hongguo-android/releases/tag/v0.9.4"
+      },
+      "commits": [
+        {
+          "sha": "56dd321",
+          "message": "Merge pull request #6 from capsopasme/claude/project-thread-c2cidr",
+          "date": "2026-12-05T12:25:01Z"
+        },
+        {
+          "sha": "283e968",
+          "message": "0.9.4: full download manager with pause, resume, edit and resume-after-kill",
+          "date": "2026-12-05T12:24:45Z"
+        },
+        {
+          "sha": "6bc518e",
+          "message": "0.9.4: downloads grouped by drama, tap an episode to play it",
+          "date": "2026-12-05T12:11:45Z"
+        },
+        {
+          "sha": "054a5c0",
+          "message": "Merge pull request #5 from capsopasme/claude/project-thread-c2cidr",
+          "date": "2026-12-05T11:55:54Z"
+        },
+        {
+          "sha": "e438178",
+          "message": "0.9.3: 已下载 entry in 我的",
+          "date": "2026-12-05T11:54:59Z"
+        },
+        {
+          "sha": "679cdb3",
+          "message": "Merge pull request #4 from capsopasme/claude/project-thread-c2cidr",
+          "date": "2026-12-05T11:41:13Z"
+        },
+        {
+          "sha": "56c3fc3",
+          "message": "0.9.2: whole-drama download, offline pass skips playback cache",
+          "date": "2026-12-05T11:39:55Z"
+        },
+        {
+          "sha": "146fef5",
+          "message": "Merge pull request #3 from capsopasme/claude/offline-download",
+          "date": "2026-12-05T11:24:38Z"
+        },
+        {
+          "sha": "1a8d0ce",
+          "message": "Add in-app offline download for episodes",
+          "date": "2026-12-05T11:21:07Z"
+        },
+        {
+          "sha": "f458ce5",
+          "message": "Merge pull request #2 from capsopasme/claude/project-thread-c2cidr",
+          "date": "2026-12-05T11:21:11Z"
+        },
+        {
+          "sha": "c412425",
+          "message": "Lead playback with the 7.4.5.32 real-device signing profile",
+          "date": "2026-12-05T11:09:05Z"
+        },
+        {
+          "sha": "6be4d86",
+          "message": "Merge pull request #1 from capsopasme/claude/project-thread-c2cidr",
+          "date": "2026-12-05T10:58:43Z"
+        },
+        {
+          "sha": "5af99a6",
+          "message": "弹幕在窗口隐藏时停止刷新；播放画面默认改为等比适应，不再拉伸",
+          "date": "2026-12-05T07:22:13Z"
+        },
+        {
+          "sha": "8db2d4d",
+          "message": "账号进度：例行观测只留在内存，随上传结果一次性加密写盘",
+          "date": "2026-12-05T07:20:37Z"
+        },
+        {
+          "sha": "6e53503",
+          "message": "首页预览复用同一个播放器，滑动只换片源，不再每页新建/释放解码器",
+          "date": "2026-12-05T07:14:29Z"
+        },
+        {
+          "sha": "3d2a38a",
+          "message": "播放省电：分块加大到 512 KB、成功读完不再断开连接、缓冲上限加到 2 分钟",
+          "date": "2026-12-05T07:13:25Z"
+        },
+        {
+          "sha": "07c61d0",
+          "message": "0.9.1：横屏剧集自动转横屏；画面三分手势（左亮度/中切集/右音量）",
+          "date": "2026-12-05T06:35:49Z"
+        },
+        {
+          "sha": "e049e98",
+          "message": "0.9.0：默认全屏与拉伸铺满、流式播放零写盘、弹幕/页面省电、R8、移除液态玻璃",
+          "date": "2026-12-05T05:49:35Z"
+        },
+        {
+          "sha": "81bfd3e",
+          "message": "0.8.9：修复弹幕卡顿，新增 1.1× 倍速，签名自动识别已有 secrets",
+          "date": "2026-12-05T05:02:33Z"
+        },
+        {
+          "sha": "4464dc8",
+          "message": "CI：列出仓库 secret 名称（不含值）以对接已有签名密钥",
+          "date": "2026-12-05T04:59:40Z"
+        }
+      ],
+      "hits": {
+        "P0": [],
+        "P1": [
+          "倍速",
+          "下载",
+          "断点续传",
+          "选集",
+          "sign",
+          "sig",
+          "签名"
+        ],
+        "P2": [
+          "apk"
+        ]
+      },
+      "tier": "A",
+      "tier_signals": [
+        "cenc"
+      ],
+      "error": null,
+      "renamed_from": null
+    },
+    {
+      "id": 1353927715,
+      "full_name": "ch6vip/novel-sound",
+      "owner": "ch6vip",
+      "description": "「什锦铺」免费开源的内容聚合客户端：小说、短剧、漫剧、听书、漫画一站搞定 | Flutter UI + Rust 核心 | Android / Windows / Linux | 无广告",
+      "stars": 1945,
+      "forks": 290,
+      "language": "Dart",
+      "repo_kind": "MIXED",
+      "source": "discovered",
+      "pushed_at": "2026-12-05T11:54:29Z",
+      "gap_days": 0.1,
+      "state": "ACTIVE",
+      "last_notified_pushed_at": null,
+      "latest_release": {
+        "tag": "preview",
+        "published_at": "2026-12-05T11:54:34Z",
+        "is_new": false,
+        "prerelease": true,
+        "draft": false,
+        "assets": [
+          {
+            "name": "app-arm64-v8a-release.apk",
+            "size": 29225578,
+            "download_count": 34,
+            "url": "https://github.com/ch6vip/novel-sound/releases/download/preview/app-arm64-v8a-release.apk"
+          },
+          {
+            "name": "app-armeabi-v7a-release.apk",
+            "size": 28805500,
+            "download_count": 2,
+            "url": "https://github.com/ch6vip/novel-sound/releases/download/preview/app-armeabi-v7a-release.apk"
+          },
+          {
+            "name": "fqapp-linux-arch-v1.0.207-x86_64.pkg.tar.zst",
+            "size": 24985176,
+            "download_count": 1,
+            "url": "https://github.com/ch6vip/novel-sound/releases/download/preview/fqapp-linux-arch-v1.0.207-x86_64.pkg.tar.zst"
+          },
+          {
+            "name": "fqapp-linux-v1.0.207-x86_64.tar.zst",
+            "size": 24950573,
+            "download_count": 1,
+            "url": "https://github.com/ch6vip/novel-sound/releases/download/preview/fqapp-linux-v1.0.207-x86_64.tar.zst"
+          },
+          {
+            "name": "fqapp-windows-v1.0.207.zip",
+            "size": 49985877,
+            "download_count": 2,
+            "url": "https://github.com/ch6vip/novel-sound/releases/download/preview/fqapp-windows-v1.0.207.zip"
+          },
+          {
+            "name": "SHA256SUMS",
+            "size": 492,
+            "download_count": 1,
+            "url": "https://github.com/ch6vip/novel-sound/releases/download/preview/SHA256SUMS"
+          },
+          {
+            "name": "VALIDATION.md",
+            "size": 2271,
+            "download_count": 1,
+            "url": "https://github.com/ch6vip/novel-sound/releases/download/preview/VALIDATION.md"
+          }
+        ],
+        "body": "## 最新预览版（滚动更新）\n\n这是 master 分支最新成功构建的**预览版**，每次主干更新后自动刷新，不是正式发布。正式版请看 Releases 里的 Latest。\n\n- 包含版本：1.0.207（提交 `00e6ae7`，构建于 2026-12-05 11:54 UTC）\n- Android：`app-arm64-v8a-release.apk`（主流机型）、`app-armeabi-v7a-release.apk`（老设备/墨水屏）\n- Windows：`fqapp-windows-v1.0.207.zip`（便携版，解压即用）\n- Linux / Arch x86_64：`fqapp-linux-arch-v1.0.…",
+        "html_url": "https://github.com/ch6vip/novel-sound/releases/tag/preview"
+      },
+      "commits": [
+        {
+          "sha": "00e6ae7",
+          "message": "Merge pull request #589 from ch6vip/fix/player-runtime-decoder-recovery",
+          "date": "2026-12-05T11:41:48Z"
+        },
+        {
+          "sha": "e902056",
+          "message": "fix(player): recover runtime video decoder failures with software decoding",
+          "date": "2026-12-05T10:43:48Z"
+        },
+        {
+          "sha": "7af0934",
+          "message": "Merge pull request #587 from ch6vip/fix/581-windows-disable-system-tts",
+          "date": "2026-12-05T09:42:31Z"
+        },
+        {
+          "sha": "5ede41d",
+          "message": "Merge pull request #586 from ch6vip/fix/reader-ideas-remove-rail-and-composer",
+          "date": "2026-12-05T09:41:24Z"
+        },
+        {
+          "sha": "a7d78ea",
+          "message": "Merge pull request #588 from ch6vip/fix-portrait-playback-double-tap-gestures",
+          "date": "2026-12-05T09:34:54Z"
+        },
+        {
+          "sha": "d9fdbb6",
+          "message": "fix(player): limit portrait short-series double tap to center",
+          "date": "2026-12-05T09:18:50Z"
+        },
+        {
+          "sha": "032af9e",
+          "message": "test(player): align full-page double-tap playback expectations",
+          "date": "2026-12-05T07:52:46Z"
+        },
+        {
+          "sha": "1b5a301",
+          "message": "test(player): align portrait tap timing regression with three-zone gestures",
+          "date": "2026-12-05T07:35:19Z"
+        },
+        {
+          "sha": "04a35b4",
+          "message": "fix(player): restore portrait three-zone double-tap gestures",
+          "date": "2026-12-05T07:26:37Z"
+        },
+        {
+          "sha": "ff98d38",
+          "message": "fix(windows): disable system narration to avoid startup crash (#581)",
+          "date": "2026-12-05T06:54:56Z"
+        },
+        {
+          "sha": "621e4e2",
+          "message": "fix(reader): remove segment panel rail and fake composer",
+          "date": "2026-12-05T06:49:51Z"
+        },
+        {
+          "sha": "c60fa5b",
+          "message": "Merge pull request #584 from ch6vip/feat/android-native-pip",
+          "date": "2026-12-05T06:09:26Z"
+        },
+        {
+          "sha": "7b247f7",
+          "message": "fix(player): space PiP beside the top-right menu",
+          "date": "2026-12-05T05:49:16Z"
+        },
+        {
+          "sha": "b789f22",
+          "message": "test(android): cover pip surface lifecycle",
+          "date": "2026-12-04T17:14:07Z"
+        },
+        {
+          "sha": "29adf1d",
+          "message": "fix(android): harden picture-in-picture lifecycle",
+          "date": "2026-12-04T16:53:29Z"
+        },
+        {
+          "sha": "528f0f7",
+          "message": "feat(android): add native picture-in-picture playback",
+          "date": "2026-12-04T15:57:15Z"
+        },
+        {
+          "sha": "5a6036e",
+          "message": "Merge pull request #585 from CoCo-1114/fix/修正搜索框高度和来源切换阴影",
+          "date": "2026-12-05T05:19:35Z"
+        },
+        {
+          "sha": "f8ea0ea",
+          "message": "Merge pull request #583 from ch6vip/fix/video-player-chrome-relative-drag-seek",
+          "date": "2026-12-05T05:19:22Z"
+        },
+        {
+          "sha": "d1b2135",
+          "message": "Merge pull request #582 from ch6vip/style/bookshelf-overlay-polish",
+          "date": "2026-12-05T05:19:16Z"
+        },
+        {
+          "sha": "4430427",
+          "message": "Merge pull request #579 from ch6vip/feat/windows-hongguo-layout",
+          "date": "2026-12-05T05:19:08Z"
+        }
+      ],
+      "hits": {
+        "P0": [],
+        "P1": [
+          "倍速",
+          "缓存",
+          "签名"
+        ],
+        "P2": [
+          "apk",
+          "arm64",
+          "v7a",
+          "x86"
+        ]
+      },
+      "tier": "C",
+      "tier_signals": [],
+      "error": null,
+      "renamed_from": null
+    },
+    {
+      "id": 1432126971,
+      "full_name": "skydeadpeng/hongguo-android-cast",
+      "owner": "skydeadpeng",
+      "description": "红果短剧 Android 客户端（手机 / TV / DLNA 投屏 + IPTV 电视直播）：支持红果短剧后台连播/无损合并/云同步；内置 IPTV 直播（默认源/智能测速/M3U/TXT/4K 原画投屏与切线）及 21 个影视来源（爱看机器人/韩小圈/苹果CMS/黄果等，支持多清晰度与线路切换及投屏）。",
+      "stars": 283,
+      "forks": 41,
+      "language": "Java",
+      "repo_kind": "MIXED",
+      "source": "discovered",
+      "pushed_at": "2026-12-05T11:52:20Z",
+      "gap_days": 0.1,
+      "state": "ACTIVE",
+      "last_notified_pushed_at": null,
+      "latest_release": {
+        "tag": "v0.13.22",
+        "published_at": "2026-12-05T11:49:43Z",
+        "is_new": true,
+        "prerelease": false,
+        "draft": false,
+        "assets": [
+          {
+            "name": "Hongguo-0.13.22-phone-release-compatible-arm64-v8a.apk",
+            "size": 6832459,
+            "download_count": 72,
+            "url": "https://github.com/skydeadpeng/hongguo-android-cast/releases/download/v0.13.22/Hongguo-0.13.22-phone-release-compatible-arm64-v8a.apk"
+          },
+          {
+            "name": "Hongguo-0.13.22-phone-release-compatible-armeabi-v7a.apk",
+            "size": 6971480,
+            "download_count": 7,
+            "url": "https://github.com/skydeadpeng/hongguo-android-cast/releases/download/v0.13.22/Hongguo-0.13.22-phone-release-compatible-armeabi-v7a.apk"
+          },
+          {
+            "name": "Hongguo-0.13.22-phone-release-compatible.apk",
+            "size": 8744531,
+            "download_count": 27,
+            "url": "https://github.com/skydeadpeng/hongguo-android-cast/releases/download/v0.13.22/Hongguo-0.13.22-phone-release-compatible.apk"
+          },
+          {
+            "name": "Hongguo-0.13.22-tv-release-compatible-arm64-v8a.apk",
+            "size": 6825899,
+            "download_count": 13,
+            "url": "https://github.com/skydeadpeng/hongguo-android-cast/releases/download/v0.13.22/Hongguo-0.13.22-tv-release-compatible-arm64-v8a.apk"
+          },
+          {
+            "name": "Hongguo-0.13.22-tv-release-compatible-armeabi-v7a.apk",
+            "size": 6964920,
+            "download_count": 26,
+            "url": "https://github.com/skydeadpeng/hongguo-android-cast/releases/download/v0.13.22/Hongguo-0.13.22-tv-release-compatible-armeabi-v7a.apk"
+          },
+          {
+            "name": "Hongguo-0.13.22-tv-release-compatible.apk",
+            "size": 8737967,
+            "download_count": 12,
+            "url": "https://github.com/skydeadpeng/hongguo-android-cast/releases/download/v0.13.22/Hongguo-0.13.22-tv-release-compatible.apk"
+          }
+        ],
+        "body": "## 红果短剧 Android 手机 / TV WebView 版 `0.13.22`（code 145）\n\n### 核心升级\n- **影视来源上游同步与新增 4 个源（21 → 25 个）**：\n  - **黄果 AI（`v1.0.2`）**：切至上游公开接口（移除停用的 `dx150-edge-v1` 加密通道，动态拉取分类），保留自建反代优先；按服务端 `sort` 倒序排列让「短剧 / 漫剧」默认优先展示，并对已下线分类（HTTP `410`）即时终止，彻底消除首开 25 秒超时。\n  - **野果（`v1.0.2`）**：同步上游配置持久化与 `ygdj32.com` / `*.wgssxzmb.cc` / `*.ukbi…",
+        "html_url": "https://github.com/skydeadpeng/hongguo-android-cast/releases/tag/v0.13.22"
+      },
+      "commits": [
+        {
+          "sha": "4c2461a",
+          "message": "release(android): publish 0.13.22 phone+tv per-ABI feeds, release record and docs [skip ci]",
+          "date": "2026-12-05T11:52:13Z"
+        },
+        {
+          "sha": "1194e0c",
+          "message": "feat(android): sync guoapp-modules upstream & add 4 new sources (25 total) with runtime/hlsKey upgrades (0.13.22)",
+          "date": "2026-12-05T11:46:34Z"
+        },
+        {
+          "sha": "0f4e733",
+          "message": "release(android): publish 0.1.48 tvNative per-ABI feed, release record and docs [skip ci]",
+          "date": "2026-12-05T08:33:06Z"
+        },
+        {
+          "sha": "d54163f",
+          "message": "fix(tvNative): resolve issue #16 and add Android 4.2+ (minSdk 17) compatibility (tvNative 0.1.48)",
+          "date": "2026-12-05T08:27:34Z"
+        },
+        {
+          "sha": "61a7977",
+          "message": "chore(iptv): sync ISP playlists (29 provinces / 55 lists / 16472 streams) [skip ci]",
+          "date": "2026-12-05T02:16:17Z"
+        },
+        {
+          "sha": "3d16f71",
+          "message": "release(android): publish 0.13.21 phone+tv and 0.1.47 tvNative per-ABI feeds, release record and docs [skip ci]",
+          "date": "2026-12-04T11:58:58Z"
+        },
+        {
+          "sha": "eb753c1",
+          "message": "feat(android): free HTTPS EPG stack & catch-up seek, TVBox streaming search, screen-off listening, hot reviews, WebDAV v2 & tvNative slimming/parity (0.13.21 / tvNative 0.1.47)",
+          "date": "2026-12-04T11:52:50Z"
+        },
+        {
+          "sha": "7a8cc2b",
+          "message": "release(android): publish 0.13.20 phone+tv per-ABI feeds, release record and docs [skip ci]",
+          "date": "2026-12-04T05:47:02Z"
+        },
+        {
+          "sha": "a7c10e3",
+          "message": "feat(android): Media3 VOD fallback, IPTV catch-up/auto-resume, Keystore vault, subtitle tools, LAN search push, WebDAV sync and native batch download (0.13.20)",
+          "date": "2026-12-04T05:44:07Z"
+        },
+        {
+          "sha": "aa9618c",
+          "message": "release(android): publish 0.13.19 phone+tv per-ABI feeds, release record and docs [skip ci]",
+          "date": "2026-12-04T03:39:50Z"
+        },
+        {
+          "sha": "128aa05",
+          "message": "feat(android): IPTV Media3/EPG/hide, TVBox danmaku/merged-search, PiP/lock/sleep, cover proxy and LAN backup (0.13.19)",
+          "date": "2026-12-04T03:37:00Z"
+        },
+        {
+          "sha": "156ae8e",
+          "message": "release(android): publish 0.13.18 phone+tv per-ABI feeds, release record and docs [skip ci]",
+          "date": "2026-12-03T15:51:14Z"
+        },
+        {
+          "sha": "8472632",
+          "message": "fix(build): always bundle verified 21 source-modules assets and guard release APKs (0.13.18)",
+          "date": "2026-12-03T15:36:59Z"
+        },
+        {
+          "sha": "f7986eb",
+          "message": "release(android): publish 0.1.46 tvNative per-ABI feed, 0.13.17/0.1.46 release record and docs [skip ci]",
+          "date": "2026-12-03T15:19:58Z"
+        },
+        {
+          "sha": "9776ed3",
+          "message": "release(android): publish 0.13.17 phone+tv per-ABI update feeds [skip ci]",
+          "date": "2026-12-03T12:52:04Z"
+        },
+        {
+          "sha": "3f4a3dc",
+          "message": "fix(playback): default real-device f21=369, auto hot-refresh on detail/playback failure and in-app config updater (0.13.17 / tvNative 0.1.46)",
+          "date": "2026-12-03T12:00:01Z"
+        },
+        {
+          "sha": "020b1cb",
+          "message": "chore(playback): hot-switch runtime config to real-device Medusa f21=369 for detail and playback [skip ci]",
+          "date": "2026-12-03T11:22:15Z"
+        },
+        {
+          "sha": "7a76c2e",
+          "message": "release(android): publish 0.13.16 phone+tv per-ABI feeds, release record and docs",
+          "date": "2026-12-03T10:28:03Z"
+        },
+        {
+          "sha": "4a90129",
+          "message": "fix(iptv): fix direct province bridge method, switch all 29 provinces to repo-direct parallel mirror fetch (0.13.16)",
+          "date": "2026-12-03T09:59:20Z"
+        },
+        {
+          "sha": "7b4825a",
+          "message": "release(android): publish 0.13.15 phone+tv per-ABI feeds, release record and docs",
+          "date": "2026-12-03T06:46:12Z"
+        }
+      ],
+      "hits": {
+        "P0": [
+          "medusa",
+          "解密"
+        ],
+        "P1": [
+          "投屏",
+          "下载",
+          "缓存",
+          "签名"
+        ],
+        "P2": [
+          "apk",
+          "arm64",
+          "v7a"
+        ]
+      },
+      "tier": "A",
+      "tier_signals": [
+        "解密"
+      ],
+      "error": null,
+      "renamed_from": null
+    },
+    {
+      "id": 1467341471,
+      "full_name": "wowzhhlm/hongguo-tv-huawei-screen",
+      "owner": "wowzhhlm",
+      "description": "华为智慧屏大屏版红果短剧客户端 - 基于 N3urda/hongguoTV 内核定制，适配 HarmonyOS 4.3，独立包名+v1/v2签名+单universal APK",
+      "stars": 1,
+      "forks": 0,
+      "language": "Kotlin",
+      "repo_kind": "MIXED",
+      "source": "discovered",
+      "pushed_at": "2026-12-05T11:39:11Z",
+      "gap_days": 0.1,
+      "state": "ACTIVE",
+      "last_notified_pushed_at": null,
+      "latest_release": {
+        "tag": "v0.24.6-huawei-screen",
+        "published_at": "2026-12-05T11:39:18Z",
+        "is_new": true,
+        "prerelease": false,
+        "draft": false,
+        "assets": [
+          {
+            "name": "hongguo-screen-v0.24.6.apk",
+            "size": 4438700,
+            "download_count": 3,
+            "url": "https://github.com/wowzhhlm/hongguo-tv-huawei-screen/releases/download/v0.24.6-huawei-screen/hongguo-screen-v0.24.6.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 680,
+            "download_count": 3,
+            "url": "https://github.com/wowzhhlm/hongguo-tv-huawei-screen/releases/download/v0.24.6-huawei-screen/update.json"
+          }
+        ],
+        "body": "# v0.24.6 · 制作方资料改走主体资料接口，播放页选集改文字与集数进度\n\n## 一、详情页「制作方资料读取失败 · 重试」\n\n### 根因（实测）\n\n旧链路取的是书稿接口 `reading/bookapi/multi-detail/v1/`（`book_id` + `book_type=2`）里的 `author` 字段。该接口对短剧作品**返回 HTTP 200，但正文为 0 字节**，`JSONObject(\"\")` 直接抛解析异常，界面落到「制作方资料读取失败 · 重试」：\n\n```\n== legacy multi-detail http=200 bytes=0\n```\n\n抓包里官方客户端详情页根本没有请求这个接口，制…",
+        "html_url": "https://github.com/wowzhhlm/hongguo-tv-huawei-screen/releases/tag/v0.24.6-huawei-screen"
+      },
+      "commits": [
+        {
+          "sha": "0ad44c4",
+          "message": "v0.24.6 制作方资料改走主体资料接口，播放页选集改文字与集数进度",
+          "date": "2026-12-05T11:39:00Z"
+        },
+        {
+          "sha": "c3c9495",
+          "message": "v0.24.5 修复分集只下发 bytevc2 导致的播放失败",
+          "date": "2026-12-04T12:15:38Z"
+        },
+        {
+          "sha": "61ae384",
+          "message": "v0.24.4 榜单补齐官方七榜与横向滚动榜单条",
+          "date": "2026-12-04T10:50:52Z"
+        },
+        {
+          "sha": "a21551e",
+          "message": "v0.24.4 更名短剧播放器、官方榜单、简介全文与取址兜底",
+          "date": "2026-12-04T10:45:30Z"
+        },
+        {
+          "sha": "01e60c4",
+          "message": "v0.24.3 首个正式签名发行版",
+          "date": "2026-12-03T16:40:00Z"
+        },
+        {
+          "sha": "3db485a",
+          "message": "v0.24.2 推荐页移除右侧评藏栏，简介区显示真实追剧数与播放量",
+          "date": "2026-12-03T16:18:54Z"
+        },
+        {
+          "sha": "5e1a441",
+          "message": "v0.24.1 分集详情与播放取址改道，修复全集与搜索排行榜不能播放",
+          "date": "2026-12-03T12:35:23Z"
+        },
+        {
+          "sha": "35ffc04",
+          "message": "v0.24.0 修复播放签名换代并新增桌面版 V6 降级链路",
+          "date": "2026-12-03T11:42:49Z"
+        },
+        {
+          "sha": "58de293",
+          "message": "v0.23.0 导入桌面端固定身份实机验证",
+          "date": "2026-11-26T14:13:55Z"
+        },
+        {
+          "sha": "e094fc9",
+          "message": "v0.22.0 推荐页移植桌面版覆盖式布局",
+          "date": "2026-11-25T12:19:33Z"
+        },
+        {
+          "sha": "b60f5f6",
+          "message": "v0.21.0 播放韧性修复与全局退出菜单",
+          "date": "2026-11-24T11:37:19Z"
+        },
+        {
+          "sha": "5692c48",
+          "message": "v0.20.0: 推荐流改为随机从头播、播放失败提示诚实化与退避收敛",
+          "date": "2026-11-23T08:52:04Z"
+        },
+        {
+          "sha": "3b9e715",
+          "message": "v0.19.0: 修复推荐页无法退出、隔离互动探测线程池、右上角集数角标",
+          "date": "2026-11-23T08:13:28Z"
+        },
+        {
+          "sha": "0eeaf9d",
+          "message": "v0.18.0: 推荐页对齐桌面版、修复切后台黑屏、右侧真实互动数据栏",
+          "date": "2026-11-23T07:17:23Z"
+        },
+        {
+          "sha": "ac22646",
+          "message": "v0.17.0: 首页即随心看、观看历史一级入口、弹幕置顶、GitHub 更新源、鸿蒙扫码兜底、新图标",
+          "date": "2026-11-22T10:33:23Z"
+        },
+        {
+          "sha": "facc52a",
+          "message": "首页播放控制优化 v0.16.14：进度/倍速/清晰度/选集",
+          "date": "2026-11-22T09:26:40Z"
+        },
+        {
+          "sha": "213380b",
+          "message": "首页播放控制优化 v0.16.14：进度/倍速/清晰度/选集",
+          "date": "2026-11-22T09:17:47Z"
+        },
+        {
+          "sha": "5ab0cc7",
+          "message": "华为智慧屏定制版：hongguoTV 内核适配 HarmonyOS 4.3 大屏",
+          "date": "2026-11-22T08:35:48Z"
+        },
+        {
+          "sha": "df6afce",
+          "message": "初始化：项目说明",
+          "date": "2026-11-22T08:06:44Z"
+        }
+      ],
+      "hits": {
+        "P0": [
+          "bookapi"
+        ],
+        "P1": [
+          "倍速",
+          "缓存",
+          "选集",
+          "签名"
+        ],
+        "P2": [
+          "apk"
+        ]
+      },
+      "tier": "A",
+      "tier_signals": [
+        "cenc",
+        "取流",
+        "解密"
+      ],
+      "error": null,
+      "renamed_from": null
+    },
+    {
+      "id": 1469725135,
+      "full_name": "xiaobei206/hongguoTV-next",
+      "owner": "xiaobei206",
+      "description": "",
+      "stars": 0,
+      "forks": 0,
+      "language": "Kotlin",
+      "repo_kind": "MIXED",
+      "source": "discovered",
+      "pushed_at": "2026-12-05T08:25:21Z",
+      "gap_days": 0.2,
+      "state": "ACTIVE",
+      "last_notified_pushed_at": null,
+      "latest_release": {
+        "tag": "v0.1.45",
+        "published_at": "2026-12-05T08:25:26Z",
+        "is_new": true,
+        "prerelease": false,
+        "draft": false,
+        "assets": [
+          {
+            "name": "hongguoTV-next-v0.1.45-release-certificate.txt",
+            "size": 13796,
+            "download_count": 0,
+            "url": "https://github.com/xiaobei206/hongguoTV-next/releases/download/v0.1.45/hongguoTV-next-v0.1.45-release-certificate.txt"
+          },
+          {
+            "name": "hongguoTV-next-v0.1.45-RELEASE-SHA256SUMS.txt",
+            "size": 118,
+            "download_count": 1,
+            "url": "https://github.com/xiaobei206/hongguoTV-next/releases/download/v0.1.45/hongguoTV-next-v0.1.45-RELEASE-SHA256SUMS.txt"
+          },
+          {
+            "name": "hongguoTV-next-v0.1.45-universal-release-signed.apk",
+            "size": 48073947,
+            "download_count": 19,
+            "url": "https://github.com/xiaobei206/hongguoTV-next/releases/download/v0.1.45/hongguoTV-next-v0.1.45-universal-release-signed.apk"
+          }
+        ],
+        "body": "## 红果 TV Next v0.1.45\n\n### 安全签名构建迁移\n- 正式签名只从 GitHub Actions Secrets 注入：RELEASE_KEYSTORE_BASE64、RELEASE_KEYSTORE_PASSWORD、RELEASE_KEY_ALIAS、RELEASE_KEY_PASSWORD。\n- JKS 仅在 runner 的 app/release.jks 临时存在，作业结束后清理；仓库不再保存密钥库或签名口令文件。\n- 固定原正式证书 SHA-256 指纹，确保旧电视现有安装可以继续以原签名覆盖升级。\n\n### 老系统 OTA TLS 兼容与诊断\n- 更新客户端优先使用 Android 系统 CA；只…",
+        "html_url": "https://github.com/xiaobei206/hongguoTV-next/releases/tag/v0.1.45"
+      },
+      "commits": [
+        {
+          "sha": "ed8cc57",
+          "message": "release: prepare v0.1.45 final",
+          "date": "2026-12-05T08:16:50Z"
+        },
+        {
+          "sha": "af90fca",
+          "message": "release: prepare v0.1.45 final",
+          "date": "2026-12-05T07:11:50Z"
+        },
+        {
+          "sha": "7341d58",
+          "message": "release: prepare v0.1.45 final",
+          "date": "2026-12-05T07:08:05Z"
+        },
+        {
+          "sha": "440f742",
+          "message": "release: prepare v0.1.45 final",
+          "date": "2026-12-05T07:03:47Z"
+        },
+        {
+          "sha": "2361659",
+          "message": "release: prepare v0.1.44 final",
+          "date": "2026-12-05T05:39:47Z"
+        },
+        {
+          "sha": "ac016d7",
+          "message": "docs(release): describe official update-check fallback",
+          "date": "2026-12-05T05:39:29Z"
+        },
+        {
+          "sha": "474a1fc",
+          "message": "docs(update): record official release-page fallback",
+          "date": "2026-12-05T05:39:13Z"
+        },
+        {
+          "sha": "765980f",
+          "message": "docs(update): record official release-page fallback",
+          "date": "2026-12-05T05:39:11Z"
+        },
+        {
+          "sha": "a9db056",
+          "message": "docs(update): record official release-page fallback",
+          "date": "2026-12-05T05:39:08Z"
+        },
+        {
+          "sha": "bd75d04",
+          "message": "test(update): validate official releases latest fallback URLs",
+          "date": "2026-12-05T05:38:56Z"
+        },
+        {
+          "sha": "21a54de",
+          "message": "fix(update): fall back to official release page when API DNS fails",
+          "date": "2026-12-05T05:38:47Z"
+        },
+        {
+          "sha": "4a982e4",
+          "message": "release: prepare v0.1.44 final",
+          "date": "2026-12-05T05:18:00Z"
+        },
+        {
+          "sha": "83edb22",
+          "message": "docs(release): note TV shared-profile reset policy",
+          "date": "2026-12-05T05:17:37Z"
+        },
+        {
+          "sha": "e0c44a6",
+          "message": "docs: clarify TV anonymous identity rotation policy",
+          "date": "2026-12-05T05:17:23Z"
+        },
+        {
+          "sha": "2f63569",
+          "message": "docs: clarify TV anonymous identity rotation policy",
+          "date": "2026-12-05T05:17:21Z"
+        },
+        {
+          "sha": "cf2556b",
+          "message": "docs: clarify TV anonymous identity rotation policy",
+          "date": "2026-12-05T05:17:18Z"
+        },
+        {
+          "sha": "4127ec8",
+          "message": "fix(identity): keep TV shared catalog profile from auto-rotating",
+          "date": "2026-12-05T05:17:09Z"
+        },
+        {
+          "sha": "60602f2",
+          "message": "release: prepare v0.1.44 final",
+          "date": "2026-12-05T05:15:26Z"
+        },
+        {
+          "sha": "cce8355",
+          "message": "refactor(diagnostics): use preferred-first sender explicitly",
+          "date": "2026-12-05T05:14:47Z"
+        },
+        {
+          "sha": "bba178a",
+          "message": "test(diagnostics): cover IPv4-mapped handoff addresses",
+          "date": "2026-12-05T05:14:45Z"
+        }
+      ],
+      "hits": {
+        "P0": [],
+        "P1": [
+          "下载",
+          "sign",
+          "sig",
+          "签名"
+        ],
+        "P2": [
+          "apk"
+        ]
+      },
+      "tier": "A",
+      "tier_signals": [
+        "cenc",
+        "解密"
+      ],
+      "error": null,
+      "renamed_from": null
+    },
+    {
+      "id": 1459963754,
+      "full_name": "DearLicy/Dramora",
+      "owner": "DearLicy",
+      "description": "果幕（Dramora）· 黄果短剧第三方 Flutter 客户端，支持 Android、iOS、远程公告、离线缓存与网页预览",
+      "stars": 170,
+      "forks": 22,
+      "language": "Dart",
+      "repo_kind": "MIXED",
+      "source": "discovered",
+      "pushed_at": "2026-12-05T07:58:21Z",
+      "gap_days": 0.2,
+      "state": "ACTIVE",
+      "last_notified_pushed_at": null,
+      "latest_release": {
+        "tag": "v1.4.39",
+        "published_at": "2026-11-27T12:20:45Z",
+        "is_new": false,
+        "prerelease": false,
+        "draft": false,
+        "assets": [
+          {
+            "name": "Dramora-1.4.39-unsigned.ipa",
+            "size": 11202132,
+            "download_count": 509,
+            "url": "https://github.com/DearLicy/Dramora/releases/download/v1.4.39/Dramora-1.4.39-unsigned.ipa"
+          },
+          {
+            "name": "Dramora-1.4.39.apk",
+            "size": 61825437,
+            "download_count": 3058,
+            "url": "https://github.com/DearLicy/Dramora/releases/download/v1.4.39/Dramora-1.4.39.apk"
+          }
+        ],
+        "body": "# 果幕 · Dramora v1.4.39 更新说明\n\n## 已缓存视频可以真正离线播放\n\n- HLS 缓存通过设备本机回环媒体服务加载，支持分片读取、拖动进度和断网观看。\n- 缓存直链 MP4 同样支持本机播放与分段读取，不会再被误判为损坏的播放列表。\n- 缓存文件缺失或损坏时会自动回退网络播放，并重新获取有效播放地址。\n- 已缓存短剧可从下载页进入离线详情，手动选择集数播放。\n\n## 播放页重新排版\n\n- 短剧标题移近播放操作区，点击标题可直接进入短剧详情。\n- 移除画面中部重复的集数与更新信息。\n- 底部选集栏改为贴底全宽，统一显示“全 X 集 · 当前第 X 集”。\n- 缩小标题、进度条和选集栏之间的空白，保留更大的滑动进…",
+        "html_url": "https://github.com/DearLicy/Dramora/releases/tag/v1.4.39"
+      },
+      "commits": [
+        {
+          "sha": "c34d542",
+          "message": "chore: refresh verified official sources [skip ci]",
+          "date": "2026-12-05T07:58:20Z"
+        },
+        {
+          "sha": "d4b3c5e",
+          "message": "chore: refresh verified official sources [skip ci]",
+          "date": "2026-12-04T23:19:43Z"
+        },
+        {
+          "sha": "d99b6c6",
+          "message": "chore: refresh verified official sources [skip ci]",
+          "date": "2026-12-04T13:54:59Z"
+        },
+        {
+          "sha": "2c24555",
+          "message": "chore: refresh verified official sources [skip ci]",
+          "date": "2026-12-04T01:12:10Z"
+        },
+        {
+          "sha": "649f95f",
+          "message": "chore: refresh verified official sources [skip ci]",
+          "date": "2026-12-02T21:41:52Z"
+        },
+        {
+          "sha": "2669d4b",
+          "message": "chore: refresh verified official sources [skip ci]",
+          "date": "2026-12-01T22:47:28Z"
+        },
+        {
+          "sha": "a424711",
+          "message": "chore: refresh verified official sources [skip ci]",
+          "date": "2026-12-01T02:27:53Z"
+        },
+        {
+          "sha": "2ac7f02",
+          "message": "chore: refresh verified official sources [skip ci]",
+          "date": "2026-11-30T08:37:43Z"
+        },
+        {
+          "sha": "ef6ede0",
+          "message": "chore: refresh verified official sources [skip ci]",
+          "date": "2026-11-29T22:43:27Z"
+        },
+        {
+          "sha": "88b9754",
+          "message": "chore: refresh verified official sources [skip ci]",
+          "date": "2026-11-29T13:30:18Z"
+        },
+        {
+          "sha": "8f0ba2c",
+          "message": "chore: refresh verified official sources [skip ci]",
+          "date": "2026-11-29T01:22:53Z"
+        },
+        {
+          "sha": "dfa58c5",
+          "message": "chore: refresh verified official sources [skip ci]",
+          "date": "2026-11-28T16:57:13Z"
+        },
+        {
+          "sha": "510e782",
+          "message": "chore: refresh verified official sources [skip ci]",
+          "date": "2026-11-28T07:58:34Z"
+        },
+        {
+          "sha": "d10b1f4",
+          "message": "chore: refresh verified official sources [skip ci]",
+          "date": "2026-11-27T21:25:38Z"
+        },
+        {
+          "sha": "ee4304a",
+          "message": "fix: restore offline cache playback and refine player",
+          "date": "2026-11-27T12:11:41Z"
+        },
+        {
+          "sha": "f637e92",
+          "message": "chore: refresh verified official sources [skip ci]",
+          "date": "2026-11-27T08:44:56Z"
+        },
+        {
+          "sha": "14db91b",
+          "message": "chore: refresh verified official sources [skip ci]",
+          "date": "2026-11-26T21:40:46Z"
+        },
+        {
+          "sha": "3c37e6c",
+          "message": "feat: add remote announcements and Dramora branding",
+          "date": "2026-11-26T20:54:20Z"
+        },
+        {
+          "sha": "d695b8b",
+          "message": "feat: add controls to in-article video player",
+          "date": "2026-11-26T19:41:03Z"
+        },
+        {
+          "sha": "2a5b17b",
+          "message": "fix: keep playback compatible with signed-in sessions",
+          "date": "2026-11-26T19:34:02Z"
+        }
+      ],
+      "hits": {
+        "P0": [],
+        "P1": [
+          "下载",
+          "缓存",
+          "选集",
+          "sign",
+          "sig",
+          "签名"
+        ],
+        "P2": [
+          "apk"
+        ]
+      },
+      "tier": "A",
+      "tier_signals": [
+        "解密"
+      ],
+      "error": null,
+      "renamed_from": null
+    },
     {
       "id": 1458060137,
       "full_name": "EDwinpzy/HongGuoTV",
@@ -20,7 +1983,7 @@
       "repo_kind": "MIXED",
       "source": "discovered",
       "pushed_at": "2026-12-05T07:38:18Z",
-      "gap_days": 0.0,
+      "gap_days": 0.3,
       "state": "ACTIVE",
       "last_notified_pushed_at": null,
       "latest_release": {
@@ -33,13 +1996,13 @@
           {
             "name": "app-release.aab",
             "size": 4453842,
-            "download_count": 0,
+            "download_count": 6,
             "url": "https://github.com/EDwinpzy/HongGuoTV/releases/download/v1.1.36/app-release.aab"
           },
           {
             "name": "app-release.apk",
             "size": 3012692,
-            "download_count": 0,
+            "download_count": 17,
             "url": "https://github.com/EDwinpzy/HongGuoTV/releases/download/v1.1.36/app-release.apk"
           }
         ],
@@ -173,900 +2136,17 @@
       "renamed_from": null
     },
     {
-      "id": 1482374187,
-      "full_name": "jiaguoliang2022/hongguo",
-      "owner": "jiaguoliang2022",
-      "description": "",
-      "stars": 10,
-      "forks": 0,
-      "language": "Kotlin",
-      "repo_kind": "MIXED",
-      "source": "seed",
-      "pushed_at": "2026-12-05T07:38:07Z",
-      "gap_days": 0.0,
-      "state": "ACTIVE",
-      "last_notified_pushed_at": null,
-      "latest_release": {
-        "tag": "tangsanguo-4.7.19",
-        "published_at": "2026-12-05T07:38:07Z",
-        "is_new": true,
-        "prerelease": false,
-        "draft": false,
-        "assets": [
-          {
-            "name": "santangguo-4.7.19-source.zip",
-            "size": 12994153,
-            "download_count": 0,
-            "url": "https://github.com/jiaguoliang2022/hongguo/releases/download/tangsanguo-4.7.19/santangguo-4.7.19-source.zip"
-          },
-          {
-            "name": "santangguo-4.7.19.apk",
-            "size": 34125165,
-            "download_count": 0,
-            "url": "https://github.com/jiaguoliang2022/hongguo/releases/download/tangsanguo-4.7.19/santangguo-4.7.19.apk"
-          },
-          {
-            "name": "update.json",
-            "size": 1138,
-            "download_count": 0,
-            "url": "https://github.com/jiaguoliang2022/hongguo/releases/download/tangsanguo-4.7.19/update.json"
-          }
-        ],
-        "body": "崩溃上报改走中转地址，token 不再下发到客户端；开启静默崩溃上报。\n\nsha256: f6599f0732cc08f88a7deb81e2f82ffbc5e968364910923e541bc0e3c7d64768",
-        "html_url": "https://github.com/jiaguoliang2022/hongguo/releases/tag/tangsanguo-4.7.19"
-      },
-      "commits": [
-        {
-          "sha": "ace975a",
-          "message": "release 4.7.19: 自动构建更新清单",
-          "date": "2026-12-05T07:38:02Z"
-        },
-        {
-          "sha": "03a3190",
-          "message": "feat: 崩溃上报改走中转地址（token 不再下发）+ 开启上报",
-          "date": "2026-12-05T07:35:35Z"
-        },
-        {
-          "sha": "cf07185",
-          "message": "release 4.7.18: 自动构建更新清单",
-          "date": "2026-12-05T06:31:33Z"
-        },
-        {
-          "sha": "044f884",
-          "message": "feat: 静默崩溃上报（远端配置开关 + GitHub Issue 收集）",
-          "date": "2026-12-05T06:28:52Z"
-        },
-        {
-          "sha": "665c174",
-          "message": "release 4.7.17: 自动构建更新清单",
-          "date": "2026-12-05T06:16:14Z"
-        },
-        {
-          "sha": "d66b28a",
-          "message": "Create android-release.yml",
-          "date": "2026-12-05T06:11:57Z"
-        },
-        {
-          "sha": "fad881b",
-          "message": "source: 同步 4.7.16 代码快照（含换机迁移）",
-          "date": "2026-12-05T06:06:01Z"
-        },
-        {
-          "sha": "59c6181",
-          "message": "release 4.7.16: 新增换机迁移（局域网 6 位码一键搬记录）",
-          "date": "2026-12-05T05:53:08Z"
-        },
-        {
-          "sha": "ee82630",
-          "message": "release 4.7.15: 手机发现页返回改为再按一次退出",
-          "date": "2026-12-05T05:24:18Z"
-        },
-        {
-          "sha": "bce53b2",
-          "message": "chore: 清理 4.7.0 之前的版本记录，历史自 4.7.0 起",
-          "date": "2026-12-05T04:40:32Z"
-        },
-        {
-          "sha": "6cd8ba9",
-          "message": "docs: CHANGELOG 补 4.7.14 弹窗细节",
-          "date": "2026-12-05T04:21:27Z"
-        },
-        {
-          "sha": "b344bef",
-          "message": "release 4.7.14: 长文弹窗正文加高、翻页步进 120dp",
-          "date": "2026-12-05T04:16:19Z"
-        },
-        {
-          "sha": "a36d117",
-          "message": "release 4.7.14: 长文案弹窗收进单一面板",
-          "date": "2026-12-05T04:10:05Z"
-        },
-        {
-          "sha": "240f561",
-          "message": "release 4.7.14: 长文案弹窗实底面板",
-          "date": "2026-12-05T04:04:53Z"
-        },
-        {
-          "sha": "bc3537d",
-          "message": "release 4.7.14: 电视长文案弹窗可遥控翻页",
-          "date": "2026-12-05T03:59:16Z"
-        },
-        {
-          "sha": "15288e6",
-          "message": "release 4.7.14 重建: 电视设置分类可滚动 + 关于入口副标题",
-          "date": "2026-12-05T03:52:46Z"
-        },
-        {
-          "sha": "fa5514c",
-          "message": "release 4.7.14: 去下载域名白名单 + fastMirrors/清单生成校验脚本 + 关于页/免责声明",
-          "date": "2026-12-05T03:23:08Z"
-        },
-        {
-          "sha": "2bb2bfb",
-          "message": "update.json: mirrors 只留老版本白名单内域名，新增 fastMirrors 给新版",
-          "date": "2026-12-05T02:42:51Z"
-        },
-        {
-          "sha": "7c36c28",
-          "message": "notice: 旧版在线更新失败请手动下载新版",
-          "date": "2026-12-05T02:35:20Z"
-        },
-        {
-          "sha": "b845c99",
-          "message": "release 4.7.13: 修加载期返回退桌面",
-          "date": "2026-12-05T01:46:28Z"
-        }
-      ],
-      "hits": {
-        "P0": [],
-        "P1": [
-          "下载"
-        ],
-        "P2": [
-          "apk"
-        ]
-      },
-      "tier": "C",
-      "tier_signals": [],
-      "error": null,
-      "renamed_from": null
-    },
-    {
-      "id": 1378921346,
-      "full_name": "N3urda/hongguoTV",
-      "owner": "N3urda",
-      "description": "安卓 TV 红果短剧客户端",
-      "stars": 2232,
-      "forks": 343,
-      "language": "Kotlin",
-      "repo_kind": "MIXED",
-      "source": "seed",
-      "pushed_at": "2026-12-05T07:35:55Z",
-      "gap_days": 0.0,
-      "state": "ACTIVE",
-      "last_notified_pushed_at": null,
-      "latest_release": {
-        "tag": "kotlin-v0.16.31",
-        "published_at": "2026-12-05T05:18:37Z",
-        "is_new": true,
-        "prerelease": false,
-        "draft": false,
-        "assets": [
-          {
-            "name": "hongguotv-kotlin-0.16.31-android5.apk",
-            "size": 5352190,
-            "download_count": 133,
-            "url": "https://github.com/N3urda/hongguoTV/releases/download/kotlin-v0.16.31/hongguotv-kotlin-0.16.31-android5.apk"
-          },
-          {
-            "name": "hongguotv-kotlin-0.16.31-android6-arm32-v7a.apk",
-            "size": 3568594,
-            "download_count": 82,
-            "url": "https://github.com/N3urda/hongguoTV/releases/download/kotlin-v0.16.31/hongguotv-kotlin-0.16.31-android6-arm32-v7a.apk"
-          },
-          {
-            "name": "hongguotv-kotlin-0.16.31-android6-arm64-v8a.apk",
-            "size": 3568594,
-            "download_count": 83,
-            "url": "https://github.com/N3urda/hongguoTV/releases/download/kotlin-v0.16.31/hongguotv-kotlin-0.16.31-android6-arm64-v8a.apk"
-          },
-          {
-            "name": "hongguotv-kotlin-0.16.31-android6.apk",
-            "size": 3568594,
-            "download_count": 577,
-            "url": "https://github.com/N3urda/hongguoTV/releases/download/kotlin-v0.16.31/hongguotv-kotlin-0.16.31-android6.apk"
-          },
-          {
-            "name": "hongguotv-kotlin-v0.16.31-source.zip",
-            "size": 13590963,
-            "download_count": 16,
-            "url": "https://github.com/N3urda/hongguoTV/releases/download/kotlin-v0.16.31/hongguotv-kotlin-v0.16.31-source.zip"
-          },
-          {
-            "name": "SHA256SUMS",
-            "size": 617,
-            "download_count": 37,
-            "url": "https://github.com/N3urda/hongguoTV/releases/download/kotlin-v0.16.31/SHA256SUMS"
-          },
-          {
-            "name": "update.json",
-            "size": 1292,
-            "download_count": 632,
-            "url": "https://github.com/N3urda/hongguoTV/releases/download/kotlin-v0.16.31/update.json"
-          }
-        ],
-        "body": "hongguoTV 0.16.31（versionCode 52），Android 5.0+。\n\n- 播放缓冲停滞时保留进度，重新取流续播。断网后的恢复等待可在联网后继续。自动线路在主请求超时后尝试备用，分段中断时可使用校验通过的同档备用地址（#168）。\n- 主播放接口仅提供低档时补查 1080P，校验视频尺寸后使用。播放面板显示当前片源档位，清晰度选项明确标为全局上限（#187、#189）。\n- 修复部分 HDMI-CEC 遥控器在全屏播放时返回失效（#188）。\n- 更新弹窗随应用主题配色（#190）。增加触屏上下滑切集、界面比例设置和更小弹幕字号（#185、#178、#176）。\n- 播放注册失败时区分 DNS、TLS、HT…",
-        "html_url": "https://github.com/N3urda/hongguoTV/releases/tag/kotlin-v0.16.31"
-      },
-      "commits": [
-        {
-          "sha": "3081189",
-          "message": "发布红果 TV 0.16.32 (#195)",
-          "date": "2026-12-05T07:35:32Z"
-        },
-        {
-          "sha": "86fbbda",
-          "message": "并行校验播放片头，缩短手机起播等待 (#194)",
-          "date": "2026-12-05T07:03:58Z"
-        },
-        {
-          "sha": "6aa774a",
-          "message": "修复播放停滞与电视兼容性，发布 0.16.31",
-          "date": "2026-12-05T05:09:09Z"
-        },
-        {
-          "sha": "4b6cb2a",
-          "message": "Merge pull request #183 from N3urda/codex/fix-issue-179-lf-fallback",
-          "date": "2026-12-03T00:59:48Z"
-        },
-        {
-          "sha": "b993185",
-          "message": "fix(playback): restore fresh anonymous sessions for 0.16.30",
-          "date": "2026-12-03T00:55:18Z"
-        },
-        {
-          "sha": "0eb01bf",
-          "message": "test(playback): align app fixtures with single-episode requests",
-          "date": "2026-12-02T15:41:03Z"
-        },
-        {
-          "sha": "dbfd925",
-          "message": "fix(playback): adapt single-episode model protocol for preview",
-          "date": "2026-12-02T15:38:55Z"
-        },
-        {
-          "sha": "4086293",
-          "message": "chore(release): prepare Kotlin 0.16.29",
-          "date": "2026-12-02T11:38:40Z"
-        },
-        {
-          "sha": "a22d474",
-          "message": "fix(playback): try current LF model after empty tab responses",
-          "date": "2026-12-02T11:38:40Z"
-        },
-        {
-          "sha": "da6f095",
-          "message": "fix(playback): try LF when B and HL return empty models (#179)",
-          "date": "2026-12-02T10:13:59Z"
-        },
-        {
-          "sha": "4098874",
-          "message": "Merge pull request #177 from N3urda/codex/release-0.16.28",
-          "date": "2026-12-02T08:53:44Z"
-        },
-        {
-          "sha": "31fe7db",
-          "message": "chore(release): prepare Kotlin 0.16.28",
-          "date": "2026-12-02T08:31:44Z"
-        },
-        {
-          "sha": "a809a57",
-          "message": "feat(player): expose quality and optional network speed (#168)",
-          "date": "2026-12-02T08:31:44Z"
-        },
-        {
-          "sha": "991246a",
-          "message": "fix(playback): try the alternate route after an empty response (#168)",
-          "date": "2026-12-02T08:23:37Z"
-        },
-        {
-          "sha": "e68942f",
-          "message": "fix(player): keep controls readable in light themes",
-          "date": "2026-12-02T07:02:02Z"
-        },
-        {
-          "sha": "6bf6f0f",
-          "message": "fix(tv): improve danmaku, comments and dialog themes",
-          "date": "2026-12-02T06:58:40Z"
-        },
-        {
-          "sha": "2efbd6e",
-          "message": "fix(tv): show network causes on content loading failures",
-          "date": "2026-12-02T06:58:17Z"
-        },
-        {
-          "sha": "2cb6244",
-          "message": "fix(playback): preserve device registration content type (#172)",
-          "date": "2026-12-02T05:38:21Z"
-        },
-        {
-          "sha": "022d40e",
-          "message": "fix(playback): resync legacy audio after rebuffering (#173)",
-          "date": "2026-12-02T05:38:21Z"
-        },
-        {
-          "sha": "ce464ba",
-          "message": "Merge pull request #170 from N3urda/codex/release-0.16.27",
-          "date": "2026-12-01T11:59:21Z"
-        }
-      ],
-      "hits": {
-        "P0": [
-          "取流"
-        ],
-        "P1": [
-          "1080p",
-          "签名"
-        ],
-        "P2": [
-          "apk",
-          "arm64",
-          "v7a"
-        ]
-      },
-      "tier": "A",
-      "tier_signals": [
-        "取流"
-      ],
-      "error": null,
-      "renamed_from": null
-    },
-    {
-      "id": 1353927715,
-      "full_name": "ch6vip/novel-sound",
-      "owner": "ch6vip",
-      "description": "「什锦铺」免费开源的内容聚合客户端：小说、短剧、漫剧、听书、漫画一站搞定 | Flutter UI + Rust 核心 | Android / Windows / Linux | 无广告",
-      "stars": 1940,
-      "forks": 290,
-      "language": "Dart",
-      "repo_kind": "MIXED",
-      "source": "discovered",
-      "pushed_at": "2026-12-05T07:35:22Z",
-      "gap_days": 0.0,
-      "state": "ACTIVE",
-      "last_notified_pushed_at": null,
-      "latest_release": {
-        "tag": "preview",
-        "published_at": "2026-12-05T06:22:23Z",
-        "is_new": false,
-        "prerelease": true,
-        "draft": false,
-        "assets": [
-          {
-            "name": "app-arm64-v8a-release.apk",
-            "size": 29217936,
-            "download_count": 15,
-            "url": "https://github.com/ch6vip/novel-sound/releases/download/preview/app-arm64-v8a-release.apk"
-          },
-          {
-            "name": "app-armeabi-v7a-release.apk",
-            "size": 28800289,
-            "download_count": 2,
-            "url": "https://github.com/ch6vip/novel-sound/releases/download/preview/app-armeabi-v7a-release.apk"
-          },
-          {
-            "name": "fqapp-linux-arch-v1.0.207-x86_64.pkg.tar.zst",
-            "size": 24978436,
-            "download_count": 2,
-            "url": "https://github.com/ch6vip/novel-sound/releases/download/preview/fqapp-linux-arch-v1.0.207-x86_64.pkg.tar.zst"
-          },
-          {
-            "name": "fqapp-linux-v1.0.207-x86_64.tar.zst",
-            "size": 24949019,
-            "download_count": 1,
-            "url": "https://github.com/ch6vip/novel-sound/releases/download/preview/fqapp-linux-v1.0.207-x86_64.tar.zst"
-          },
-          {
-            "name": "fqapp-windows-v1.0.207.zip",
-            "size": 50053026,
-            "download_count": 3,
-            "url": "https://github.com/ch6vip/novel-sound/releases/download/preview/fqapp-windows-v1.0.207.zip"
-          },
-          {
-            "name": "SHA256SUMS",
-            "size": 492,
-            "download_count": 1,
-            "url": "https://github.com/ch6vip/novel-sound/releases/download/preview/SHA256SUMS"
-          },
-          {
-            "name": "VALIDATION.md",
-            "size": 2271,
-            "download_count": 1,
-            "url": "https://github.com/ch6vip/novel-sound/releases/download/preview/VALIDATION.md"
-          }
-        ],
-        "body": "## 最新预览版（滚动更新）\n\n这是 master 分支最新成功构建的**预览版**，每次主干更新后自动刷新，不是正式发布。正式版请看 Releases 里的 Latest。\n\n- 包含版本：1.0.207（提交 `c60fa5b`，构建于 2026-12-05 06:22 UTC）\n- Android：`app-arm64-v8a-release.apk`（主流机型）、`app-armeabi-v7a-release.apk`（老设备/墨水屏）\n- Windows：`fqapp-windows-v1.0.207.zip`（便携版，解压即用）\n- Linux / Arch x86_64：`fqapp-linux-arch-v1.0.…",
-        "html_url": "https://github.com/ch6vip/novel-sound/releases/tag/preview"
-      },
-      "commits": [
-        {
-          "sha": "c60fa5b",
-          "message": "Merge pull request #584 from ch6vip/feat/android-native-pip",
-          "date": "2026-12-05T06:09:26Z"
-        },
-        {
-          "sha": "7b247f7",
-          "message": "fix(player): space PiP beside the top-right menu",
-          "date": "2026-12-05T05:49:16Z"
-        },
-        {
-          "sha": "b789f22",
-          "message": "test(android): cover pip surface lifecycle",
-          "date": "2026-12-04T17:14:07Z"
-        },
-        {
-          "sha": "29adf1d",
-          "message": "fix(android): harden picture-in-picture lifecycle",
-          "date": "2026-12-04T16:53:29Z"
-        },
-        {
-          "sha": "528f0f7",
-          "message": "feat(android): add native picture-in-picture playback",
-          "date": "2026-12-04T15:57:15Z"
-        },
-        {
-          "sha": "5a6036e",
-          "message": "Merge pull request #585 from CoCo-1114/fix/修正搜索框高度和来源切换阴影",
-          "date": "2026-12-05T05:19:35Z"
-        },
-        {
-          "sha": "f8ea0ea",
-          "message": "Merge pull request #583 from ch6vip/fix/video-player-chrome-relative-drag-seek",
-          "date": "2026-12-05T05:19:22Z"
-        },
-        {
-          "sha": "d1b2135",
-          "message": "Merge pull request #582 from ch6vip/style/bookshelf-overlay-polish",
-          "date": "2026-12-05T05:19:16Z"
-        },
-        {
-          "sha": "4430427",
-          "message": "Merge pull request #579 from ch6vip/feat/windows-hongguo-layout",
-          "date": "2026-12-05T05:19:08Z"
-        },
-        {
-          "sha": "c073ccc",
-          "message": "Merge pull request #578 from ch6vip/fix/567-windowed-short-drama-aspect-ratio",
-          "date": "2026-12-05T05:19:00Z"
-        },
-        {
-          "sha": "385d163",
-          "message": "fix(search): 修正经典搜索框高度和来源切换阴影",
-          "date": "2026-12-05T04:55:56Z"
-        },
-        {
-          "sha": "494f30b",
-          "message": "test(player): align danmaku expectations with drag preview",
-          "date": "2026-12-04T16:39:56Z"
-        },
-        {
-          "sha": "07ad586",
-          "message": "fix(windows): wire Hongguo home feed entry",
-          "date": "2026-12-04T16:38:53Z"
-        },
-        {
-          "sha": "a464eed",
-          "message": "fix(player): make surface seeking relative",
-          "date": "2026-12-04T16:16:38Z"
-        },
-        {
-          "sha": "6abf7c7",
-          "message": "style: polish bookshelf overlays",
-          "date": "2026-12-04T15:15:47Z"
-        },
-        {
-          "sha": "41ef080",
-          "message": "Merge pull request #580 from ch6vip/feat/cached-library-type-filter",
-          "date": "2026-12-04T14:11:05Z"
-        },
-        {
-          "sha": "8505cb1",
-          "message": "refactor: remove cached bookshelf summary card",
-          "date": "2026-12-04T13:36:41Z"
-        },
-        {
-          "sha": "f803304",
-          "message": "feat: filter cached bookshelf content by type",
-          "date": "2026-12-04T13:16:43Z"
-        },
-        {
-          "sha": "71b9ed6",
-          "message": "feat(windows): add Hongguo short drama player shell",
-          "date": "2026-12-04T11:34:57Z"
-        },
-        {
-          "sha": "2310f12",
-          "message": "feat(windows): add Hongguo series detail layout",
-          "date": "2026-12-04T11:34:33Z"
-        }
-      ],
-      "hits": {
-        "P0": [],
-        "P1": [
-          "倍速",
-          "缓存",
-          "签名"
-        ],
-        "P2": [
-          "apk",
-          "arm64",
-          "v7a",
-          "x86"
-        ]
-      },
-      "tier": "C",
-      "tier_signals": [],
-      "error": null,
-      "renamed_from": null
-    },
-    {
-      "id": 1484272818,
-      "full_name": "capsopasme/hongguo-android",
-      "owner": "capsopasme",
-      "description": "",
-      "stars": 1,
-      "forks": 0,
-      "language": "Kotlin",
-      "repo_kind": "MIXED",
-      "source": "discovered",
-      "pushed_at": "2026-12-05T07:22:36Z",
-      "gap_days": 0.0,
-      "state": "ACTIVE",
-      "last_notified_pushed_at": null,
-      "latest_release": {
-        "tag": "v0.9.1",
-        "published_at": "2026-12-05T06:39:48Z",
-        "is_new": false,
-        "prerelease": false,
-        "draft": false,
-        "assets": [
-          {
-            "name": "hongguo-android-0.9.1-source.zip",
-            "size": 6326277,
-            "download_count": 1,
-            "url": "https://github.com/capsopasme/hongguo-android/releases/download/v0.9.1/hongguo-android-0.9.1-source.zip"
-          },
-          {
-            "name": "hongguo-android-0.9.1.apk",
-            "size": 5369439,
-            "download_count": 6,
-            "url": "https://github.com/capsopasme/hongguo-android/releases/download/v0.9.1/hongguo-android-0.9.1.apk"
-          },
-          {
-            "name": "SHA256SUMS-0.9.1.txt",
-            "size": 269,
-            "download_count": 1,
-            "url": "https://github.com/capsopasme/hongguo-android/releases/download/v0.9.1/SHA256SUMS-0.9.1.txt"
-          },
-          {
-            "name": "update.json",
-            "size": 1435,
-            "download_count": 2,
-            "url": "https://github.com/capsopasme/hongguo-android/releases/download/v0.9.1/update.json"
-          }
-        ],
-        "body": "### 新增\n- 横屏剧集自动转横屏：画面宽于高度的剧集会自动进入横屏全屏。在横屏中按返回或「退出全屏」回到竖屏后，本剧不再自动转横屏（仍可点「全屏观看」）；之后若遇到竖版剧集，自动横屏会自动转回竖屏。\n- 画面三分手势（竖屏、横屏都生效）：\n  - 左侧三分之一上下滑：调节亮度\n  - 中间三分之一上下滑：切换上一集/下一集（竖屏仍是跟手翻页；横屏上滑下一集、下滑上一集，滑动距离不足不切换，首末集会提示）\n  - 右侧三分之一上下滑：调节音量\n  - 左右两侧的功能仍可在「播放设置 → 播放手势设置」中改为对调或关闭；竖屏某侧关闭时，该侧上下滑仍会翻集。\n  - 左右滑动调进度不变；从屏幕边缘、顶部和底部开始的滑动仍留给系统手势。…",
-        "html_url": "https://github.com/capsopasme/hongguo-android/releases/tag/v0.9.1"
-      },
-      "commits": [
-        {
-          "sha": "07c61d0",
-          "message": "0.9.1：横屏剧集自动转横屏；画面三分手势（左亮度/中切集/右音量）",
-          "date": "2026-12-05T06:35:49Z"
-        },
-        {
-          "sha": "e049e98",
-          "message": "0.9.0：默认全屏与拉伸铺满、流式播放零写盘、弹幕/页面省电、R8、移除液态玻璃",
-          "date": "2026-12-05T05:49:35Z"
-        },
-        {
-          "sha": "81bfd3e",
-          "message": "0.8.9：修复弹幕卡顿，新增 1.1× 倍速，签名自动识别已有 secrets",
-          "date": "2026-12-05T05:02:33Z"
-        },
-        {
-          "sha": "4464dc8",
-          "message": "CI：列出仓库 secret 名称（不含值）以对接已有签名密钥",
-          "date": "2026-12-05T04:59:40Z"
-        },
-        {
-          "sha": "3e260a5",
-          "message": "VideoScaleMode 改为 public（HongguoUiState 为公开类型）",
-          "date": "2026-12-05T04:37:50Z"
-        },
-        {
-          "sha": "df02abb",
-          "message": "CI：gradlew 可执行权限，失败时附带日志末尾",
-          "date": "2026-12-05T04:33:34Z"
-        },
-        {
-          "sha": "bde6848",
-          "message": "CI：推送 main 时按版本号自动发布（会话无法推送标签）",
-          "date": "2026-12-05T04:32:24Z"
-        },
-        {
-          "sha": "a0f9f92",
-          "message": "播放功耗与闪存优化，Release 构建与自动发布",
-          "date": "2026-12-05T04:30:35Z"
-        },
-        {
-          "sha": "99d9d74",
-          "message": "播放器：新增「适应 / 铺满」画面比例切换",
-          "date": "2026-12-05T04:15:42Z"
-        },
-        {
-          "sha": "cbdbb65",
-          "message": "Initial commit",
-          "date": "2026-12-05T03:54:04Z"
-        }
-      ],
-      "hits": {
-        "P0": [],
-        "P1": [
-          "倍速",
-          "签名"
-        ],
-        "P2": [
-          "apk"
-        ]
-      },
-      "tier": "A",
-      "tier_signals": [
-        "cenc"
-      ],
-      "error": null,
-      "renamed_from": null
-    },
-    {
-      "id": 1418290969,
-      "full_name": "never88gone/THLRedGuo",
-      "owner": "never88gone",
-      "description": "iOS,android,macos,windows,tvOS,鸿蒙,红果,短剧,全平台,没有服务器",
-      "stars": 344,
-      "forks": 41,
-      "language": "Dart",
-      "repo_kind": "MIXED",
-      "source": "seed",
-      "pushed_at": "2026-12-05T07:17:50Z",
-      "gap_days": 0.0,
-      "state": "ACTIVE",
-      "last_notified_pushed_at": null,
-      "latest_release": {
-        "tag": "v1.0.0",
-        "published_at": "2026-11-07T15:12:04Z",
-        "is_new": false,
-        "prerelease": false,
-        "draft": false,
-        "assets": [
-          {
-            "name": "SHA256SUMS.txt",
-            "size": 723,
-            "download_count": 1,
-            "url": "https://github.com/never88gone/THLRedGuo/releases/download/v1.0.0/SHA256SUMS.txt"
-          },
-          {
-            "name": "testflight-release.json",
-            "size": 423,
-            "download_count": 0,
-            "url": "https://github.com/never88gone/THLRedGuo/releases/download/v1.0.0/testflight-release.json"
-          },
-          {
-            "name": "THLRedLook-1.0.0+263391518-arm64-v8a.apk",
-            "size": 35002818,
-            "download_count": 3,
-            "url": "https://github.com/never88gone/THLRedGuo/releases/download/v1.0.0/THLRedLook-1.0.0%2B263391518-arm64-v8a.apk"
-          },
-          {
-            "name": "THLRedLook-1.0.0+263391518-armeabi-v7a.apk",
-            "size": 43117244,
-            "download_count": 0,
-            "url": "https://github.com/never88gone/THLRedGuo/releases/download/v1.0.0/THLRedLook-1.0.0%2B263391518-armeabi-v7a.apk"
-          },
-          {
-            "name": "THLRedLook-1.0.0+263391518-ios.ipa",
-            "size": 47427185,
-            "download_count": 0,
-            "url": "https://github.com/never88gone/THLRedGuo/releases/download/v1.0.0/THLRedLook-1.0.0%2B263391518-ios.ipa"
-          },
-          {
-            "name": "THLRedLook-1.0.0+263391518-x86_64.apk",
-            "size": 36705026,
-            "download_count": 0,
-            "url": "https://github.com/never88gone/THLRedGuo/releases/download/v1.0.0/THLRedLook-1.0.0%2B263391518-x86_64.apk"
-          },
-          {
-            "name": "THLRedLook-1.0.0+263391519-macos.dmg",
-            "size": 76821579,
-            "download_count": 0,
-            "url": "https://github.com/never88gone/THLRedGuo/releases/download/v1.0.0/THLRedLook-1.0.0%2B263391519-macos.dmg"
-          },
-          {
-            "name": "THLRedLook-1.0.0+263391520-windows-x64.zip",
-            "size": 93347608,
-            "download_count": 4,
-            "url": "https://github.com/never88gone/THLRedGuo/releases/download/v1.0.0/THLRedLook-1.0.0%2B263391520-windows-x64.zip"
-          },
-          {
-            "name": "THLRedLook-1.0.0-harmonyos-signed.hap",
-            "size": 4844548,
-            "download_count": 8,
-            "url": "https://github.com/never88gone/THLRedGuo/releases/download/v1.0.0/THLRedLook-1.0.0-harmonyos-signed.hap"
-          },
-          {
-            "name": "THLRedLook-1.0.0-tvos-signed.ipa",
-            "size": 21508140,
-            "download_count": 5,
-            "url": "https://github.com/never88gone/THLRedGuo/releases/download/v1.0.0/THLRedLook-1.0.0-tvos-signed.ipa"
-          },
-          {
-            "name": "THLRedLook-1.0.0-tvos-unsigned-app.zip",
-            "size": 17831784,
-            "download_count": 2,
-            "url": "https://github.com/never88gone/THLRedGuo/releases/download/v1.0.0/THLRedLook-1.0.0-tvos-unsigned-app.zip"
-          },
-          {
-            "name": "THLRedLook-1.0.0-tvos-unsigned.ipa",
-            "size": 17831784,
-            "download_count": 2,
-            "url": "https://github.com/never88gone/THLRedGuo/releases/download/v1.0.0/THLRedLook-1.0.0-tvos-unsigned.ipa"
-          }
-        ],
-        "body": "## 糖葫芦Haw (THLRedLook) v1.0.0 正式发布\n\n> 🕒 **最近滚动更新**：2026-12-05 15:29 (北京时间) · **最新构建号**：`Build 263391518` · **Git 提交**：`89a2c5a405d26c8f2d4c2ec402d44c0963b2b98b`\n> 💡 *本项目采用持续集成，每次提交均自动构建各端安装包并更新发布。若页面缓存显示较早时间，请以本说明和安装包构建号为准。*\n\n全平台独立运行的短剧与流媒体聚合播放器，内置官方标准规范的数据源，支持端侧独立解析与在线播放。无需注册登录，开箱即用。\n\n### 📦 最新跨平台安装包直接下载（Build 26339151…",
-        "html_url": "https://github.com/never88gone/THLRedGuo/releases/tag/v1.0.0"
-      },
-      "commits": [
-        {
-          "sha": "89a2c5a",
-          "message": "fix: isolate feed and account data per active source after switching",
-          "date": "2026-12-05T07:17:43Z"
-        },
-        {
-          "sha": "d8d7aa6",
-          "message": "docs(release): 更新 2026-12-05 版本更新描述与 TestFlight 更新说明",
-          "date": "2026-12-05T02:49:31Z"
-        },
-        {
-          "sha": "da16f96",
-          "message": "fix(offline,download): 离线播放器支持倍速选择并拦截已下载剧集重复下载",
-          "date": "2026-12-05T02:47:44Z"
-        },
-        {
-          "sha": "837c32b",
-          "message": "fix(offline-player): 支持触屏与鼠标手势左右拖动调整播放进度",
-          "date": "2026-12-05T00:11:56Z"
-        },
-        {
-          "sha": "86fd510",
-          "message": "fix(macos): 启用 Developer ID 签名公证与 iCloud 同步支持",
-          "date": "2026-12-04T23:46:32Z"
-        },
-        {
-          "sha": "cc9e5e8",
-          "message": "feat(cover,sync,download): support off-thread JS cover hooks, HLS download, and iCloud source persistence",
-          "date": "2026-12-04T23:30:15Z"
-        },
-        {
-          "sha": "8f00b6b",
-          "message": "build(windows): bundle complete MSVC runtime and package portable single-folder zip for GitHub releases",
-          "date": "2026-12-03T12:52:52Z"
-        },
-        {
-          "sha": "9c9aad3",
-          "message": "fix(offline): prevent fullscreen revert caused by watch progress rebuilds, orientation scope overrides, and window transition races",
-          "date": "2026-12-03T09:09:17Z"
-        },
-        {
-          "sha": "47927e3",
-          "message": "feat(export): support choosing Files/Photos on iOS and local filesystem (with SAF) on other OSes",
-          "date": "2026-12-03T09:02:30Z"
-        },
-        {
-          "sha": "d3fe055",
-          "message": "perf(tv): optimize Android TV rendering, focus navigation, image cache, and player rebuilds",
-          "date": "2026-12-03T05:38:21Z"
-        },
-        {
-          "sha": "5664377",
-          "message": "feat(harmonyos): sync latest Flutter features, pure-JSON source, and taskpool CENC playback (build 263362300)",
-          "date": "2026-12-02T15:06:27Z"
-        },
-        {
-          "sha": "d7f80d3",
-          "message": "feat(source,ci): 统一纯JSON数据源规范并区分dev/main自动化发布策略",
-          "date": "2026-12-02T11:47:20Z"
-        },
-        {
-          "sha": "94a0661",
-          "message": "fix(feed,offline,macos): 修复推荐返回自动隐藏、离线播放全屏与macOS检测闪退及登录异常",
-          "date": "2026-12-02T11:20:57Z"
-        },
-        {
-          "sha": "00d5be7",
-          "message": "fix(player): 修复后台音频播放听剧模式下小视口与加载态恢复视频按钮不可见问题",
-          "date": "2026-12-01T15:09:39Z"
-        },
-        {
-          "sha": "58ba416",
-          "message": "feat(tvos): keep player page on PiP start, restore to original page, and replace active PiP on new playback",
-          "date": "2026-12-01T14:57:42Z"
-        },
-        {
-          "sha": "7e9d6e1",
-          "message": "fix(tvos): reliably restore player UI from PiP and prevent dual audio playback",
-          "date": "2026-12-01T13:26:40Z"
-        },
-        {
-          "sha": "50e4dcd",
-          "message": "fix(tvos): isolate drawer focus and verify no gesture penetration via UI tests",
-          "date": "2026-12-01T11:15:42Z"
-        },
-        {
-          "sha": "15d42ba",
-          "message": "fix(reserve): 按官方APK详情与预约真实协议参数修复待上线状态同步",
-          "date": "2026-12-01T09:14:18Z"
-        },
-        {
-          "sha": "5b75bf6",
-          "message": "feat(macos): 修复iCloud云盘同步兼容并支持窗口尺寸记忆与全桌面全屏切换",
-          "date": "2026-12-01T08:37:17Z"
-        },
-        {
-          "sha": "8fb6e57",
-          "message": "fix(reserve): 修复待上线剧集预约状态同步缺失并兜底多详情接口",
-          "date": "2026-12-01T08:34:12Z"
-        }
-      ],
-      "hits": {
-        "P0": [
-          "cenc"
-        ],
-        "P1": [
-          "倍速",
-          "下载",
-          "缓存",
-          "sign",
-          "sig",
-          "签名"
-        ],
-        "P2": [
-          "apk",
-          "arm64",
-          "v7a",
-          "x86",
-          "portable",
-          "免安装"
-        ]
-      },
-      "tier": "A",
-      "tier_signals": [
-        "cenc",
-        "解密"
-      ],
-      "error": null,
-      "renamed_from": null
-    },
-    {
       "id": 1460820399,
       "full_name": "superhuluwa/hongguoTV",
       "owner": "superhuluwa",
       "description": "安卓手机端红果 & 红果TV版，极小安装包1.5M 兼容手机和TV",
-      "stars": 23,
+      "stars": 24,
       "forks": 5,
       "language": "Kotlin",
       "repo_kind": "MIXED",
       "source": "seed",
       "pushed_at": "2026-12-05T07:13:19Z",
-      "gap_days": 0.0,
+      "gap_days": 0.3,
       "state": "ACTIVE",
       "last_notified_pushed_at": null,
       "latest_release": {
@@ -1079,13 +2159,13 @@
           {
             "name": "hongguotv-kotlin-1.3.88-android5.apk",
             "size": 4145927,
-            "download_count": 58,
+            "download_count": 70,
             "url": "https://github.com/superhuluwa/hongguoTV/releases/download/build-v1.3.88-1388/hongguotv-kotlin-1.3.88-android5.apk"
           },
           {
             "name": "hongguotv-kotlin-1.3.88.apk",
             "size": 1486901,
-            "download_count": 53,
+            "download_count": 64,
             "url": "https://github.com/superhuluwa/hongguoTV/releases/download/build-v1.3.88-1388/hongguotv-kotlin-1.3.88.apk"
           }
         ],
@@ -1216,352 +2296,23 @@
       "renamed_from": null
     },
     {
-      "id": 1469725135,
-      "full_name": "xiaobei206/hongguoTV-next",
-      "owner": "xiaobei206",
-      "description": "",
-      "stars": 0,
-      "forks": 0,
-      "language": "Kotlin",
-      "repo_kind": "MIXED",
-      "source": "discovered",
-      "pushed_at": "2026-12-05T07:11:53Z",
-      "gap_days": 0.0,
-      "state": "ACTIVE",
-      "last_notified_pushed_at": null,
-      "latest_release": {
-        "tag": "v0.1.44",
-        "published_at": "2026-12-05T05:29:22Z",
-        "is_new": true,
-        "prerelease": false,
-        "draft": false,
-        "assets": [
-          {
-            "name": "hongguoTV-next-v0.1.44-release-certificate.txt",
-            "size": 13796,
-            "download_count": 0,
-            "url": "https://github.com/xiaobei206/hongguoTV-next/releases/download/v0.1.44/hongguoTV-next-v0.1.44-release-certificate.txt"
-          },
-          {
-            "name": "hongguoTV-next-v0.1.44-RELEASE-SHA256SUMS.txt",
-            "size": 118,
-            "download_count": 1,
-            "url": "https://github.com/xiaobei206/hongguoTV-next/releases/download/v0.1.44/hongguoTV-next-v0.1.44-RELEASE-SHA256SUMS.txt"
-          },
-          {
-            "name": "hongguoTV-next-v0.1.44-universal-release-signed.apk",
-            "size": 48055750,
-            "download_count": 0,
-            "url": "https://github.com/xiaobei206/hongguoTV-next/releases/download/v0.1.44/hongguoTV-next-v0.1.44-universal-release-signed.apk"
-          }
-        ],
-        "body": "## 红果 TV Next v0.1.44\n\n### 手机接力地址记忆与 DEBUG 发送\n- 每次电视成功接受手机接力后，记录请求来源手机的局域网 IP 和时间；仅在诊断报告时读取，不进行后台网络探测。\n- 发送 DEBUG 仍执行完整 NSD 扫描，将上次成功接力的 IP 对应接收端排在第一位；历史 IP 失效或未被发现时，按扫描结果继续尝试其他接收端。\n- 将 NSD 扫描窗口增加至 6.5 秒，并等待异步服务解析完成；手动扫描期间临时获取 Wi-Fi 多播锁，结束后立即释放。\n- 发送按首个有效手机回执结束，避免同一份包含设备信息的诊断报告被发送给多个无关设备。\n- 增加服务发现、地址解析、TCP 连接、报告发送及回执的阶段…",
-        "html_url": "https://github.com/xiaobei206/hongguoTV-next/releases/tag/v0.1.44"
-      },
-      "commits": [
-        {
-          "sha": "af90fca",
-          "message": "release: prepare v0.1.45 final",
-          "date": "2026-12-05T07:11:50Z"
-        },
-        {
-          "sha": "7341d58",
-          "message": "release: prepare v0.1.45 final",
-          "date": "2026-12-05T07:08:05Z"
-        },
-        {
-          "sha": "440f742",
-          "message": "release: prepare v0.1.45 final",
-          "date": "2026-12-05T07:03:47Z"
-        },
-        {
-          "sha": "2361659",
-          "message": "release: prepare v0.1.44 final",
-          "date": "2026-12-05T05:39:47Z"
-        },
-        {
-          "sha": "ac016d7",
-          "message": "docs(release): describe official update-check fallback",
-          "date": "2026-12-05T05:39:29Z"
-        },
-        {
-          "sha": "474a1fc",
-          "message": "docs(update): record official release-page fallback",
-          "date": "2026-12-05T05:39:13Z"
-        },
-        {
-          "sha": "765980f",
-          "message": "docs(update): record official release-page fallback",
-          "date": "2026-12-05T05:39:11Z"
-        },
-        {
-          "sha": "a9db056",
-          "message": "docs(update): record official release-page fallback",
-          "date": "2026-12-05T05:39:08Z"
-        },
-        {
-          "sha": "bd75d04",
-          "message": "test(update): validate official releases latest fallback URLs",
-          "date": "2026-12-05T05:38:56Z"
-        },
-        {
-          "sha": "21a54de",
-          "message": "fix(update): fall back to official release page when API DNS fails",
-          "date": "2026-12-05T05:38:47Z"
-        },
-        {
-          "sha": "4a982e4",
-          "message": "release: prepare v0.1.44 final",
-          "date": "2026-12-05T05:18:00Z"
-        },
-        {
-          "sha": "83edb22",
-          "message": "docs(release): note TV shared-profile reset policy",
-          "date": "2026-12-05T05:17:37Z"
-        },
-        {
-          "sha": "e0c44a6",
-          "message": "docs: clarify TV anonymous identity rotation policy",
-          "date": "2026-12-05T05:17:23Z"
-        },
-        {
-          "sha": "2f63569",
-          "message": "docs: clarify TV anonymous identity rotation policy",
-          "date": "2026-12-05T05:17:21Z"
-        },
-        {
-          "sha": "cf2556b",
-          "message": "docs: clarify TV anonymous identity rotation policy",
-          "date": "2026-12-05T05:17:18Z"
-        },
-        {
-          "sha": "4127ec8",
-          "message": "fix(identity): keep TV shared catalog profile from auto-rotating",
-          "date": "2026-12-05T05:17:09Z"
-        },
-        {
-          "sha": "60602f2",
-          "message": "release: prepare v0.1.44 final",
-          "date": "2026-12-05T05:15:26Z"
-        },
-        {
-          "sha": "cce8355",
-          "message": "refactor(diagnostics): use preferred-first sender explicitly",
-          "date": "2026-12-05T05:14:47Z"
-        },
-        {
-          "sha": "bba178a",
-          "message": "test(diagnostics): cover IPv4-mapped handoff addresses",
-          "date": "2026-12-05T05:14:45Z"
-        },
-        {
-          "sha": "2fb2ec9",
-          "message": "refactor(diagnostics): name fallback sender and normalize mapped IPs",
-          "date": "2026-12-05T05:14:43Z"
-        }
-      ],
-      "hits": {
-        "P0": [],
-        "P1": [
-          "下载",
-          "sign",
-          "sig",
-          "签名"
-        ],
-        "P2": [
-          "apk"
-        ]
-      },
-      "tier": "A",
-      "tier_signals": [
-        "cenc",
-        "解密"
-      ],
-      "error": null,
-      "renamed_from": null
-    },
-    {
-      "id": 1445507321,
-      "full_name": "xycvip/HongGuoTV",
-      "owner": "xycvip",
-      "description": "非官方红果短剧 Android 客户端，支持 Android 手机、Android TV 和电视盒子。Kotlin + Media3 / ExoPlayer，提供短剧浏览、在线播放和双播放器无缝接续。",
-      "stars": 20,
-      "forks": 3,
-      "language": "Kotlin",
-      "repo_kind": "MIXED",
-      "source": "discovered",
-      "pushed_at": "2026-12-05T06:57:39Z",
-      "gap_days": 0.0,
-      "state": "ACTIVE",
-      "last_notified_pushed_at": null,
-      "latest_release": {
-        "tag": "hongguotv-bate-v0.0.145",
-        "published_at": "2026-12-05T06:57:38Z",
-        "is_new": true,
-        "prerelease": false,
-        "draft": false,
-        "assets": [
-          {
-            "name": "HongguoTV-0.0.145.apk",
-            "size": 5934469,
-            "download_count": 12,
-            "url": "https://github.com/xycvip/HongGuoTV/releases/download/hongguotv-bate-v0.0.145/HongguoTV-0.0.145.apk"
-          },
-          {
-            "name": "SHA256SUMS",
-            "size": 88,
-            "download_count": 1,
-            "url": "https://github.com/xycvip/HongGuoTV/releases/download/hongguotv-bate-v0.0.145/SHA256SUMS"
-          },
-          {
-            "name": "update.json",
-            "size": 625,
-            "download_count": 33,
-            "url": "https://github.com/xycvip/HongGuoTV/releases/download/hongguotv-bate-v0.0.145/update.json"
-          }
-        ],
-        "body": "# 红果TV测试版 0.0.145\n\n- 应用包名：com.x.hongguotv.bate\n- versionCode：145\n- APK大小：5934469 字节\n- SHA-256：684bb2705674132cb0023cf2d79fda8d16a334a873804c5d41b2ad5f4ff4a264\n\n## 更新说明\n【播放与播放器】\n- 播放页增强：快进缩略图、选集进度、剩余时间、环境光、倍速联动\n\n> 此版本为独立测试包，使用产品签名；不会上传或修改 AppDownload。",
-        "html_url": "https://github.com/xycvip/HongGuoTV/releases/tag/hongguotv-bate-v0.0.145"
-      },
-      "commits": [
-        {
-          "sha": "2dcdecc",
-          "message": "更新测试版 0.0.145 下载信息并递增版本号至 0.0.146",
-          "date": "2026-12-05T06:57:38Z"
-        },
-        {
-          "sha": "3bace5c",
-          "message": "播放页增强：快进缩略图、选集进度、剩余时间、环境光、倍速联动",
-          "date": "2026-12-05T06:49:57Z"
-        },
-        {
-          "sha": "621e6f3",
-          "message": "更新测试版 0.0.144 下载信息并递增版本号至 0.0.145",
-          "date": "2026-12-05T04:43:19Z"
-        },
-        {
-          "sha": "a3c69ab",
-          "message": "修复入场胶囊闪退：painterResource 不支持 <inset> drawable",
-          "date": "2026-12-05T04:37:12Z"
-        },
-        {
-          "sha": "901d972",
-          "message": "更新测试版 0.0.143 下载信息并递增版本号至 0.0.144",
-          "date": "2026-12-05T04:32:12Z"
-        },
-        {
-          "sha": "27fe6bc",
-          "message": "播放页体验增强、画面旋转与登录区号自定义",
-          "date": "2026-12-05T04:25:33Z"
-        },
-        {
-          "sha": "efd1814",
-          "message": "更新测试版 0.0.142 下载信息并递增版本号至 0.0.143",
-          "date": "2026-12-04T09:24:06Z"
-        },
-        {
-          "sha": "2c6730e",
-          "message": "播放页控制栏重构与调试面板增强",
-          "date": "2026-12-04T09:16:55Z"
-        },
-        {
-          "sha": "d7147e8",
-          "message": "更新测试版 0.0.141 下载信息并递增版本号至 0.0.142",
-          "date": "2026-12-04T03:22:10Z"
-        },
-        {
-          "sha": "9e7da95",
-          "message": "Fix duplicate content in README.md",
-          "date": "2026-12-04T03:19:53Z"
-        },
-        {
-          "sha": "965703b",
-          "message": "Revise playback capabilities disaster recovery details",
-          "date": "2026-12-04T03:18:00Z"
-        },
-        {
-          "sha": "b3e01c1",
-          "message": "Revise README for playback capabilities and build info",
-          "date": "2026-12-03T15:17:39Z"
-        },
-        {
-          "sha": "5ed8d0e",
-          "message": "修复播放中途签名过期：重取时回传 avoidUrl 强制刷新签名换线",
-          "date": "2026-12-03T14:46:20Z"
-        },
-        {
-          "sha": "9abf63a",
-          "message": "修复安装器在无未知来源设置页的 TV 上无法启动",
-          "date": "2026-12-03T13:30:46Z"
-        },
-        {
-          "sha": "91d230c",
-          "message": "Update README.md",
-          "date": "2026-12-03T10:54:45Z"
-        },
-        {
-          "sha": "b575ca4",
-          "message": "README：脚本章节改为导航与直达心得，完善来源与免责声明",
-          "date": "2026-12-03T10:51:34Z"
-        },
-        {
-          "sha": "601bed8",
-          "message": "归档红果TV正式版 2.1.3 更新说明",
-          "date": "2026-12-03T04:28:11Z"
-        },
-        {
-          "sha": "47dba9c",
-          "message": "更新正式版 2.1.3 下载信息",
-          "date": "2026-12-03T04:28:09Z"
-        },
-        {
-          "sha": "e62064f",
-          "message": "更新正式版发布说明",
-          "date": "2026-12-03T04:23:32Z"
-        },
-        {
-          "sha": "1e30abf",
-          "message": "Update README.md",
-          "date": "2026-12-03T02:05:42Z"
-        }
-      ],
-      "hits": {
-        "P0": [],
-        "P1": [
-          "倍速",
-          "下载",
-          "选集",
-          "签名"
-        ],
-        "P2": [
-          "apk"
-        ]
-      },
-      "tier": "A",
-      "tier_signals": [
-        "取流"
-      ],
-      "error": null,
-      "renamed_from": null
-    },
-    {
       "id": 1450359027,
       "full_name": "kid941005/hongguo-web",
       "owner": "kid941005",
       "description": "红果短剧网页版：Docker 部署，浏览器观看，兼容糖葫芦 JS 数据源接口",
-      "stars": 126,
-      "forks": 25,
+      "stars": 130,
+      "forks": 28,
       "language": "JavaScript",
       "repo_kind": "SOURCE",
       "source": "discovered",
       "pushed_at": "2026-12-05T04:35:32Z",
-      "gap_days": 0.1,
+      "gap_days": 0.4,
       "state": "ACTIVE",
       "last_notified_pushed_at": null,
       "latest_release": {
         "tag": "v0.14.30",
         "published_at": "2026-12-05T04:39:00Z",
-        "is_new": true,
+        "is_new": false,
         "prerelease": false,
         "draft": false,
         "assets": [],
@@ -1694,203 +2445,17 @@
       "renamed_from": null
     },
     {
-      "id": 1432126971,
-      "full_name": "skydeadpeng/hongguo-android-cast",
-      "owner": "skydeadpeng",
-      "description": "红果短剧 Android 客户端（手机 / TV / DLNA 投屏 + IPTV 电视直播）：支持红果短剧后台连播/无损合并/云同步；内置 IPTV 直播（默认源/智能测速/M3U/TXT/4K 原画投屏与切线）及 21 个影视来源（爱看机器人/韩小圈/苹果CMS/黄果等，支持多清晰度与线路切换及投屏）。",
-      "stars": 280,
-      "forks": 41,
-      "language": "Java",
-      "repo_kind": "MIXED",
-      "source": "discovered",
-      "pushed_at": "2026-12-05T02:16:18Z",
-      "gap_days": 0.2,
-      "state": "ACTIVE",
-      "last_notified_pushed_at": null,
-      "latest_release": {
-        "tag": "v0.13.21",
-        "published_at": "2026-12-04T11:53:27Z",
-        "is_new": false,
-        "prerelease": false,
-        "draft": false,
-        "assets": [
-          {
-            "name": "Hongguo-0.13.21-phone-release-compatible-arm64-v8a.apk",
-            "size": 6761300,
-            "download_count": 453,
-            "url": "https://github.com/skydeadpeng/hongguo-android-cast/releases/download/v0.13.21/Hongguo-0.13.21-phone-release-compatible-arm64-v8a.apk"
-          },
-          {
-            "name": "Hongguo-0.13.21-phone-release-compatible-armeabi-v7a.apk",
-            "size": 6900321,
-            "download_count": 20,
-            "url": "https://github.com/skydeadpeng/hongguo-android-cast/releases/download/v0.13.21/Hongguo-0.13.21-phone-release-compatible-armeabi-v7a.apk"
-          },
-          {
-            "name": "Hongguo-0.13.21-phone-release-compatible.apk",
-            "size": 8673372,
-            "download_count": 60,
-            "url": "https://github.com/skydeadpeng/hongguo-android-cast/releases/download/v0.13.21/Hongguo-0.13.21-phone-release-compatible.apk"
-          },
-          {
-            "name": "Hongguo-0.13.21-tv-release-compatible-arm64-v8a.apk",
-            "size": 6750344,
-            "download_count": 129,
-            "url": "https://github.com/skydeadpeng/hongguo-android-cast/releases/download/v0.13.21/Hongguo-0.13.21-tv-release-compatible-arm64-v8a.apk"
-          },
-          {
-            "name": "Hongguo-0.13.21-tv-release-compatible-armeabi-v7a.apk",
-            "size": 6889365,
-            "download_count": 150,
-            "url": "https://github.com/skydeadpeng/hongguo-android-cast/releases/download/v0.13.21/Hongguo-0.13.21-tv-release-compatible-armeabi-v7a.apk"
-          },
-          {
-            "name": "Hongguo-0.13.21-tv-release-compatible.apk",
-            "size": 8662416,
-            "download_count": 33,
-            "url": "https://github.com/skydeadpeng/hongguo-android-cast/releases/download/v0.13.21/Hongguo-0.13.21-tv-release-compatible.apk"
-          }
-        ],
-        "body": "## 红果短剧 Android 手机 / TV WebView 版 `0.13.21`（code 144）\n\n### 核心升级\n- **IPTV 免费 HTTPS EPG 智能多源、频道列表/抽屉节目单与回看进度条**：\n  - 替换失效默认源，内置实测可用的国内直连免费 HTTPS EPG 体系（`112114` / `老张 51zmt` Gitee `.xml.gz` 压缩包 + `epg.51zmt.top:8001` / `epg.112114.xyz` HTTPS DIYP 兜底 + `范明明 XMLTV`），并在订阅设置页提供 **6 个内置免费 EPG 源一键切换**。\n  - 修复默认「免费智能多源」被订阅自带明文…",
-        "html_url": "https://github.com/skydeadpeng/hongguo-android-cast/releases/tag/v0.13.21"
-      },
-      "commits": [
-        {
-          "sha": "61a7977",
-          "message": "chore(iptv): sync ISP playlists (29 provinces / 55 lists / 16472 streams) [skip ci]",
-          "date": "2026-12-05T02:16:17Z"
-        },
-        {
-          "sha": "3d16f71",
-          "message": "release(android): publish 0.13.21 phone+tv and 0.1.47 tvNative per-ABI feeds, release record and docs [skip ci]",
-          "date": "2026-12-04T11:58:58Z"
-        },
-        {
-          "sha": "eb753c1",
-          "message": "feat(android): free HTTPS EPG stack & catch-up seek, TVBox streaming search, screen-off listening, hot reviews, WebDAV v2 & tvNative slimming/parity (0.13.21 / tvNative 0.1.47)",
-          "date": "2026-12-04T11:52:50Z"
-        },
-        {
-          "sha": "7a8cc2b",
-          "message": "release(android): publish 0.13.20 phone+tv per-ABI feeds, release record and docs [skip ci]",
-          "date": "2026-12-04T05:47:02Z"
-        },
-        {
-          "sha": "a7c10e3",
-          "message": "feat(android): Media3 VOD fallback, IPTV catch-up/auto-resume, Keystore vault, subtitle tools, LAN search push, WebDAV sync and native batch download (0.13.20)",
-          "date": "2026-12-04T05:44:07Z"
-        },
-        {
-          "sha": "aa9618c",
-          "message": "release(android): publish 0.13.19 phone+tv per-ABI feeds, release record and docs [skip ci]",
-          "date": "2026-12-04T03:39:50Z"
-        },
-        {
-          "sha": "128aa05",
-          "message": "feat(android): IPTV Media3/EPG/hide, TVBox danmaku/merged-search, PiP/lock/sleep, cover proxy and LAN backup (0.13.19)",
-          "date": "2026-12-04T03:37:00Z"
-        },
-        {
-          "sha": "156ae8e",
-          "message": "release(android): publish 0.13.18 phone+tv per-ABI feeds, release record and docs [skip ci]",
-          "date": "2026-12-03T15:51:14Z"
-        },
-        {
-          "sha": "8472632",
-          "message": "fix(build): always bundle verified 21 source-modules assets and guard release APKs (0.13.18)",
-          "date": "2026-12-03T15:36:59Z"
-        },
-        {
-          "sha": "f7986eb",
-          "message": "release(android): publish 0.1.46 tvNative per-ABI feed, 0.13.17/0.1.46 release record and docs [skip ci]",
-          "date": "2026-12-03T15:19:58Z"
-        },
-        {
-          "sha": "9776ed3",
-          "message": "release(android): publish 0.13.17 phone+tv per-ABI update feeds [skip ci]",
-          "date": "2026-12-03T12:52:04Z"
-        },
-        {
-          "sha": "3f4a3dc",
-          "message": "fix(playback): default real-device f21=369, auto hot-refresh on detail/playback failure and in-app config updater (0.13.17 / tvNative 0.1.46)",
-          "date": "2026-12-03T12:00:01Z"
-        },
-        {
-          "sha": "020b1cb",
-          "message": "chore(playback): hot-switch runtime config to real-device Medusa f21=369 for detail and playback [skip ci]",
-          "date": "2026-12-03T11:22:15Z"
-        },
-        {
-          "sha": "7a76c2e",
-          "message": "release(android): publish 0.13.16 phone+tv per-ABI feeds, release record and docs",
-          "date": "2026-12-03T10:28:03Z"
-        },
-        {
-          "sha": "4a90129",
-          "message": "fix(iptv): fix direct province bridge method, switch all 29 provinces to repo-direct parallel mirror fetch (0.13.16)",
-          "date": "2026-12-03T09:59:20Z"
-        },
-        {
-          "sha": "7b4825a",
-          "message": "release(android): publish 0.13.15 phone+tv per-ABI feeds, release record and docs",
-          "date": "2026-12-03T06:46:12Z"
-        },
-        {
-          "sha": "dc3b939",
-          "message": "feat(iptv): add provincial-only IPTV mode, instant direct load and clean manager UI (0.13.15)",
-          "date": "2026-12-03T06:43:02Z"
-        },
-        {
-          "sha": "764a1d7",
-          "message": "release(android): publish 0.13.14 phone+tv and 0.1.45 tvNative per-ABI feeds, release record and docs",
-          "date": "2026-12-03T06:16:25Z"
-        },
-        {
-          "sha": "0d0b773",
-          "message": "feat(playback): add real-device Medusa f21=369, remote hot-switch config, Ep 4+ fast path and DoH cache (0.13.14 / tvNative 0.1.45)",
-          "date": "2026-12-03T06:12:03Z"
-        },
-        {
-          "sha": "424d981",
-          "message": "release(android): publish 0.13.13 phone per-ABI feed, release record and docs",
-          "date": "2026-12-02T11:55:43Z"
-        }
-      ],
-      "hits": {
-        "P0": [
-          "medusa"
-        ],
-        "P1": [
-          "4k",
-          "倍速",
-          "下载",
-          "签名"
-        ],
-        "P2": [
-          "apk",
-          "arm64",
-          "v7a"
-        ]
-      },
-      "tier": "A",
-      "tier_signals": [
-        "解密"
-      ],
-      "error": null,
-      "renamed_from": null
-    },
-    {
       "id": 1408861718,
       "full_name": "aston314/hongguo-tv-releases",
       "owner": "aston314",
       "description": "红果短剧 Android TV 及webOS、Mac、Windows 、Linux正式安装包、版本信息与更新说明 Android TV,webOS,Mac,Windows,Linux app for Hongguo short dramas.",
-      "stars": 1882,
-      "forks": 128,
+      "stars": 1885,
+      "forks": 129,
       "language": "JavaScript",
       "repo_kind": "MIXED",
       "source": "seed",
       "pushed_at": "2026-12-05T01:34:46Z",
-      "gap_days": 0.3,
+      "gap_days": 0.5,
       "state": "ACTIVE",
       "last_notified_pushed_at": null,
       "latest_release": {
@@ -1903,43 +2468,43 @@
           {
             "name": "hongguo-tv-0.2.188.apk",
             "size": 31060223,
-            "download_count": 1923,
+            "download_count": 3732,
             "url": "https://github.com/aston314/hongguo-tv-releases/releases/download/v0.2.188/hongguo-tv-0.2.188.apk"
           },
           {
             "name": "hongguo-tv-android5-0.2.188.apk",
             "size": 31064857,
-            "download_count": 613,
+            "download_count": 1201,
             "url": "https://github.com/aston314/hongguo-tv-releases/releases/download/v0.2.188/hongguo-tv-android5-0.2.188.apk"
           },
           {
             "name": "hongguo-tv-mpv-0.2.188.apk",
             "size": 49025000,
-            "download_count": 880,
+            "download_count": 1755,
             "url": "https://github.com/aston314/hongguo-tv-releases/releases/download/v0.2.188/hongguo-tv-mpv-0.2.188.apk"
           },
           {
             "name": "SHA256SUMS.txt",
             "size": 280,
-            "download_count": 253,
+            "download_count": 512,
             "url": "https://github.com/aston314/hongguo-tv-releases/releases/download/v0.2.188/SHA256SUMS.txt"
           },
           {
             "name": "update-android5.json",
             "size": 888,
-            "download_count": 21,
+            "download_count": 40,
             "url": "https://github.com/aston314/hongguo-tv-releases/releases/download/v0.2.188/update-android5.json"
           },
           {
             "name": "update-mpv.json",
             "size": 869,
-            "download_count": 32,
+            "download_count": 53,
             "url": "https://github.com/aston314/hongguo-tv-releases/releases/download/v0.2.188/update-mpv.json"
           },
           {
             "name": "update.json",
             "size": 866,
-            "download_count": 53,
+            "download_count": 87,
             "url": "https://github.com/aston314/hongguo-tv-releases/releases/download/v0.2.188/update.json"
           }
         ],
@@ -2063,177 +2628,17 @@
       "renamed_from": null
     },
     {
-      "id": 1459963754,
-      "full_name": "DearLicy/Dramora",
-      "owner": "DearLicy",
-      "description": "果幕（Dramora）· 黄果短剧第三方 Flutter 客户端，支持 Android、iOS、远程公告、离线缓存与网页预览",
-      "stars": 168,
-      "forks": 22,
-      "language": "Dart",
-      "repo_kind": "MIXED",
-      "source": "discovered",
-      "pushed_at": "2026-12-04T23:19:44Z",
-      "gap_days": 0.4,
-      "state": "ACTIVE",
-      "last_notified_pushed_at": null,
-      "latest_release": {
-        "tag": "v1.4.39",
-        "published_at": "2026-11-27T12:20:45Z",
-        "is_new": false,
-        "prerelease": false,
-        "draft": false,
-        "assets": [
-          {
-            "name": "Dramora-1.4.39-unsigned.ipa",
-            "size": 11202132,
-            "download_count": 490,
-            "url": "https://github.com/DearLicy/Dramora/releases/download/v1.4.39/Dramora-1.4.39-unsigned.ipa"
-          },
-          {
-            "name": "Dramora-1.4.39.apk",
-            "size": 61825437,
-            "download_count": 2970,
-            "url": "https://github.com/DearLicy/Dramora/releases/download/v1.4.39/Dramora-1.4.39.apk"
-          }
-        ],
-        "body": "# 果幕 · Dramora v1.4.39 更新说明\n\n## 已缓存视频可以真正离线播放\n\n- HLS 缓存通过设备本机回环媒体服务加载，支持分片读取、拖动进度和断网观看。\n- 缓存直链 MP4 同样支持本机播放与分段读取，不会再被误判为损坏的播放列表。\n- 缓存文件缺失或损坏时会自动回退网络播放，并重新获取有效播放地址。\n- 已缓存短剧可从下载页进入离线详情，手动选择集数播放。\n\n## 播放页重新排版\n\n- 短剧标题移近播放操作区，点击标题可直接进入短剧详情。\n- 移除画面中部重复的集数与更新信息。\n- 底部选集栏改为贴底全宽，统一显示“全 X 集 · 当前第 X 集”。\n- 缩小标题、进度条和选集栏之间的空白，保留更大的滑动进…",
-        "html_url": "https://github.com/DearLicy/Dramora/releases/tag/v1.4.39"
-      },
-      "commits": [
-        {
-          "sha": "d4b3c5e",
-          "message": "chore: refresh verified official sources [skip ci]",
-          "date": "2026-12-04T23:19:43Z"
-        },
-        {
-          "sha": "d99b6c6",
-          "message": "chore: refresh verified official sources [skip ci]",
-          "date": "2026-12-04T13:54:59Z"
-        },
-        {
-          "sha": "2c24555",
-          "message": "chore: refresh verified official sources [skip ci]",
-          "date": "2026-12-04T01:12:10Z"
-        },
-        {
-          "sha": "649f95f",
-          "message": "chore: refresh verified official sources [skip ci]",
-          "date": "2026-12-02T21:41:52Z"
-        },
-        {
-          "sha": "2669d4b",
-          "message": "chore: refresh verified official sources [skip ci]",
-          "date": "2026-12-01T22:47:28Z"
-        },
-        {
-          "sha": "a424711",
-          "message": "chore: refresh verified official sources [skip ci]",
-          "date": "2026-12-01T02:27:53Z"
-        },
-        {
-          "sha": "2ac7f02",
-          "message": "chore: refresh verified official sources [skip ci]",
-          "date": "2026-11-30T08:37:43Z"
-        },
-        {
-          "sha": "ef6ede0",
-          "message": "chore: refresh verified official sources [skip ci]",
-          "date": "2026-11-29T22:43:27Z"
-        },
-        {
-          "sha": "88b9754",
-          "message": "chore: refresh verified official sources [skip ci]",
-          "date": "2026-11-29T13:30:18Z"
-        },
-        {
-          "sha": "8f0ba2c",
-          "message": "chore: refresh verified official sources [skip ci]",
-          "date": "2026-11-29T01:22:53Z"
-        },
-        {
-          "sha": "dfa58c5",
-          "message": "chore: refresh verified official sources [skip ci]",
-          "date": "2026-11-28T16:57:13Z"
-        },
-        {
-          "sha": "510e782",
-          "message": "chore: refresh verified official sources [skip ci]",
-          "date": "2026-11-28T07:58:34Z"
-        },
-        {
-          "sha": "d10b1f4",
-          "message": "chore: refresh verified official sources [skip ci]",
-          "date": "2026-11-27T21:25:38Z"
-        },
-        {
-          "sha": "ee4304a",
-          "message": "fix: restore offline cache playback and refine player",
-          "date": "2026-11-27T12:11:41Z"
-        },
-        {
-          "sha": "f637e92",
-          "message": "chore: refresh verified official sources [skip ci]",
-          "date": "2026-11-27T08:44:56Z"
-        },
-        {
-          "sha": "14db91b",
-          "message": "chore: refresh verified official sources [skip ci]",
-          "date": "2026-11-26T21:40:46Z"
-        },
-        {
-          "sha": "3c37e6c",
-          "message": "feat: add remote announcements and Dramora branding",
-          "date": "2026-11-26T20:54:20Z"
-        },
-        {
-          "sha": "d695b8b",
-          "message": "feat: add controls to in-article video player",
-          "date": "2026-11-26T19:41:03Z"
-        },
-        {
-          "sha": "2a5b17b",
-          "message": "fix: keep playback compatible with signed-in sessions",
-          "date": "2026-11-26T19:34:02Z"
-        },
-        {
-          "sha": "6721626",
-          "message": "fix: validate persisted sessions on cold start",
-          "date": "2026-11-26T17:41:10Z"
-        }
-      ],
-      "hits": {
-        "P0": [],
-        "P1": [
-          "下载",
-          "缓存",
-          "选集",
-          "sign",
-          "sig",
-          "签名"
-        ],
-        "P2": [
-          "apk"
-        ]
-      },
-      "tier": "A",
-      "tier_signals": [
-        "解密"
-      ],
-      "error": null,
-      "renamed_from": null
-    },
-    {
       "id": 1415728839,
       "full_name": "jycao2/hongguoTV",
       "owner": "jycao2",
       "description": "安卓 TV 红果短剧客户端：Kotlin 原生独立 APK，支持本地库（WebDAV/NAS）与类 TVBox 片源（自加源、聚合搜索、多源测速），数据与红果隔离。问题反馈请到 https://github.com/jycao2/hongguoTV-updates/issues",
-      "stars": 200,
-      "forks": 20,
+      "stars": 202,
+      "forks": 21,
       "language": "Kotlin",
       "repo_kind": "MIXED",
       "source": "discovered",
       "pushed_at": "2026-12-04T17:11:41Z",
-      "gap_days": 0.6,
+      "gap_days": 0.9,
       "state": "ACTIVE",
       "last_notified_pushed_at": null,
       "latest_release": {
@@ -2246,19 +2651,19 @@
           {
             "name": "hongguotv-kotlin-0.37.2-android8.apk",
             "size": 3006480,
-            "download_count": 2610,
+            "download_count": 4507,
             "url": "https://github.com/jycao2/hongguoTV/releases/download/kotlin-v0.37.2-build.70/hongguotv-kotlin-0.37.2-android8.apk"
           },
           {
             "name": "SHA256SUMS",
             "size": 103,
-            "download_count": 17,
+            "download_count": 28,
             "url": "https://github.com/jycao2/hongguoTV/releases/download/kotlin-v0.37.2-build.70/SHA256SUMS"
           },
           {
             "name": "update.json",
             "size": 982,
-            "download_count": 3798,
+            "download_count": 6845,
             "url": "https://github.com/jycao2/hongguoTV/releases/download/kotlin-v0.37.2-build.70/update.json"
           }
         ],
@@ -2389,170 +2794,6 @@
       "renamed_from": null
     },
     {
-      "id": 1461386790,
-      "full_name": "jiabenguiyin/hongguo-watch",
-      "owner": "jiabenguiyin",
-      "description": "红果短剧手表轻量客户端",
-      "stars": 67,
-      "forks": 0,
-      "language": "Kotlin",
-      "repo_kind": "MIXED",
-      "source": "discovered",
-      "pushed_at": "2026-12-04T14:58:56Z",
-      "gap_days": 0.7,
-      "state": "ACTIVE",
-      "last_notified_pushed_at": null,
-      "latest_release": {
-        "tag": "v0.6.6",
-        "published_at": "2026-12-04T14:45:26Z",
-        "is_new": false,
-        "prerelease": false,
-        "draft": false,
-        "assets": [
-          {
-            "name": "hongguo-watch-0.6.6-universal.apk",
-            "size": 20375318,
-            "download_count": 482,
-            "url": "https://github.com/jiabenguiyin/hongguo-watch/releases/download/v0.6.6/hongguo-watch-0.6.6-universal.apk"
-          },
-          {
-            "name": "SHA256SUMS.txt",
-            "size": 302,
-            "download_count": 1,
-            "url": "https://github.com/jiabenguiyin/hongguo-watch/releases/download/v0.6.6/SHA256SUMS.txt"
-          }
-        ],
-        "body": "## 更新内容\n- 修复已知问题\n- 优化体验（含：主推通用合包免选 ABI；首页推荐首屏对齐榜单快路径）\n\n## 安装包\n- **通用包：** `hongguo-watch-0.6.6-universal.apk`（同时含 ARM64 + ARM32）\n\nAndroid 7.0+ · versionCode 63 · 可使用同签名的旧版本覆盖安装",
-        "html_url": "https://github.com/jiabenguiyin/hongguo-watch/releases/tag/v0.6.6"
-      },
-      "commits": [
-        {
-          "sha": "8bfd3db",
-          "message": "Merge pull request #100 from jiabenguiyin/cursor/universal-apk-only-6391",
-          "date": "2026-12-04T14:58:53Z"
-        },
-        {
-          "sha": "1d5c09d",
-          "message": "chore(release): 以后只产出并上传 universal APK",
-          "date": "2026-12-04T14:54:46Z"
-        },
-        {
-          "sha": "aa0f73d",
-          "message": "Merge pull request #99 from jiabenguiyin/cursor/release-v0.6.6-d0cb",
-          "date": "2026-12-04T14:45:18Z"
-        },
-        {
-          "sha": "fc21231",
-          "message": "chore(release): 升版 v0.6.6 / versionCode 63",
-          "date": "2026-12-04T14:42:28Z"
-        },
-        {
-          "sha": "6c7e2e5",
-          "message": "Merge pull request #98 from jiabenguiyin/cursor/home-snappy-first-paint-d0cb",
-          "date": "2026-12-04T14:42:02Z"
-        },
-        {
-          "sha": "38258ab",
-          "message": "Merge pull request #97 from jiabenguiyin/cursor/universal-apk-primary-7671",
-          "date": "2026-12-04T14:41:57Z"
-        },
-        {
-          "sha": "d19f40b",
-          "message": "fix(home): HomeFeedCache 改用普通 File 读写，修 JVM 单测",
-          "date": "2026-12-04T14:38:20Z"
-        },
-        {
-          "sha": "85dff3d",
-          "message": "fix(home): 推荐首屏对齐榜单快路径，去掉半圈慢出",
-          "date": "2026-12-04T14:33:59Z"
-        },
-        {
-          "sha": "6ce967a",
-          "message": "chore(release): 主推 universal 合包，统一发行文件名",
-          "date": "2026-12-04T14:27:07Z"
-        },
-        {
-          "sha": "00454fa",
-          "message": "Merge pull request #96 from jiabenguiyin/cursor/detail-directory-fallback-e07a",
-          "date": "2026-12-03T10:32:17Z"
-        },
-        {
-          "sha": "392a4ef",
-          "message": "fix(detail): multi_video_detail 空包时用 bookapi 目录兜底",
-          "date": "2026-12-03T10:29:00Z"
-        },
-        {
-          "sha": "7aae5b1",
-          "message": "test: add live probe for empty multi_video_detail",
-          "date": "2026-12-03T09:50:01Z"
-        },
-        {
-          "sha": "9458422",
-          "message": "Merge pull request #93 from jiabenguiyin/cursor/remove-metasec-blurb-13b9",
-          "date": "2026-12-02T11:08:22Z"
-        },
-        {
-          "sha": "630bee7",
-          "message": "fix(settings): 去掉 MetaSec 真签下方长说明",
-          "date": "2026-12-02T11:04:17Z"
-        },
-        {
-          "sha": "191e102",
-          "message": "Merge pull request #92 from jiabenguiyin/cursor/release-0.6.4-cc83",
-          "date": "2026-12-02T10:51:17Z"
-        },
-        {
-          "sha": "c4b94aa",
-          "message": "chore: 升版至 0.6.4（versionCode 61）",
-          "date": "2026-12-02T10:47:40Z"
-        },
-        {
-          "sha": "e87a065",
-          "message": "Merge pull request #91 from jiabenguiyin/cursor/metasec-empty-fallback-cc83",
-          "date": "2026-12-02T10:47:31Z"
-        },
-        {
-          "sha": "3fcaeec",
-          "message": "fix(playback): MetaSec 实验签空响应回落 Medusa V5",
-          "date": "2026-12-02T10:19:52Z"
-        },
-        {
-          "sha": "29db8f9",
-          "message": "Merge pull request #90 from jiabenguiyin/cursor/metasec-embed-experimental-21e4",
-          "date": "2026-12-02T06:15:21Z"
-        },
-        {
-          "sha": "68c98be",
-          "message": "试验性嵌入官方 MetaSec so（默认关）",
-          "date": "2026-12-02T06:15:02Z"
-        }
-      ],
-      "hits": {
-        "P0": [
-          "video_detail",
-          "medusa",
-          "bookapi",
-          "directory"
-        ],
-        "P1": [
-          "签名"
-        ],
-        "P2": [
-          "apk",
-          "arm64"
-        ]
-      },
-      "tier": "B",
-      "tier_signals": [
-        "bookapi",
-        "directory",
-        "medusa",
-        "video_detail"
-      ],
-      "error": null,
-      "renamed_from": null
-    },
-    {
       "id": 1257610132,
       "full_name": "Erlmo/shortplay",
       "owner": "Erlmo",
@@ -2563,7 +2804,7 @@
       "repo_kind": "RELEASE_ONLY",
       "source": "seed",
       "pushed_at": "2026-12-04T14:55:07Z",
-      "gap_days": 0.7,
+      "gap_days": 0.9,
       "state": "ACTIVE",
       "last_notified_pushed_at": null,
       "latest_release": {
@@ -2576,13 +2817,13 @@
           {
             "name": "shortplay-3.2.17-android-arm32.apk",
             "size": 27123942,
-            "download_count": 14,
+            "download_count": 17,
             "url": "https://github.com/Erlmo/shortplay/releases/download/3.2.17/shortplay-3.2.17-android-arm32.apk"
           },
           {
             "name": "shortplay-3.2.17-android-arm64.apk",
             "size": 29597986,
-            "download_count": 48,
+            "download_count": 56,
             "url": "https://github.com/Erlmo/shortplay/releases/download/3.2.17/shortplay-3.2.17-android-arm64.apk"
           },
           {
@@ -2617,160 +2858,6 @@
       "renamed_from": null
     },
     {
-      "id": 1467341471,
-      "full_name": "wowzhhlm/hongguo-tv-huawei-screen",
-      "owner": "wowzhhlm",
-      "description": "华为智慧屏大屏版红果短剧客户端 - 基于 N3urda/hongguoTV 内核定制，适配 HarmonyOS 4.3，独立包名+v1/v2签名+单universal APK",
-      "stars": 1,
-      "forks": 0,
-      "language": "Kotlin",
-      "repo_kind": "MIXED",
-      "source": "discovered",
-      "pushed_at": "2026-12-04T12:15:49Z",
-      "gap_days": 0.8,
-      "state": "ACTIVE",
-      "last_notified_pushed_at": null,
-      "latest_release": {
-        "tag": "v0.24.5-huawei-screen",
-        "published_at": "2026-12-04T12:15:55Z",
-        "is_new": false,
-        "prerelease": false,
-        "draft": false,
-        "assets": [
-          {
-            "name": "hongguo-screen-v0.24.5.apk",
-            "size": 4438278,
-            "download_count": 8,
-            "url": "https://github.com/wowzhhlm/hongguo-tv-huawei-screen/releases/download/v0.24.5-huawei-screen/hongguo-screen-v0.24.5.apk"
-          },
-          {
-            "name": "update.json",
-            "size": 676,
-            "download_count": 6,
-            "url": "https://github.com/wowzhhlm/hongguo-tv-huawei-screen/releases/download/v0.24.5-huawei-screen/update.json"
-          }
-        ],
-        "body": "# v0.24.5 修复「放到一半提示没有可播放的视频资源」\n\n## 一、问题现象\n\n个别短剧前几集正常，放到某一集时失败，提示「暂时无法加载，没有可播放的视频资源」。诊断信息形如：\n\n```\n信息接口返回空响应 · 恢复3/8 · stage=mobile-model\nmobile-model=200/0B · video-tab-no-compatible-source\nG:b=200/14660B/h2 alternate-model=b · stage=default-model\ndefault-model=200/0B\n```\n\n## 二、根因\n\n`video_tab` 对该集返回的是 `HTTP 200 + 约 14.6…",
-        "html_url": "https://github.com/wowzhhlm/hongguo-tv-huawei-screen/releases/tag/v0.24.5-huawei-screen"
-      },
-      "commits": [
-        {
-          "sha": "c3c9495",
-          "message": "v0.24.5 修复分集只下发 bytevc2 导致的播放失败",
-          "date": "2026-12-04T12:15:38Z"
-        },
-        {
-          "sha": "61ae384",
-          "message": "v0.24.4 榜单补齐官方七榜与横向滚动榜单条",
-          "date": "2026-12-04T10:50:52Z"
-        },
-        {
-          "sha": "a21551e",
-          "message": "v0.24.4 更名短剧播放器、官方榜单、简介全文与取址兜底",
-          "date": "2026-12-04T10:45:30Z"
-        },
-        {
-          "sha": "01e60c4",
-          "message": "v0.24.3 首个正式签名发行版",
-          "date": "2026-12-03T16:40:00Z"
-        },
-        {
-          "sha": "3db485a",
-          "message": "v0.24.2 推荐页移除右侧评藏栏，简介区显示真实追剧数与播放量",
-          "date": "2026-12-03T16:18:54Z"
-        },
-        {
-          "sha": "5e1a441",
-          "message": "v0.24.1 分集详情与播放取址改道，修复全集与搜索排行榜不能播放",
-          "date": "2026-12-03T12:35:23Z"
-        },
-        {
-          "sha": "35ffc04",
-          "message": "v0.24.0 修复播放签名换代并新增桌面版 V6 降级链路",
-          "date": "2026-12-03T11:42:49Z"
-        },
-        {
-          "sha": "58de293",
-          "message": "v0.23.0 导入桌面端固定身份实机验证",
-          "date": "2026-11-26T14:13:55Z"
-        },
-        {
-          "sha": "e094fc9",
-          "message": "v0.22.0 推荐页移植桌面版覆盖式布局",
-          "date": "2026-11-25T12:19:33Z"
-        },
-        {
-          "sha": "b60f5f6",
-          "message": "v0.21.0 播放韧性修复与全局退出菜单",
-          "date": "2026-11-24T11:37:19Z"
-        },
-        {
-          "sha": "5692c48",
-          "message": "v0.20.0: 推荐流改为随机从头播、播放失败提示诚实化与退避收敛",
-          "date": "2026-11-23T08:52:04Z"
-        },
-        {
-          "sha": "3b9e715",
-          "message": "v0.19.0: 修复推荐页无法退出、隔离互动探测线程池、右上角集数角标",
-          "date": "2026-11-23T08:13:28Z"
-        },
-        {
-          "sha": "0eeaf9d",
-          "message": "v0.18.0: 推荐页对齐桌面版、修复切后台黑屏、右侧真实互动数据栏",
-          "date": "2026-11-23T07:17:23Z"
-        },
-        {
-          "sha": "ac22646",
-          "message": "v0.17.0: 首页即随心看、观看历史一级入口、弹幕置顶、GitHub 更新源、鸿蒙扫码兜底、新图标",
-          "date": "2026-11-22T10:33:23Z"
-        },
-        {
-          "sha": "facc52a",
-          "message": "首页播放控制优化 v0.16.14：进度/倍速/清晰度/选集",
-          "date": "2026-11-22T09:26:40Z"
-        },
-        {
-          "sha": "213380b",
-          "message": "首页播放控制优化 v0.16.14：进度/倍速/清晰度/选集",
-          "date": "2026-11-22T09:17:47Z"
-        },
-        {
-          "sha": "5ab0cc7",
-          "message": "华为智慧屏定制版：hongguoTV 内核适配 HarmonyOS 4.3 大屏",
-          "date": "2026-11-22T08:35:48Z"
-        },
-        {
-          "sha": "df6afce",
-          "message": "初始化：项目说明",
-          "date": "2026-11-22T08:06:44Z"
-        }
-      ],
-      "hits": {
-        "P0": [
-          "drm",
-          "video_model"
-        ],
-        "P1": [
-          "1080p",
-          "倍速",
-          "下载",
-          "选集",
-          "签名"
-        ],
-        "P2": [
-          "apk"
-        ]
-      },
-      "tier": "A",
-      "tier_signals": [
-        "cenc",
-        "取流",
-        "解密"
-      ],
-      "error": null,
-      "renamed_from": null
-    },
-    {
       "id": 1456223495,
       "full_name": "bijinfeng/hongguo-tv",
       "owner": "bijinfeng",
@@ -2781,7 +2868,7 @@
       "repo_kind": "MIXED",
       "source": "discovered",
       "pushed_at": "2026-12-04T10:48:41Z",
-      "gap_days": 0.9,
+      "gap_days": 1.1,
       "state": "ACTIVE",
       "last_notified_pushed_at": null,
       "latest_release": {
@@ -2830,7 +2917,7 @@
           {
             "name": "latest.json",
             "size": 856,
-            "download_count": 63,
+            "download_count": 64,
             "url": "https://github.com/bijinfeng/hongguo-tv/releases/download/v0.1.6/latest.json"
           },
           {
@@ -2842,7 +2929,7 @@
           {
             "name": "tv-latest.json",
             "size": 594,
-            "download_count": 146,
+            "download_count": 147,
             "url": "https://github.com/bijinfeng/hongguo-tv/releases/download/v0.1.6/tv-latest.json"
           },
           {
@@ -3001,7 +3088,7 @@
       "repo_kind": "MIXED",
       "source": "discovered",
       "pushed_at": "2026-12-03T13:10:46Z",
-      "gap_days": 1.8,
+      "gap_days": 2.0,
       "state": "ACTIVE",
       "last_notified_pushed_at": null,
       "latest_release": {
@@ -3238,13 +3325,13 @@
       "full_name": "OOIUa/hongguo-android",
       "owner": "OOIUa",
       "description": "红果短剧安卓/TV端，支持红果账号登录、播放历史、收藏、倍速、自动连播、弹幕等，绿色纯净版，去除无用模块，Kotlin原生安装包",
-      "stars": 260,
+      "stars": 263,
       "forks": 36,
       "language": "Kotlin",
       "repo_kind": "MIXED",
       "source": "discovered",
       "pushed_at": "2026-12-03T11:31:08Z",
-      "gap_days": 1.8,
+      "gap_days": 2.1,
       "state": "ACTIVE",
       "last_notified_pushed_at": null,
       "latest_release": {
@@ -3257,25 +3344,25 @@
           {
             "name": "hongguo-android-0.8.7-source.zip",
             "size": 6311836,
-            "download_count": 63,
+            "download_count": 73,
             "url": "https://github.com/OOIUa/hongguo-android/releases/download/v0.8.7/hongguo-android-0.8.7-source.zip"
           },
           {
             "name": "hongguo-android-0.8.7.apk",
             "size": 27309254,
-            "download_count": 3217,
+            "download_count": 3534,
             "url": "https://github.com/OOIUa/hongguo-android/releases/download/v0.8.7/hongguo-android-0.8.7.apk"
           },
           {
             "name": "SHA256SUMS-0.8.7.txt",
             "size": 269,
-            "download_count": 69,
+            "download_count": 91,
             "url": "https://github.com/OOIUa/hongguo-android/releases/download/v0.8.7/SHA256SUMS-0.8.7.txt"
           },
           {
             "name": "update.json",
             "size": 1279,
-            "download_count": 5578,
+            "download_count": 6562,
             "url": "https://github.com/OOIUa/hongguo-android/releases/download/v0.8.7/update.json"
           }
         ],
@@ -3407,13 +3494,13 @@
       "full_name": "Xanerix/guoapp",
       "owner": "Xanerix",
       "description": "Flutter 多端独立影视应用",
-      "stars": 4439,
-      "forks": 588,
+      "stars": 4453,
+      "forks": 589,
       "language": "Dart",
       "repo_kind": "MIXED",
       "source": "seed",
       "pushed_at": "2026-12-03T10:54:07Z",
-      "gap_days": 1.9,
+      "gap_days": 2.1,
       "state": "ACTIVE",
       "last_notified_pushed_at": null,
       "latest_release": {
@@ -3426,49 +3513,49 @@
           {
             "name": "guoapp-2.0.6+118-arm64-v8a.apk",
             "size": 43538461,
-            "download_count": 16691,
+            "download_count": 17569,
             "url": "https://github.com/Xanerix/guoapp/releases/download/app-v2.0.6-118/guoapp-2.0.6%2B118-arm64-v8a.apk"
           },
           {
             "name": "guoapp-2.0.6+118-armeabi-v7a.apk",
             "size": 51742902,
-            "download_count": 4054,
+            "download_count": 4386,
             "url": "https://github.com/Xanerix/guoapp/releases/download/app-v2.0.6-118/guoapp-2.0.6%2B118-armeabi-v7a.apk"
           },
           {
             "name": "guoapp-2.0.6+118-ios-unsigned.ipa",
             "size": 49682434,
-            "download_count": 3308,
+            "download_count": 3499,
             "url": "https://github.com/Xanerix/guoapp/releases/download/app-v2.0.6-118/guoapp-2.0.6%2B118-ios-unsigned.ipa"
           },
           {
             "name": "guoapp-2.0.6+118-linux-x86_64.AppImage",
             "size": 108472824,
-            "download_count": 361,
+            "download_count": 379,
             "url": "https://github.com/Xanerix/guoapp/releases/download/app-v2.0.6-118/guoapp-2.0.6%2B118-linux-x86_64.AppImage"
           },
           {
             "name": "guoapp-2.0.6+118-macos-universal.dmg",
             "size": 78117376,
-            "download_count": 900,
+            "download_count": 962,
             "url": "https://github.com/Xanerix/guoapp/releases/download/app-v2.0.6-118/guoapp-2.0.6%2B118-macos-universal.dmg"
           },
           {
             "name": "guoapp-2.0.6+118-windows-x64-setup.exe",
             "size": 64921378,
-            "download_count": 3815,
+            "download_count": 4080,
             "url": "https://github.com/Xanerix/guoapp/releases/download/app-v2.0.6-118/guoapp-2.0.6%2B118-windows-x64-setup.exe"
           },
           {
             "name": "guoapp-2.0.6+118-windows-x64.zip",
             "size": 92338417,
-            "download_count": 3139,
+            "download_count": 3339,
             "url": "https://github.com/Xanerix/guoapp/releases/download/app-v2.0.6-118/guoapp-2.0.6%2B118-windows-x64.zip"
           },
           {
             "name": "guoapp-2.0.6+118-x86_64.apk",
             "size": 45847086,
-            "download_count": 871,
+            "download_count": 929,
             "url": "https://github.com/Xanerix/guoapp/releases/download/app-v2.0.6-118/guoapp-2.0.6%2B118-x86_64.apk"
           }
         ],
@@ -3605,13 +3692,13 @@
       "full_name": "pan8664716/HGTV",
       "owner": "pan8664716",
       "description": "短剧客户端（Android TV / 手机 / 平板）",
-      "stars": 1448,
-      "forks": 122,
+      "stars": 1456,
+      "forks": 123,
       "language": null,
       "repo_kind": "RELEASE_ONLY",
       "source": "seed",
       "pushed_at": "2026-12-03T05:33:06Z",
-      "gap_days": 2.1,
+      "gap_days": 2.3,
       "state": "ACTIVE",
       "last_notified_pushed_at": null,
       "latest_release": {
@@ -3624,19 +3711,19 @@
           {
             "name": "HGTV_1.4.1.4.apk",
             "size": 4004491,
-            "download_count": 12459,
+            "download_count": 14103,
             "url": "https://github.com/pan8664716/HGTV/releases/download/1.4.1.4/HGTV_1.4.1.4.apk"
           },
           {
             "name": "SHA256SUMS",
             "size": 83,
-            "download_count": 901,
+            "download_count": 1032,
             "url": "https://github.com/pan8664716/HGTV/releases/download/1.4.1.4/SHA256SUMS"
           },
           {
             "name": "update.json",
             "size": 431,
-            "download_count": 8888,
+            "download_count": 10088,
             "url": "https://github.com/pan8664716/HGTV/releases/download/1.4.1.4/update.json"
           }
         ],
@@ -3665,13 +3752,13 @@
       "full_name": "qq294716498/HongguoTV-Phone-TV-NoAds",
       "owner": "qq294716498",
       "description": "红果TV｜手机与 Android TV 通用的无广爽看体验版（非官方，源码开发快照）",
-      "stars": 111,
+      "stars": 112,
       "forks": 10,
       "language": "Dart",
       "repo_kind": "MIXED",
       "source": "seed",
       "pushed_at": "2026-12-02T10:44:08Z",
-      "gap_days": 2.9,
+      "gap_days": 3.1,
       "state": "ACTIVE",
       "last_notified_pushed_at": null,
       "latest_release": {
@@ -3829,7 +3916,7 @@
       "repo_kind": "MIXED",
       "source": "discovered",
       "pushed_at": "2026-11-30T09:38:53Z",
-      "gap_days": 4.9,
+      "gap_days": 5.2,
       "state": "ACTIVE",
       "last_notified_pushed_at": null,
       "latest_release": {
@@ -3848,7 +3935,7 @@
           {
             "name": "update.json",
             "size": 549,
-            "download_count": 57,
+            "download_count": 58,
             "url": "https://github.com/LiuWQ0809/hongguo-android/releases/download/v0.7.12-local.37/update.json"
           }
         ],
@@ -3982,7 +4069,7 @@
       "repo_kind": "SOURCE",
       "source": "discovered",
       "pushed_at": "2026-11-29T05:23:14Z",
-      "gap_days": 6.1,
+      "gap_days": 6.3,
       "state": "ACTIVE",
       "last_notified_pushed_at": null,
       "latest_release": {
@@ -3995,7 +4082,7 @@
           {
             "name": "hongguo-tv-1.0.1.apk",
             "size": 9200552,
-            "download_count": 15,
+            "download_count": 16,
             "url": "https://github.com/DevOpsOldman/hongguo-tv-android/releases/download/v1.0.1/hongguo-tv-1.0.1.apk"
           }
         ],
@@ -4054,7 +4141,7 @@
       "repo_kind": "MIXED",
       "source": "discovered",
       "pushed_at": "2026-11-29T03:25:38Z",
-      "gap_days": 6.2,
+      "gap_days": 6.4,
       "state": "ACTIVE",
       "last_notified_pushed_at": null,
       "latest_release": {
@@ -4210,7 +4297,7 @@
       "repo_kind": "MIXED",
       "source": "seed",
       "pushed_at": "2026-11-26T22:50:18Z",
-      "gap_days": 8.4,
+      "gap_days": 8.6,
       "state": "ACTIVE",
       "last_notified_pushed_at": null,
       "latest_release": {
@@ -4223,13 +4310,13 @@
           {
             "name": "hongguotv-kotlin-1.0.2-android8.apk",
             "size": 2766678,
-            "download_count": 483,
+            "download_count": 495,
             "url": "https://github.com/miaoxiaohu/hongguoTV/releases/download/kotlin-v1.0.2/hongguotv-kotlin-1.0.2-android8.apk"
           },
           {
             "name": "hongguotv-kotlin-v1.0.2-source.zip",
             "size": 1391790,
-            "download_count": 25,
+            "download_count": 27,
             "url": "https://github.com/miaoxiaohu/hongguoTV/releases/download/kotlin-v1.0.2/hongguotv-kotlin-v1.0.2-source.zip"
           },
           {
@@ -4241,7 +4328,7 @@
           {
             "name": "update.json",
             "size": 914,
-            "download_count": 763,
+            "download_count": 785,
             "url": "https://github.com/miaoxiaohu/hongguoTV/releases/download/kotlin-v1.0.2/update.json"
           }
         ],
@@ -4386,7 +4473,7 @@
       "repo_kind": "SOURCE",
       "source": "discovered",
       "pushed_at": "2026-11-13T06:07:59Z",
-      "gap_days": 22.1,
+      "gap_days": 22.3,
       "state": "STALE",
       "last_notified_pushed_at": null,
       "latest_release": null,
@@ -4426,6 +4513,102 @@
   ],
   "releases": [
     {
+      "id": 1482374187,
+      "full_name": "jiaguoliang2022/hongguo",
+      "owner": "jiaguoliang2022",
+      "avatar": "https://github.com/jiaguoliang2022.png?size=96",
+      "tag": "tangsanguo-4.7.34",
+      "published_at": "2026-12-05T13:35:20Z",
+      "body": "Banner标题左对齐去掉金色；小智入口去掉绿色；排行榜行只留前三红并加分隔线\n\nsha256: 8009676371f0aa4146120438a8ccd31f3ba3ae43a3d81d9593852d1e55bb5f93",
+      "html_url": "https://github.com/jiaguoliang2022/hongguo/releases/tag/tangsanguo-4.7.34",
+      "is_new": true,
+      "prerelease": false
+    },
+    {
+      "id": 1445507321,
+      "full_name": "xycvip/HongGuoTV",
+      "owner": "xycvip",
+      "avatar": "https://github.com/xycvip.png?size=96",
+      "tag": "hongguotv-bate-v0.0.147",
+      "published_at": "2026-12-05T12:40:54Z",
+      "body": "# 红果TV测试版 0.0.147\n\n- 应用包名：com.x.hongguotv.bate\n- versionCode：147\n- APK大小：5934469 字节\n- SHA-256：2ed8907ac46f73005b05d6bcff1d78afa5372d08e90bd4b2b6da868e78427b37\n\n## 更新说明\n【其他功能与问题修复】\n- 新增弹幕跟随画面旋转选项（默认开启）\n- 修复旋转后画面/弹幕异常并全面对齐 N3urda 弹幕驱动\n\n> 此版本为独立测试包，使用产品签名；不会上传或修改 AppDownload。",
+      "html_url": "https://github.com/xycvip/HongGuoTV/releases/tag/hongguotv-bate-v0.0.147",
+      "is_new": true,
+      "prerelease": false
+    },
+    {
+      "id": 1484272818,
+      "full_name": "capsopasme/hongguo-android",
+      "owner": "capsopasme",
+      "avatar": "https://github.com/capsopasme.png?size=96",
+      "tag": "v0.9.4",
+      "published_at": "2026-12-05T12:30:01Z",
+      "body": "### 下载管理全面升级\n- 「已下载」按剧分组，最新下载的剧排在最前；每部剧显示封面、已下载集数和占用空间，正在下载的剧还会显示当前集的进度和网速。\n- 点开一部剧列出它的各集：已下载的集点一下直接从本机播放（不联网，断网也能立刻开播，有观看记录时从上次的位置继续）；下载中的集显示进度、已下大小和网速。\n- 每一集都能暂停、继续、重试；也可以「暂停本剧 / 开始本剧」，或在列表顶部「全部暂停 / 全部开始」。\n- 「编辑」后可以多选剧或单集，全选后一次删除，删除前会确认。\n- 断点续传：暂停、断网或 App 被系统关闭后，从已下载的位置继续，不必从头再下。\n- 网络恢复、从移动数据切到 Wi-Fi、关闭省电模式时，等待中的下载会自…",
+      "html_url": "https://github.com/capsopasme/hongguo-android/releases/tag/v0.9.4",
+      "is_new": true,
+      "prerelease": false
+    },
+    {
+      "id": 1353927715,
+      "full_name": "ch6vip/novel-sound",
+      "owner": "ch6vip",
+      "avatar": "https://github.com/ch6vip.png?size=96",
+      "tag": "preview",
+      "published_at": "2026-12-05T11:54:34Z",
+      "body": "## 最新预览版（滚动更新）\n\n这是 master 分支最新成功构建的**预览版**，每次主干更新后自动刷新，不是正式发布。正式版请看 Releases 里的 Latest。\n\n- 包含版本：1.0.207（提交 `00e6ae7`，构建于 2026-12-05 11:54 UTC）\n- Android：`app-arm64-v8a-release.apk`（主流机型）、`app-armeabi-v7a-release.apk`（老设备/墨水屏）\n- Windows：`fqapp-windows-v1.0.207.zip`（便携版，解压即用）\n- Linux / Arch x86_64：`fqapp-linux-arch-v1.0.…",
+      "html_url": "https://github.com/ch6vip/novel-sound/releases/tag/preview",
+      "is_new": false,
+      "prerelease": true
+    },
+    {
+      "id": 1432126971,
+      "full_name": "skydeadpeng/hongguo-android-cast",
+      "owner": "skydeadpeng",
+      "avatar": "https://github.com/skydeadpeng.png?size=96",
+      "tag": "v0.13.22",
+      "published_at": "2026-12-05T11:49:43Z",
+      "body": "## 红果短剧 Android 手机 / TV WebView 版 `0.13.22`（code 145）\n\n### 核心升级\n- **影视来源上游同步与新增 4 个源（21 → 25 个）**：\n  - **黄果 AI（`v1.0.2`）**：切至上游公开接口（移除停用的 `dx150-edge-v1` 加密通道，动态拉取分类），保留自建反代优先；按服务端 `sort` 倒序排列让「短剧 / 漫剧」默认优先展示，并对已下线分类（HTTP `410`）即时终止，彻底消除首开 25 秒超时。\n  - **野果（`v1.0.2`）**：同步上游配置持久化与 `ygdj32.com` / `*.wgssxzmb.cc` / `*.ukbi…",
+      "html_url": "https://github.com/skydeadpeng/hongguo-android-cast/releases/tag/v0.13.22",
+      "is_new": true,
+      "prerelease": false
+    },
+    {
+      "id": 1467341471,
+      "full_name": "wowzhhlm/hongguo-tv-huawei-screen",
+      "owner": "wowzhhlm",
+      "avatar": "https://github.com/wowzhhlm.png?size=96",
+      "tag": "v0.24.6-huawei-screen",
+      "published_at": "2026-12-05T11:39:18Z",
+      "body": "# v0.24.6 · 制作方资料改走主体资料接口，播放页选集改文字与集数进度\n\n## 一、详情页「制作方资料读取失败 · 重试」\n\n### 根因（实测）\n\n旧链路取的是书稿接口 `reading/bookapi/multi-detail/v1/`（`book_id` + `book_type=2`）里的 `author` 字段。该接口对短剧作品**返回 HTTP 200，但正文为 0 字节**，`JSONObject(\"\")` 直接抛解析异常，界面落到「制作方资料读取失败 · 重试」：\n\n```\n== legacy multi-detail http=200 bytes=0\n```\n\n抓包里官方客户端详情页根本没有请求这个接口，制…",
+      "html_url": "https://github.com/wowzhhlm/hongguo-tv-huawei-screen/releases/tag/v0.24.6-huawei-screen",
+      "is_new": true,
+      "prerelease": false
+    },
+    {
+      "id": 1469725135,
+      "full_name": "xiaobei206/hongguoTV-next",
+      "owner": "xiaobei206",
+      "avatar": "https://github.com/xiaobei206.png?size=96",
+      "tag": "v0.1.45",
+      "published_at": "2026-12-05T08:25:26Z",
+      "body": "## 红果 TV Next v0.1.45\n\n### 安全签名构建迁移\n- 正式签名只从 GitHub Actions Secrets 注入：RELEASE_KEYSTORE_BASE64、RELEASE_KEYSTORE_PASSWORD、RELEASE_KEY_ALIAS、RELEASE_KEY_PASSWORD。\n- JKS 仅在 runner 的 app/release.jks 临时存在，作业结束后清理；仓库不再保存密钥库或签名口令文件。\n- 固定原正式证书 SHA-256 指纹，确保旧电视现有安装可以继续以原签名覆盖升级。\n\n### 老系统 OTA TLS 兼容与诊断\n- 更新客户端优先使用 Android 系统 CA；只…",
+      "html_url": "https://github.com/xiaobei206/hongguoTV-next/releases/tag/v0.1.45",
+      "is_new": true,
+      "prerelease": false
+    },
+    {
+      "id": 1378921346,
+      "full_name": "N3urda/hongguoTV",
+      "owner": "N3urda",
+      "avatar": "https://github.com/N3urda.png?size=96",
+      "tag": "kotlin-v0.16.32",
+      "published_at": "2026-12-05T07:46:25Z",
+      "body": "hongguoTV 0.16.32（versionCode 53），Android 5.0+。\n\n- 缩短手机起播和切集等待。自动画质下并行校验已取得地址的两档片头，高清校验超时后可更快播放已准备的档位（#194）。\n- 实际分辨率和解码能力校验通过时仍优先播放 1080P。已在 Android 16 手机模拟器上用真实片源验证连续播放和双向切集。\n\n原发布证书签名，可同签名覆盖安装并保留本机记录。旧 0.9 更新器不识别 API21 元数据，首次需手动安装，请勿先卸载。\n\n源码提交：308118966a101da7f79327816ff53c5deae7a2bd。附 Android 6+ ARM32（android6-arm32-…",
+      "html_url": "https://github.com/N3urda/hongguoTV/releases/tag/kotlin-v0.16.32",
+      "is_new": true,
+      "prerelease": false
+    },
+    {
       "id": 1458060137,
       "full_name": "EDwinpzy/HongGuoTV",
       "owner": "EDwinpzy",
@@ -4438,78 +4621,6 @@
       "prerelease": false
     },
     {
-      "id": 1482374187,
-      "full_name": "jiaguoliang2022/hongguo",
-      "owner": "jiaguoliang2022",
-      "avatar": "https://github.com/jiaguoliang2022.png?size=96",
-      "tag": "tangsanguo-4.7.19",
-      "published_at": "2026-12-05T07:38:07Z",
-      "body": "崩溃上报改走中转地址，token 不再下发到客户端；开启静默崩溃上报。\n\nsha256: f6599f0732cc08f88a7deb81e2f82ffbc5e968364910923e541bc0e3c7d64768",
-      "html_url": "https://github.com/jiaguoliang2022/hongguo/releases/tag/tangsanguo-4.7.19",
-      "is_new": true,
-      "prerelease": false
-    },
-    {
-      "id": 1445507321,
-      "full_name": "xycvip/HongGuoTV",
-      "owner": "xycvip",
-      "avatar": "https://github.com/xycvip.png?size=96",
-      "tag": "hongguotv-bate-v0.0.145",
-      "published_at": "2026-12-05T06:57:38Z",
-      "body": "# 红果TV测试版 0.0.145\n\n- 应用包名：com.x.hongguotv.bate\n- versionCode：145\n- APK大小：5934469 字节\n- SHA-256：684bb2705674132cb0023cf2d79fda8d16a334a873804c5d41b2ad5f4ff4a264\n\n## 更新说明\n【播放与播放器】\n- 播放页增强：快进缩略图、选集进度、剩余时间、环境光、倍速联动\n\n> 此版本为独立测试包，使用产品签名；不会上传或修改 AppDownload。",
-      "html_url": "https://github.com/xycvip/HongGuoTV/releases/tag/hongguotv-bate-v0.0.145",
-      "is_new": true,
-      "prerelease": false
-    },
-    {
-      "id": 1484272818,
-      "full_name": "capsopasme/hongguo-android",
-      "owner": "capsopasme",
-      "avatar": "https://github.com/capsopasme.png?size=96",
-      "tag": "v0.9.1",
-      "published_at": "2026-12-05T06:39:48Z",
-      "body": "### 新增\n- 横屏剧集自动转横屏：画面宽于高度的剧集会自动进入横屏全屏。在横屏中按返回或「退出全屏」回到竖屏后，本剧不再自动转横屏（仍可点「全屏观看」）；之后若遇到竖版剧集，自动横屏会自动转回竖屏。\n- 画面三分手势（竖屏、横屏都生效）：\n  - 左侧三分之一上下滑：调节亮度\n  - 中间三分之一上下滑：切换上一集/下一集（竖屏仍是跟手翻页；横屏上滑下一集、下滑上一集，滑动距离不足不切换，首末集会提示）\n  - 右侧三分之一上下滑：调节音量\n  - 左右两侧的功能仍可在「播放设置 → 播放手势设置」中改为对调或关闭；竖屏某侧关闭时，该侧上下滑仍会翻集。\n  - 左右滑动调进度不变；从屏幕边缘、顶部和底部开始的滑动仍留给系统手势。…",
-      "html_url": "https://github.com/capsopasme/hongguo-android/releases/tag/v0.9.1",
-      "is_new": false,
-      "prerelease": false
-    },
-    {
-      "id": 1353927715,
-      "full_name": "ch6vip/novel-sound",
-      "owner": "ch6vip",
-      "avatar": "https://github.com/ch6vip.png?size=96",
-      "tag": "preview",
-      "published_at": "2026-12-05T06:22:23Z",
-      "body": "## 最新预览版（滚动更新）\n\n这是 master 分支最新成功构建的**预览版**，每次主干更新后自动刷新，不是正式发布。正式版请看 Releases 里的 Latest。\n\n- 包含版本：1.0.207（提交 `c60fa5b`，构建于 2026-12-05 06:22 UTC）\n- Android：`app-arm64-v8a-release.apk`（主流机型）、`app-armeabi-v7a-release.apk`（老设备/墨水屏）\n- Windows：`fqapp-windows-v1.0.207.zip`（便携版，解压即用）\n- Linux / Arch x86_64：`fqapp-linux-arch-v1.0.…",
-      "html_url": "https://github.com/ch6vip/novel-sound/releases/tag/preview",
-      "is_new": false,
-      "prerelease": true
-    },
-    {
-      "id": 1469725135,
-      "full_name": "xiaobei206/hongguoTV-next",
-      "owner": "xiaobei206",
-      "avatar": "https://github.com/xiaobei206.png?size=96",
-      "tag": "v0.1.44",
-      "published_at": "2026-12-05T05:29:22Z",
-      "body": "## 红果 TV Next v0.1.44\n\n### 手机接力地址记忆与 DEBUG 发送\n- 每次电视成功接受手机接力后，记录请求来源手机的局域网 IP 和时间；仅在诊断报告时读取，不进行后台网络探测。\n- 发送 DEBUG 仍执行完整 NSD 扫描，将上次成功接力的 IP 对应接收端排在第一位；历史 IP 失效或未被发现时，按扫描结果继续尝试其他接收端。\n- 将 NSD 扫描窗口增加至 6.5 秒，并等待异步服务解析完成；手动扫描期间临时获取 Wi-Fi 多播锁，结束后立即释放。\n- 发送按首个有效手机回执结束，避免同一份包含设备信息的诊断报告被发送给多个无关设备。\n- 增加服务发现、地址解析、TCP 连接、报告发送及回执的阶段…",
-      "html_url": "https://github.com/xiaobei206/hongguoTV-next/releases/tag/v0.1.44",
-      "is_new": true,
-      "prerelease": false
-    },
-    {
-      "id": 1378921346,
-      "full_name": "N3urda/hongguoTV",
-      "owner": "N3urda",
-      "avatar": "https://github.com/N3urda.png?size=96",
-      "tag": "kotlin-v0.16.31",
-      "published_at": "2026-12-05T05:18:37Z",
-      "body": "hongguoTV 0.16.31（versionCode 52），Android 5.0+。\n\n- 播放缓冲停滞时保留进度，重新取流续播。断网后的恢复等待可在联网后继续。自动线路在主请求超时后尝试备用，分段中断时可使用校验通过的同档备用地址（#168）。\n- 主播放接口仅提供低档时补查 1080P，校验视频尺寸后使用。播放面板显示当前片源档位，清晰度选项明确标为全局上限（#187、#189）。\n- 修复部分 HDMI-CEC 遥控器在全屏播放时返回失效（#188）。\n- 更新弹窗随应用主题配色（#190）。增加触屏上下滑切集、界面比例设置和更小弹幕字号（#185、#178、#176）。\n- 播放注册失败时区分 DNS、TLS、HT…",
-      "html_url": "https://github.com/N3urda/hongguoTV/releases/tag/kotlin-v0.16.31",
-      "is_new": true,
-      "prerelease": false
-    },
-    {
       "id": 1450359027,
       "full_name": "kid941005/hongguo-web",
       "owner": "kid941005",
@@ -4518,7 +4629,7 @@
       "published_at": "2026-12-05T04:39:00Z",
       "body": "## 播放取址增强\n\n参照 hongguoTV 0.16.30，接入单集 `/novel/player/video_model/v1/` 取址通道，作为内置红果的兜底线路：\n\n- preload 接口仍为首选，保留 1080P 多档；\n- preload 失败时自动尝试单集 video_model 接口（默认启用），实测可稳定取到 720P HEVC 并走 HLS 转码播放；\n- 单集接口只返回 720P，因此不会替代 preload，仅用于避免 preload 空响应时无法播放；\n- 新增环境变量 `HONGGUO_CURRENT_APP`：`1`（默认，preload 失败后兜底）、`first`（preload 前优先）、`0…",
       "html_url": "https://github.com/kid941005/hongguo-web/releases/tag/v0.14.30",
-      "is_new": true,
+      "is_new": false,
       "prerelease": false
     },
     {
@@ -4566,30 +4677,6 @@
       "published_at": "2026-12-04T14:45:26Z",
       "body": "## 更新内容\n- 修复已知问题\n- 优化体验（含：主推通用合包免选 ABI；首页推荐首屏对齐榜单快路径）\n\n## 安装包\n- **通用包：** `hongguo-watch-0.6.6-universal.apk`（同时含 ARM64 + ARM32）\n\nAndroid 7.0+ · versionCode 63 · 可使用同签名的旧版本覆盖安装",
       "html_url": "https://github.com/jiabenguiyin/hongguo-watch/releases/tag/v0.6.6",
-      "is_new": false,
-      "prerelease": false
-    },
-    {
-      "id": 1467341471,
-      "full_name": "wowzhhlm/hongguo-tv-huawei-screen",
-      "owner": "wowzhhlm",
-      "avatar": "https://github.com/wowzhhlm.png?size=96",
-      "tag": "v0.24.5-huawei-screen",
-      "published_at": "2026-12-04T12:15:55Z",
-      "body": "# v0.24.5 修复「放到一半提示没有可播放的视频资源」\n\n## 一、问题现象\n\n个别短剧前几集正常，放到某一集时失败，提示「暂时无法加载，没有可播放的视频资源」。诊断信息形如：\n\n```\n信息接口返回空响应 · 恢复3/8 · stage=mobile-model\nmobile-model=200/0B · video-tab-no-compatible-source\nG:b=200/14660B/h2 alternate-model=b · stage=default-model\ndefault-model=200/0B\n```\n\n## 二、根因\n\n`video_tab` 对该集返回的是 `HTTP 200 + 约 14.6…",
-      "html_url": "https://github.com/wowzhhlm/hongguo-tv-huawei-screen/releases/tag/v0.24.5-huawei-screen",
-      "is_new": false,
-      "prerelease": false
-    },
-    {
-      "id": 1432126971,
-      "full_name": "skydeadpeng/hongguo-android-cast",
-      "owner": "skydeadpeng",
-      "avatar": "https://github.com/skydeadpeng.png?size=96",
-      "tag": "v0.13.21",
-      "published_at": "2026-12-04T11:53:27Z",
-      "body": "## 红果短剧 Android 手机 / TV WebView 版 `0.13.21`（code 144）\n\n### 核心升级\n- **IPTV 免费 HTTPS EPG 智能多源、频道列表/抽屉节目单与回看进度条**：\n  - 替换失效默认源，内置实测可用的国内直连免费 HTTPS EPG 体系（`112114` / `老张 51zmt` Gitee `.xml.gz` 压缩包 + `epg.51zmt.top:8001` / `epg.112114.xyz` HTTPS DIYP 兜底 + `范明明 XMLTV`），并在订阅设置页提供 **6 个内置免费 EPG 源一键切换**。\n  - 修复默认「免费智能多源」被订阅自带明文…",
-      "html_url": "https://github.com/skydeadpeng/hongguo-android-cast/releases/tag/v0.13.21",
       "is_new": false,
       "prerelease": false
     },
@@ -4716,7 +4803,7 @@
   ],
   "rejected": [
     {
-      "full_name": "serveryyswys/hongguo-tv",
+      "full_name": "mariotong/hongguo-multi-tv-openapi",
       "reason": "未命中安卓客户端信号（严格只留安卓）"
     },
     {
@@ -4724,7 +4811,11 @@
       "reason": "命中模块/插件信号「插件」"
     },
     {
-      "full_name": "AaronHsuu/hongguo-radar-cloud",
+      "full_name": "Cornelius798/Hongguo",
+      "reason": "未命中安卓客户端信号（严格只留安卓）"
+    },
+    {
+      "full_name": "margbug01/MyDouyin",
       "reason": "精确黑名单（用户判定无关）"
     },
     {
@@ -4753,11 +4844,11 @@
     },
     {
       "full_name": "outhud/dashpipe",
-      "reason": "超过 90 天无推送（169 天）"
+      "reason": "超过 90 天无推送（170 天）"
     },
     {
       "full_name": "czkwg8/webmdec",
-      "reason": "超过 90 天无推送（196 天）"
+      "reason": "超过 90 天无推送（197 天）"
     },
     {
       "full_name": "Cr3zy-dev/CEncrypt",
@@ -4802,38 +4893,6 @@
     {
       "full_name": "changzhaoCZ/fqnovel-adrules",
       "reason": "超过 90 天无推送（356 天）"
-    },
-    {
-      "full_name": "quanttide/qtcloud-drama",
-      "reason": "命中排除词「ai 短剧」（非取流/解密方向）"
-    },
-    {
-      "full_name": "locqueliu/short-drama-adaptation",
-      "reason": "未命中安卓客户端信号（严格只留安卓）"
-    },
-    {
-      "full_name": "YabaoziOffcial/AIGC-MGRTool",
-      "reason": "命中排除词「aigc」（非取流/解密方向）"
-    },
-    {
-      "full_name": "looplj/reveric",
-      "reason": "命中桌面版信号「桌面」（无安卓版本）"
-    },
-    {
-      "full_name": "Eleven1111/shortdrama-producer-agent",
-      "reason": "命中排除词「ai 视频」（非取流/解密方向）"
-    },
-    {
-      "full_name": "cpero139/peri139-hosting",
-      "reason": "未命中安卓客户端信号（严格只留安卓）"
-    },
-    {
-      "full_name": "abreuar/abreuar",
-      "reason": "命中排除词「ai短剧」（非取流/解密方向）"
-    },
-    {
-      "full_name": "giuem/ichiwa",
-      "reason": "命中桌面版信号「桌面」（无安卓版本）"
     }
   ]
 }
