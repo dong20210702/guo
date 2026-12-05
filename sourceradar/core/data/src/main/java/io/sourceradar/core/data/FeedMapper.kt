@@ -4,6 +4,7 @@ import io.sourceradar.core.model.HitCommit
 import io.sourceradar.core.model.LinkedState
 import io.sourceradar.core.model.ReleaseEvent
 import io.sourceradar.core.model.Repo
+import io.sourceradar.core.model.TechTier
 import io.sourceradar.core.network.FeedReleaseEventDto
 import io.sourceradar.core.network.FeedRepoDto
 
@@ -19,6 +20,9 @@ internal fun FeedRepoDto.toRepo(local: Repo? = null): Repo? {
     val owner = full.substringBefore('/')
     val name = full.substringAfter('/')
     val totalHits = hitCount()
+    // tier 优先用扫描器下发的；旧快照/种子缺字段时本地兜底
+    val tier = TechTier.from(tier)
+        ?: TierClassifier.classify(description, hits["P0"].orEmpty())
     return Repo(
         databaseId = id,
         nodeId = local?.nodeId,
@@ -58,6 +62,7 @@ internal fun FeedRepoDto.toRepo(local: Repo? = null): Repo? {
             .filter { it.message.isNotBlank() }
             .take(MAX_HIT_COMMITS)
             .toList(),
+        tier = tier,
     )
 }
 

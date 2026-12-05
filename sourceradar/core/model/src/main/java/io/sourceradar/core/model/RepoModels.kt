@@ -117,6 +117,8 @@ data class Repo(
     val latestCommitMessage: String? = null,
     /** 命中的提交列表（最多 5 条），详情页「最近命中提交」用。 */
     val hitCommits: List<HitCommit> = emptyList(),
+    /** 技术分档：A=解密实现 B=接口痕迹 C=纯客户端。扫描器下发，本地兜底。 */
+    val tier: TechTier = TechTier.C,
 )
 
 /** 状态徽章。判定顺序：失联 > 新版(Release 晚于 push) > 活跃(30d&有Release) > 维护中(90d) > 疑似停更。 */

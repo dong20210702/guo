@@ -167,6 +167,19 @@ v1.0.7 之后取数正常了，但详情页「资源与下载」还是恒显示�
 | 诊断 / 额度 / 订阅管理（从设置进） | 回到设置，而不是跳首页 |
 | 首页 | 弹「要退出 SourceRadar 吗？」确认框（同 Media Vault：`手误点错` / `确认退出`） |
 
+### 技术分档 + 纯客户端筛选栏（v1.0.18）
+
+- 明确项目目的：**找 CENC/aes-ctr 逐帧解密 + moov 补丁的相同实现与修复参考**，
+  而非泛泛收集安卓客户端。原先过滤器只看「是不是安卓客户端」，与目的错位。
+- guo 扫描器新增 `tech_tier`：读 README（raw，不耗 core 额度）+ description + 提交 P0
+  综合分档，写入快照 `tier` 字段。信号词在 `config.json → tech_tier` 可维护：
+  - **A 解密实现**（16 个）：命中 cenc/aes-ctr/moov/decrypt/取流/widevine/cdm/pssh 等。
+  - **B 接口痕迹**（5 个）：仅 video_model/medusa/bookapi/v1_/m3u8 等接口/协议痕迹。
+  - **C 纯客户端**（5 个）：无任何技术信号的纯播放壳子。
+- App 卡片新增分档徽章（A 红「解密实现」/ B 紫「接口痕迹」/ C 灰「纯客户端」），
+  首页筛选栏末尾新增「纯客户端」项，只显示 C 档——这些壳子的更新日志偶尔仍有参考价值，
+  故不删除、单独归类。旧快照/种子由 `TierClassifier` 本地兜底。
+
 ### 补漏：清退纯桌面版 jackotom/hongguo-drama（v1.0.17）
 
 - `jackotom/hongguo-drama`（[暂停维护] 红果短剧桌面版）初版被误判为「原 Android 客户端」放行，

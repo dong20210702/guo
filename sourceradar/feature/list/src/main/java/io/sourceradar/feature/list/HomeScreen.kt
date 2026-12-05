@@ -77,6 +77,7 @@ import io.sourceradar.core.model.ReleaseEvent
 import io.sourceradar.core.model.Repo
 import io.sourceradar.core.model.RepoGroup
 import io.sourceradar.core.model.RepoStatus
+import io.sourceradar.core.model.TechTier
 import io.sourceradar.core.model.relativePushedAt
 import io.sourceradar.core.model.status
 import java.text.SimpleDateFormat
@@ -426,6 +427,8 @@ fun HomeScreen(
                                 "换个关键词，或清空搜索框再试"
                             } else if (state.filter == HomeFilter.STARRED) {
                                 "在仓库卡片右侧点星标，就能加入后台检查"
+                            } else if (state.filter == HomeFilter.PURE_CLIENT) {
+                                "当前没有纯播放壳子；有 CENC/解密/取流实现的仓库不在此列"
                             } else {
                                 "下拉刷新可重新获取元数据"
                             },
@@ -689,6 +692,8 @@ private fun RepoCard(
                 Spacer(Modifier.height(8.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     StatusBadge(status, lost)
+                    Spacer(Modifier.width(6.dp))
+                    TierBadge(repo.tier)
                     Spacer(Modifier.width(8.dp))
                     repo.language?.let { lang ->
                         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -793,6 +798,29 @@ private fun StatusBadge(status: RepoStatus, lost: Boolean) {
         RepoStatus.STALE -> "疑似停更" to Color.Gray
         RepoStatus.NEW_VERSION -> "新版" to Color(0xFFC62828)
         RepoStatus.LOST -> "已失联" to Color.Gray
+    }
+    Text(
+        label,
+        fontSize = 10.sp,
+        color = color,
+        fontWeight = FontWeight.Medium,
+        modifier = Modifier
+            .clip(RoundedCornerShape(4.dp))
+            .background(color.copy(alpha = 0.12f))
+            .padding(horizontal = 6.dp, vertical = 2.dp),
+    )
+}
+
+/**
+ * 技术分档徽章：A=解密实现（核心参考对象，红），B=接口痕迹（紫），C=纯客户端（灰）。
+ * 项目目的是找 CENC/aes-ctr 逐帧解密 + moov 补丁的相同实现，A 档优先看。
+ */
+@Composable
+private fun TierBadge(tier: TechTier) {
+    val (label, color) = when (tier) {
+        TechTier.A -> "解密实现" to Color(0xFFC62828)
+        TechTier.B -> "接口痕迹" to Color(0xFF6A1B9A)
+        TechTier.C -> "纯客户端" to Color.Gray
     }
     Text(
         label,

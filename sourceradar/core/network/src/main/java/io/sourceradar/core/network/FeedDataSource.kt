@@ -99,6 +99,8 @@ data class FeedRepoDto(
     /** 扫描该仓库时的失败原因；非空说明这条记录可能是上一轮的旧值。 */
     val error: String? = null,
     @SerialName("renamed_from") val renamedFrom: String? = null,
+    /** 技术分档 A/B/C，由 guo 扫描器下发；旧快照缺字段时为 null，App 本地兜底。 */
+    val tier: String? = null,
 )
 
 @Serializable
