@@ -28,8 +28,8 @@ android {
         applicationId = "io.sourceradar.repo_watch"
         minSdk = 26
         targetSdk = 35
-        versionCode = 28
-        versionName = "1.0.18"
+        versionCode = 29
+        versionName = "1.0.19"
         // Step 1 只出 arm64-v8a；与既有主工程保持一致，包体/兼容性可控。
         ndk { abiFilters += listOf("arm64-v8a") }
     }

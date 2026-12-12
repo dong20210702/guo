@@ -24,7 +24,7 @@ enum class HomeFilter(val label: String) {
     NEW_VERSION("有新版"),
     ACTIVE("活跃"),
     STARRED("已收藏"),
-    PURE_CLIENT("纯客户端"),  // C 档：无 CENC/解密/取流信号的纯播放壳子，更新日志偶尔有参考价值
+    NO_SIGNAL("无技术信号"),  // C 档：未命中 CENC/解密/取流等信号，含数据源/工具/壳子，不保证是客户端
 }
 
 /**
@@ -209,7 +209,7 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
         HomeFilter.NEW_VERSION -> repo.status() == RepoStatus.NEW_VERSION
         HomeFilter.ACTIVE -> repo.status() == RepoStatus.ACTIVE
         HomeFilter.STARRED -> repo.isStarred
-        HomeFilter.PURE_CLIENT -> repo.tier == TechTier.C
+        HomeFilter.NO_SIGNAL -> repo.tier == TechTier.C
     }
 
     private fun matchesQuery(repo: Repo, query: String): Boolean {

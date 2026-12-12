@@ -427,8 +427,8 @@ fun HomeScreen(
                                 "换个关键词，或清空搜索框再试"
                             } else if (state.filter == HomeFilter.STARRED) {
                                 "在仓库卡片右侧点星标，就能加入后台检查"
-                            } else if (state.filter == HomeFilter.PURE_CLIENT) {
-                                "当前没有纯播放壳子；有 CENC/解密/取流实现的仓库不在此列"
+                            } else if (state.filter == HomeFilter.NO_SIGNAL) {
+                                "当前没有未命中技术信号的仓库；有 CENC/解密/取流或接口痕迹的仓库不在此列"
                             } else {
                                 "下拉刷新可重新获取元数据"
                             },
@@ -812,7 +812,7 @@ private fun StatusBadge(status: RepoStatus, lost: Boolean) {
 }
 
 /**
- * 技术分档徽章：A=解密实现（核心参考对象，红），B=接口痕迹（紫），C=纯客户端（灰）。
+ * 技术分档徽章：A=解密实现（核心参考对象，红），B=接口痕迹（紫），C=无技术信号（灰）。
  * 项目目的是找 CENC/aes-ctr 逐帧解密 + moov 补丁的相同实现，A 档优先看。
  */
 @Composable
@@ -820,7 +820,7 @@ private fun TierBadge(tier: TechTier) {
     val (label, color) = when (tier) {
         TechTier.A -> "解密实现" to Color(0xFFC62828)
         TechTier.B -> "接口痕迹" to Color(0xFF6A1B9A)
-        TechTier.C -> "纯客户端" to Color.Gray
+        TechTier.C -> "无技术信号" to Color.Gray
     }
     Text(
         label,
