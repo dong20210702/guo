@@ -536,8 +536,21 @@ internal fun AssetRow(
         AssetKind.ARCHIVE -> "压缩包"
         AssetKind.OTHER -> "文件"
     }
+    // Release API 已经带回了每个附件的 size，不用额外请求。下载中若探测值先到，
+    // 用它兜底；两者都没有就不显示，避免给一个误导性的 0 B。
+    val sizeText = asset.size.takeIf { it > 0 }?.let(::formatBytes)
+        ?: task?.total?.takeIf { it > 0 }?.let(::formatBytes)
     Column(modifier = Modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+            if (sizeText != null) {
+                Text(
+                    sizeText,
+                    fontSize = 10.sp,
+                    fontFamily = FontFamily.Monospace,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(end = 6.dp),
+                )
+            }
             Text(
                 asset.name, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f),
