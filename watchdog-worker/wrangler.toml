@@ -1,0 +1,15 @@
+name = "sourceradar-external-watchdog"
+main = "src/index.js"
+compatibility_date = "2026-12-16"
+
+# 与 GitHub 调度器错峰：GitHub 侧是 :09/:24/:39/:54 与偶数小时 :17，
+# 这里用 :06/:36（每小时两次），避免同一时刻 GitHub 抖动时两边一起失败。
+# Cloudflare Cron 用 UTC；:06 UTC = 北京 08:06/...，覆盖全天每小时。
+[triggers]
+crons = ["6,36 * * * *"]
+
+# 说明：GH_PAT / ADMIN_KEY 均为 secret，绝不写在这里。
+# 部署后用命令设置：
+#   wrangler secret put GH_PAT      # 有 repo + workflow 权限的 GitHub PAT
+#   wrangler secret put ADMIN_KEY   # 自定义随机串，用于手动自测入口
+# 或在 Cloudflare 控制台 Workers → 设置 → 变量与机密 中添加。

@@ -132,10 +132,17 @@ fun HomeScreen(
             TopAppBar(
                 title = { Text("SourceRadar", fontWeight = FontWeight.Bold) },
                 actions = {
+                    // 顶栏也要能看出滞后：列表区的警告需要滚到顶部才见，
+                    // 而用户可能在任意 tab 停留，顶栏是唯一全程可见的位置。
+                    val topStaleHours = dataStaleHours(state.dataAsOf)
                     Text(
-                        text = "数据截至 ${formatTime(state.dataAsOf)}",
+                        text = if (topStaleHours >= STALE_DATA_HOURS)
+                            "⚠ 数据滞后 ${topStaleHours}h"
+                        else "数据截至 ${formatTime(state.dataAsOf)}",
                         fontSize = 11.sp,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = if (topStaleHours >= STALE_DATA_HOURS)
+                            MaterialTheme.colorScheme.error
+                        else MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(end = 8.dp),
                     )
                     IconButton(onClick = onOpenDiscover) {
@@ -277,12 +284,14 @@ fun HomeScreen(
 
             // 扫库是每 2 小时一轮（cron 08:17/10:17/…），快照却迟迟不更新时
             // 必须让用户一眼看出来，否则「数据截至 14:01」会被当成 App 没联网。
-            // 阈值 6 小时 = 允许漏 2 轮（GitHub Actions 整点会静默丢弃），再久就是异常。
+            // 阈值 3 小时 = 比一个扫描周期多 1 小时：2026-12-16 实测上游整段静默
+            // 3 小时，旧阈值 6 小时完全没提示，用户只能自己从时间差里发现。
+            // 触发后先尝试拉新（下拉），仍不更新则是上游定时任务未运行。
             if (dataStaleHours(state.dataAsOf) >= STALE_DATA_HOURS) {
                 Text(
-                    text = "⚠ 抓库数据已超过 ${dataStaleHours(state.dataAsOf)} 小时未更新，" +
-                        "可能是上游定时任务未运行；下拉刷新只会重取同一份快照。" +
-                        "可到「网络诊断」查看取数轨迹确认。",
+                    text = "⚠ 抓库数据已 ${dataStaleHours(state.dataAsOf)} 小时未更新（正常约 2 小时一轮）。" +
+                        "下拉刷新后若时间不变，说明上游定时任务未运行，" +
+                        "App 取数本身正常；可到「网络诊断」看取数轨迹确认。",
                     fontSize = 11.sp,
                     color = MaterialTheme.colorScheme.error,
                     modifier = Modifier.padding(horizontal = 14.dp, vertical = 2.dp),
@@ -907,8 +916,13 @@ private fun dataStaleHours(epochMillis: Long): Long {
     return if (diff <= 0L) 0L else diff / 3_600_000L
 }
 
-/** 扫库 cron 每 2 小时一轮；允许漏 2 轮，超过 6 小时才算异常。 */
-private const val STALE_DATA_HOURS = 6L
+/**
+ * 扫库 cron 每 2 小时一轮；阈值 3 小时 = 一个周期 + 1 小时余量。
+ * 从 6 小时下调：2026-12-16 上游 GitHub Actions 整段静默 3 小时（19:45→22:51），
+ * 旧阈值下 App 全程无提示，用户只能自己从「数据截至」时间差里发现。
+ * 3 小时不会误报——单轮 cron 最多延迟约 1 小时，正常刷新都在 2~3 小时内产出。
+ */
+private const val STALE_DATA_HOURS = 3L
 
 private fun formatTime(epochMillis: Long): String {
     if (epochMillis <= 0L) return "--:--"

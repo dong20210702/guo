@@ -167,6 +167,18 @@ v1.0.7 之后取数正常了，但详情页「资源与下载」还是恒显示�
 | 诊断 / 额度 / 订阅管理（从设置进） | 回到设置，而不是跳首页 |
 | 首页 | 弹「要退出 SourceRadar 吗？」确认框（同 Media Vault：`手误点错` / `确认退出`） |
 
+### 数据滞后可见 + 外部看门狗（v1.0.22）
+
+- **滞后提示阈值 6h → 3h**：扫库每 2 小时一轮，2026-12-16 上游 GitHub Actions
+  整段静默 3 小时（19:45→22:51，Scan 与两个仓库内 watchdog 全部未运行），
+  旧阈值下 App 全程无提示。现在超过 3 小时即在首页和**顶栏**（任意 tab 可见）
+  标红「⚠ 数据滞后 Nh」，并说明下拉刷新后时间不变即上游未运行、App 取数正常。
+- **外部看门狗**（上游 `guo/watchdog-worker/`）：仓库内 watchdog 与 Scan 共用
+  GitHub 调度器，整段静默时一起失效。Cloudflare Worker Cron（`:06/:36` UTC，
+  与 GitHub 侧错峰）独立唤醒，快照 >3h 且无 Scan 在跑时用 PAT 补触发——
+  这是唯一能兜住「GitHub 整段不投递」的方案。PAT 存 Worker Secret，不进源码。
+  部署步骤见上游 `watchdog-worker/README.md`（需用户在 Cloudflare 控制台一次性配置）。
+
 ### 资源行显示文件大小（v1.0.21）
 
 - 详情页与发布详情页的每个 Release 附件，在文件名前直接显示 GitHub 已下发的文件大小
