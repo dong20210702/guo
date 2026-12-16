@@ -2,6 +2,7 @@ package io.sourceradar.feature.detail
 
 import android.content.Intent
 import android.net.Uri
+import androidx.core.content.FileProvider
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -16,11 +17,13 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.ExpandLess
@@ -65,6 +68,8 @@ import io.sourceradar.core.model.ReleaseAsset
 import io.sourceradar.core.model.Repo
 import io.sourceradar.core.model.SubscriptionLinks
 import io.sourceradar.core.model.relativePushedAt
+import io.sourceradar.core.network.DownloadStatus
+import io.sourceradar.core.network.DownloadTask
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -76,6 +81,7 @@ fun DetailScreen(
     val context = LocalContext.current
     val clipboard = LocalClipboardManager.current
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val downloads by viewModel.downloads.collectAsStateWithLifecycle()
 
     LaunchedEffect(repo.databaseId) { viewModel.loadIfNeeded(repo.databaseId) }
 
@@ -228,8 +234,11 @@ fun DetailScreen(
                     published = release.publishedAt.orEmpty(),
                     isLatest = index == 0,
                     assets = release.assets,
+                    downloads = downloads,
                     onCopy = { label, url -> viewModel.copy(label, url) },
                     onDownload = { url, name -> viewModel.download(url, name) },
+                    onCancel = { url -> viewModel.cancelDownload(url) },
+                    onInstall = { task -> installApk(context, task) },
                 )
             }
 
@@ -473,8 +482,11 @@ internal fun ReleaseCard(
     published: String,
     isLatest: Boolean,
     assets: List<ReleaseAsset>,
+    downloads: Map<String, DownloadTask>,
     onCopy: (String, String) -> Unit,
     onDownload: (String, String) -> Unit,
+    onCancel: (String) -> Unit,
+    onInstall: (DownloadTask) -> Unit,
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -492,7 +504,14 @@ internal fun ReleaseCard(
             }
             assets.forEach { asset ->
                 Spacer(Modifier.height(8.dp))
-                AssetRow(asset, onCopy, onDownload)
+                AssetRow(
+                    asset = asset,
+                    task = downloads[asset.downloadUrl],
+                    onCopy = onCopy,
+                    onDownload = onDownload,
+                    onCancel = onCancel,
+                    onInstall = onInstall,
+                )
             }
             if (assets.isEmpty()) {
                 Spacer(Modifier.height(4.dp))
@@ -505,8 +524,11 @@ internal fun ReleaseCard(
 @Composable
 internal fun AssetRow(
     asset: ReleaseAsset,
+    task: DownloadTask?,
     onCopy: (String, String) -> Unit,
     onDownload: (String, String) -> Unit,
+    onCancel: (String) -> Unit,
+    onInstall: (DownloadTask) -> Unit,
 ) {
     val label = when (asset.kind) {
         AssetKind.APK -> "APK" + (asset.abi?.let { " · $it" } ?: "")
@@ -514,38 +536,104 @@ internal fun AssetRow(
         AssetKind.ARCHIVE -> "压缩包"
         AssetKind.OTHER -> "文件"
     }
-    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-        Text(
-            asset.name, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f),
-            color = if (asset.abi == "arm64-v8a") MaterialTheme.colorScheme.primary else Color.Unspecified,
-        )
-        Spacer(Modifier.width(6.dp))
-        // APK 胶囊本身可点击复制直链；右侧复制图标保留给其它产物与习惯图标操作的用户。
-        Box(
-            modifier = Modifier
-                .clip(RoundedCornerShape(50))
-                .background(
-                    if (asset.kind == AssetKind.APK) MaterialTheme.colorScheme.primaryContainer
-                    else MaterialTheme.colorScheme.surfaceVariant,
-                )
-                .clickable { onCopy(label, asset.downloadUrl) }
-                .padding(horizontal = 8.dp, vertical = 2.dp),
-        ) {
+    Column(modifier = Modifier.fillMaxWidth()) {
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
             Text(
-                label,
-                fontSize = 10.sp,
-                color = if (asset.kind == AssetKind.APK)
-                    MaterialTheme.colorScheme.onPrimaryContainer
-                else MaterialTheme.colorScheme.onSurfaceVariant,
+                asset.name, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f),
+                color = if (asset.abi == "arm64-v8a") MaterialTheme.colorScheme.primary else Color.Unspecified,
             )
+            Spacer(Modifier.width(6.dp))
+            Box(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(50))
+                    .background(
+                        if (asset.kind == AssetKind.APK) MaterialTheme.colorScheme.primaryContainer
+                        else MaterialTheme.colorScheme.surfaceVariant,
+                    )
+                    .clickable { onCopy(label, asset.downloadUrl) }
+                    .padding(horizontal = 8.dp, vertical = 2.dp),
+            ) {
+                Text(
+                    label,
+                    fontSize = 10.sp,
+                    color = if (asset.kind == AssetKind.APK)
+                        MaterialTheme.colorScheme.onPrimaryContainer
+                    else MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            IconButton(onClick = { onCopy(label, asset.downloadUrl) }, modifier = Modifier.size(32.dp)) {
+                Icon(Icons.Filled.ContentCopy, contentDescription = "复制直链", modifier = Modifier.size(16.dp))
+            }
+            when {
+                task?.status == DownloadStatus.DONE && task.file != null && task.isApk ->
+                    Button(onClick = { onInstall(task) }, modifier = Modifier.height(32.dp)) {
+                        Text("安装", fontSize = 11.sp)
+                    }
+
+                task?.status == DownloadStatus.RUNNING ->
+                    IconButton(onClick = { onCancel(asset.downloadUrl) }, modifier = Modifier.size(32.dp)) {
+                        Icon(Icons.Filled.Close, contentDescription = "取消下载", modifier = Modifier.size(16.dp))
+                    }
+
+                else ->
+                    IconButton(onClick = { onDownload(asset.downloadUrl, asset.name) }, modifier = Modifier.size(32.dp)) {
+                        Icon(Icons.Filled.Download, contentDescription = "下载", modifier = Modifier.size(16.dp))
+                    }
+            }
         }
-        IconButton(onClick = { onCopy(label, asset.downloadUrl) }, modifier = Modifier.size(32.dp)) {
-            Icon(Icons.Filled.ContentCopy, contentDescription = "复制直链", modifier = Modifier.size(16.dp))
+        // 进度/结果行：仅在有下载记录时出现，不打扰未下载的产物
+        if (task != null) {
+            Spacer(Modifier.height(4.dp))
+            when (task.status) {
+                DownloadStatus.RUNNING -> {
+                    LinearProgressIndicator(
+                        progress = { task.progress / 100f },
+                        modifier = Modifier.fillMaxWidth().height(4.dp),
+                    )
+                    Spacer(Modifier.height(2.dp))
+                    Text(
+                        "下载中 ${task.progress}% · ${formatBytes(task.downloaded)}/${formatBytes(task.total)}（4 线程）",
+                        fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                DownloadStatus.DONE -> Text(
+                    if (task.isApk) "已下载到应用目录，点「安装」完成" else "已下载 · ${formatBytes(task.downloaded)}",
+                    fontSize = 10.sp, color = MaterialTheme.colorScheme.primary,
+                )
+                DownloadStatus.FAILED -> Text(
+                    "下载失败：${task.error} · 点下载图标重试",
+                    fontSize = 10.sp, color = MaterialTheme.colorScheme.error,
+                )
+                DownloadStatus.CANCELLED -> Text(
+                    "已取消 · 点下载图标重新开始",
+                    fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
         }
-        IconButton(onClick = { onDownload(asset.downloadUrl, asset.name) }, modifier = Modifier.size(32.dp)) {
-            Icon(Icons.Filled.Download, contentDescription = "下载", modifier = Modifier.size(16.dp))
+    }
+}
+
+private fun formatBytes(bytes: Long): String = when {
+    bytes >= 1024 * 1024 -> String.format(java.util.Locale.ROOT, "%.1f MB", bytes / 1024.0 / 1024)
+    bytes >= 1024 -> String.format(java.util.Locale.ROOT, "%.0f KB", bytes / 1024.0)
+    else -> "$bytes B"
+}
+
+/** 通过 FileProvider 把私有目录里的 APK 交给系统安装器；targetSdk 35 必须走 content URI。 */
+fun installApk(context: android.content.Context, task: DownloadTask) {
+    val file = task.file ?: return
+    if (!file.exists()) return
+    try {
+        val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
+        val intent = Intent(Intent.ACTION_INSTALL_PACKAGE).apply {
+            setDataAndType(uri, "application/vnd.android.package-archive")
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
+        context.startActivity(intent)
+    } catch (t: Throwable) {
+        android.widget.Toast.makeText(context, "无法打开安装器：${t.javaClass.simpleName}", android.widget.Toast.LENGTH_SHORT).show()
     }
 }
 

@@ -1,12 +1,8 @@
 package io.sourceradar.feature.detail
 
 import android.app.Application
-import android.app.DownloadManager
 import android.content.ClipData
 import android.content.ClipboardManager
-import android.content.Context
-import android.net.Uri
-import android.os.Environment
 import android.widget.Toast
 import androidx.core.content.getSystemService
 import androidx.lifecycle.AndroidViewModel
@@ -18,6 +14,8 @@ import io.sourceradar.core.model.RepoResources
 import io.sourceradar.core.model.SubscriptionLink
 import io.sourceradar.core.model.SubscriptionLinks
 import io.sourceradar.core.network.ApiError
+import io.sourceradar.core.network.DownloadTask
+import io.sourceradar.core.network.Downloader
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -38,8 +36,12 @@ data class DetailUiState(
 
 class DetailViewModel(app: Application) : AndroidViewModel(app) {
     private val catalog = RepoCatalogRepository.get(app)
+    private val downloader = Downloader.get(app)
     private val _uiState = MutableStateFlow(DetailUiState())
     val uiState: StateFlow<DetailUiState> = _uiState.asStateFlow()
+
+    /** 内置下载进度；key 是 downloadUrl。跨页面存活（downloader 是应用级单例）。 */
+    val downloads: StateFlow<Map<String, DownloadTask>> = downloader.tasks
 
     private var loadedId: Long = -1L
 
@@ -122,33 +124,24 @@ class DetailViewModel(app: Application) : AndroidViewModel(app) {
         toast("已复制$label 直链")
     }
 
-    /** 下载：交给系统 DownloadManager，App 内不做下载管理。 */
+    /**
+     * 内置多线程下载（替代系统 DownloadManager）。
+     * 只接受 http(s) 直链；同一链接重复点不重复启动；进度经 [downloads] 实时下发。
+     */
     fun download(url: String, name: String) {
         if (!SubscriptionLinks.isSafeHttpUrl(url)) {
             toast("已拦截不安全链接")
             return
         }
-        val app = getApplication<Application>()
-        val manager = app.getSystemService<DownloadManager>()
-        if (manager == null) {
-            toast("下载服务不可用")
-            return
-        }
-        try {
-            val request = DownloadManager.Request(Uri.parse(url))
-                .setTitle(name)
-                .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
-                .setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, sanitizeFileName(name))
-                .setAllowedOverMetered(true)
-            manager.enqueue(request)
-            toast("已加入下载队列")
-        } catch (t: Throwable) {
-            toast("下载失败：${t.message ?: "未知错误"}")
-        }
+        val isApk = name.lowercase().endsWith(".apk")
+        downloader.enqueue(url, name, isApk)
+        toast("开始下载：4 线程加速")
     }
 
-    private fun sanitizeFileName(name: String): String =
-        name.replace(Regex("[^A-Za-z0-9._-]"), "_").take(120).ifBlank { "download.bin" }
+    fun cancelDownload(url: String) = downloader.cancel(url)
+
+    /** 用应用上下文拉起系统安装器；FileProvider 的 content URI 在 installApk 里生成。 */
+    fun install(task: DownloadTask) = installApk(getApplication(), task)
 
     private fun toast(message: String) {
         Toast.makeText(getApplication<Application>(), message, Toast.LENGTH_SHORT).show()

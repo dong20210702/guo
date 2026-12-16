@@ -40,8 +40,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlinx.coroutines.flow.StateFlow
 import io.sourceradar.core.model.ReleaseInfo
 import io.sourceradar.core.network.ApiError
+import io.sourceradar.core.network.DownloadTask
 
 /**
  * 发布详情页（App 内）。
@@ -62,11 +65,15 @@ fun ReleaseDetailScreen(
     initialBody: String?,
     htmlUrl: String?,
     load: suspend (Long, String) -> ReleaseInfo?,
+    downloads: StateFlow<Map<String, DownloadTask>>,
     onBack: () -> Unit,
     onCopy: (String, String) -> Unit,
     onDownload: (String, String) -> Unit,
+    onCancel: (String) -> Unit,
+    onInstall: (DownloadTask) -> Unit,
 ) {
     val context = LocalContext.current
+    val downloadTasks by downloads.collectAsStateWithLifecycle()
     var info by remember { mutableStateOf<ReleaseInfo?>(null) }
     var loading by remember { mutableStateOf(true) }
     var error by remember { mutableStateOf<String?>(null) }
@@ -192,7 +199,16 @@ fun ReleaseDetailScreen(
             } else {
                 Spacer(Modifier.height(8.dp))
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    assets.forEach { asset -> AssetRow(asset, onCopy, onDownload) }
+                    assets.forEach { asset ->
+                        AssetRow(
+                            asset = asset,
+                            task = downloadTasks[asset.downloadUrl],
+                            onCopy = onCopy,
+                            onDownload = onDownload,
+                            onCancel = onCancel,
+                            onInstall = onInstall,
+                        )
+                    }
                 }
             }
 

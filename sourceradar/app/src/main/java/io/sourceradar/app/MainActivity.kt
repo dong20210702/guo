@@ -239,9 +239,12 @@ private fun SourceRadarApp(
                 initialBody = screen.body,
                 htmlUrl = screen.htmlUrl,
                 load = { id, tag -> catalog.loadReleaseDetail(id, tag) },
+                downloads = detailVm.downloads,
                 onBack = { back() },
                 onCopy = { label, url -> detailVm.copy(label, url) },
                 onDownload = { url, name -> detailVm.download(url, name) },
+                onCancel = { url -> detailVm.cancelDownload(url) },
+                onInstall = { task -> detailVm.install(task) },
             )
         }
 

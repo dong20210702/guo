@@ -167,6 +167,25 @@ v1.0.7 之后取数正常了，但详情页「资源与下载」还是恒显示�
 | 诊断 / 额度 / 订阅管理（从设置进） | 回到设置，而不是跳首页 |
 | 首页 | 弹「要退出 SourceRadar 吗？」确认框（同 Media Vault：`手误点错` / `确认退出`） |
 
+### 内置多线程下载器（v1.0.20）
+
+- 弃用系统 `DownloadManager`（单连接、进度不可控、产物散落在系统下载目录），
+  详情页「下载」改为 App 内置 **4 线程分段下载**：`Downloader` 先发 `Range: bytes=0-0`
+  探测，确认服务端返回 206 + `Content-Range` 后按 4 段并发 GET、`RandomAccessFile`
+  定点写入，进度实时下发到卡片（百分比 + 已下/总量 + 取消按钮）。
+  - 实测 GitHub Release 直链 302 到 `release-assets.githubusercontent.com` 后仍返回
+    `206 Partial Content` + `Accept-Ranges: bytes`，分段成立；小于 2MB 或服务端忽略
+    Range 时自动降级单连接，不因不支持分段而失败。
+  - 下载到 App 私有 `filesDir/downloads/`，**不申请任何存储权限**；完成后校验实际
+    字节数与探测值一致，否则判失败、不给「安装」按钮。
+- APK 下载完成出现「安装」按钮：经 `FileProvider`（authority `${applicationId}.fileprovider`）
+  生成 content URI + `ACTION_INSTALL_PACKAGE`，适配 targetSdk 35；新增
+  `REQUEST_INSTALL_PACKAGES` 权限（用户点击安装时由系统弹授权）。非 APK 产物下载完成
+  显示大小提示，保留原「复制直链」。
+- 下载器用独立 OkHttpClient，**绝不复用 restClient**——后者带 AuthInterceptor，会把用户
+  token 提供给 302 之后的第三方 CDN。下载走 release 域名，不计 GitHub API core 配额。
+- 下载状态是应用级单例，跨页面存活；同一链接重复点不重复启动，失败可点图标重试。
+
 ### 修正种子分档与 C 档文案（v1.0.19）
 
 - **种子分档改为本地实算**：`seed_repos.json` 没有 `tier` / `hits` 字段，旧版反序列化后
