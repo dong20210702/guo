@@ -1,14 +1,168 @@
 {
-  "generated_at": "2026-12-23T05:25:33+08:00",
+  "generated_at": "2026-12-23T05:29:20+08:00",
   "schema_version": 2,
   "stats": {
     "total": 59,
     "active": 56,
     "revived": 0,
     "lost": 2,
-    "new_release": 3
+    "new_release": 0
   },
   "repos": [
+    {
+      "id": 1506396532,
+      "full_name": "yinglongwu0222/hongguo-manju-ultimate-mac",
+      "owner": "yinglongwu0222",
+      "description": "红果漫剧 Mac 客户端（Apple Silicon）· Android 混音直连 · Metal 缩放与锐化 · 原生全屏和 1080P 快捷选择 · 个人非商用",
+      "stars": 0,
+      "forks": 0,
+      "language": "Swift",
+      "repo_kind": "MIXED",
+      "source": "discovered",
+      "pushed_at": "2026-12-22T21:27:05Z",
+      "gap_days": 0.0,
+      "state": "ACTIVE",
+      "last_notified_pushed_at": null,
+      "latest_release": {
+        "tag": "v3.5.1",
+        "published_at": "2026-12-22T16:56:18Z",
+        "is_new": false,
+        "prerelease": false,
+        "draft": false,
+        "assets": [
+          {
+            "name": "HongguoManjuMac-3.5.1-arm64.dmg",
+            "size": 1920214,
+            "download_count": 1,
+            "url": "https://github.com/yinglongwu0222/hongguo-manju-ultimate-mac/releases/download/v3.5.1/HongguoManjuMac-3.5.1-arm64.dmg"
+          }
+        ],
+        "body": "## Mac 原生输入法支持\n\n- 接入 macOS 原生 `NSTextInputClient`，在搜索框、评论区与弹幕输入框内可直接使用 Mac 本机拼音、五笔、英文及表情输入法，候选词浮窗自动贴近点击位置并实时显示预编辑组合气泡。\n- 彻底屏蔽 Android 内置软键盘弹出（`hw.keyboard.lid=no`、`show_ime_with_hard_keyboard=0` 并停用内置 `com.android.inputmethod.latin`），输入时不再遮挡画面。\n- 自动区分观剧模式与文本编辑模式：输入组合期间由 macOS 输入法独占按键；输入框内支持空格、方向键移光标及 `⌘A` / `⌘X` / `⌘Z`…",
+        "html_url": "https://github.com/yinglongwu0222/hongguo-manju-ultimate-mac/releases/tag/v3.5.1"
+      },
+      "commits": [
+        {
+          "sha": "318eab3",
+          "message": "perf(v3.6.0): 按需绘制画面、精简模拟器资源并在后台自动待机",
+          "date": "2026-12-22T21:27:04Z"
+        },
+        {
+          "sha": "7b78e09",
+          "message": "feat(v3.5.1): 接入 Mac 原生输入法、屏蔽内置软键盘并修复多项底层边界问题",
+          "date": "2026-12-22T16:55:56Z"
+        },
+        {
+          "sha": "21b41c0",
+          "message": "feat(v3.5.0): 一键退出、首播预热与全屏切换优化",
+          "date": "2026-12-22T09:42:30Z"
+        },
+        {
+          "sha": "0feab69",
+          "message": "feat(v3.4.0): 优化 Apple Silicon 混音直连、Metal 画质与播放稳定性",
+          "date": "2026-12-22T02:03:53Z"
+        },
+        {
+          "sha": "c7c742d",
+          "message": "feat(v3.3.0): 广播级零电流声音频引擎、真 1080P/2K 视网膜超清渲染与全中文主页打磨",
+          "date": "2026-12-22T01:15:37Z"
+        },
+        {
+          "sha": "aec25e6",
+          "message": "docs: polish Chinese README, SVG banner, Non-Commercial LICENSE, CHANGELOG and public DMG build option for GitHub release",
+          "date": "2026-12-22T01:01:43Z"
+        },
+        {
+          "sha": "1345250",
+          "message": "docs: bump README to v3.2",
+          "date": "2026-12-22T00:52:21Z"
+        },
+        {
+          "sha": "525ede3",
+          "message": "v3.2.0: fix stuck-finger freeze in 选集, stop cropping 选集 column 4, fix hover bar click-steal, axis-locked trackpad scroll, auto-reopen gRPC input stream, AirPods audio recovery",
+          "date": "2026-12-22T00:51:15Z"
+        },
+        {
+          "sha": "d78834d",
+          "message": "fix: use direct pgrep/pkill with bracket pattern so process cleanup never matches parent shell",
+          "date": "2026-12-22T00:39:12Z"
+        },
+        {
+          "sha": "48b1fd0",
+          "message": "v3.1.1: fix orphan QEMU lock death spiral on quit/reopen, fail-fast boot monitor with auto-heal retry, live boot progress & parallel launch",
+          "date": "2026-12-22T00:37:52Z"
+        },
+        {
+          "sha": "6899d9f",
+          "message": "v3.1.0: YouTube -14 LUFS loudness calibration, ProMotion 120Hz pacing, Metal CAS sharpening, Media Keys, cursor auto-hide, event-driven watchdog, power-off sync",
+          "date": "2026-12-22T00:31:23Z"
+        },
+        {
+          "sha": "2ba5edf",
+          "message": "chore: bump default build script version to 3.0.0",
+          "date": "2026-12-22T00:24:14Z"
+        },
+        {
+          "sha": "f3c00bc",
+          "message": "v3.0.0: true zero-copy Apple Silicon MTLBuffer, direct gRPC streamAudio + 15/15 max volume, caffeinate anti-App-Nap, 0.1s standby wake",
+          "date": "2026-12-22T00:22:51Z"
+        },
+        {
+          "sha": "e1e1435",
+          "message": "v2.0.2: place MMAP framebuffer in NSTemporaryDirectory allowlist and handle gRPC HEADERS errors",
+          "date": "2026-12-22T00:00:42Z"
+        },
+        {
+          "sha": "ac3f27a",
+          "message": "v2.0.1: fix landscape Metal UV rotation, add hardware gRPC streamInputEvent touch, modal-aware Kiosk Back",
+          "date": "2026-12-21T23:54:36Z"
+        },
+        {
+          "sha": "e9e25f8",
+          "message": "docs: update README for v2.0.0 Direct Metal MMAP RGBA8888 engine",
+          "date": "2026-12-21T23:46:21Z"
+        },
+        {
+          "sha": "f5fd545",
+          "message": "v2.0.0: Rewrite video engine to Zero-Copy Direct Metal MMAP RGBA8888 + 16:9 landscape shader crop + Kiosk lock",
+          "date": "2026-12-21T23:45:43Z"
+        },
+        {
+          "sha": "4343b51",
+          "message": "fix: use -no-snapshot for 100% reliable 6s boot without gfxstream offline hangs while preserving userdata",
+          "date": "2026-12-21T23:31:24Z"
+        },
+        {
+          "sha": "eb2d555",
+          "message": "v1.1.0: True 16:9 1080p 24Mbps zero-letterbox Full Screen, official mobile AppIcon, bulletproof login persistence",
+          "date": "2026-12-21T23:30:30Z"
+        },
+        {
+          "sha": "e892c63",
+          "message": "v1.0.0: Single-window native macOS Theater app (VideoToolbox + AVAudioEngine + Trackpad swipe + Auto macOS Full Screen)",
+          "date": "2026-12-21T23:22:42Z"
+        }
+      ],
+      "hits": {
+        "P0": [
+          "directory"
+        ],
+        "P1": [
+          "1080p",
+          "选集",
+          "签名"
+        ],
+        "P2": [
+          "apk",
+          "arm64"
+        ]
+      },
+      "tier": "B",
+      "tier_signals": [
+        "directory"
+      ],
+      "error": null,
+      "renamed_from": null
+    },
     {
       "id": 1353927715,
       "full_name": "ch6vip/novel-sound",
@@ -19,7 +173,7 @@
       "language": "Dart",
       "repo_kind": "MIXED",
       "source": "discovered",
-      "pushed_at": "2026-12-22T21:18:17Z",
+      "pushed_at": "2026-12-22T21:24:50Z",
       "gap_days": 0.0,
       "state": "ACTIVE",
       "last_notified_pushed_at": null,
@@ -374,160 +528,6 @@
       "renamed_from": null
     },
     {
-      "id": 1506396532,
-      "full_name": "yinglongwu0222/hongguo-manju-ultimate-mac",
-      "owner": "yinglongwu0222",
-      "description": "红果漫剧 Mac 客户端（Apple Silicon）· Android 混音直连 · Metal 缩放与锐化 · 原生全屏和 1080P 快捷选择 · 个人非商用",
-      "stars": 0,
-      "forks": 0,
-      "language": "Swift",
-      "repo_kind": "MIXED",
-      "source": "discovered",
-      "pushed_at": "2026-12-22T16:55:58Z",
-      "gap_days": 0.2,
-      "state": "ACTIVE",
-      "last_notified_pushed_at": null,
-      "latest_release": {
-        "tag": "v3.5.1",
-        "published_at": "2026-12-22T16:56:18Z",
-        "is_new": false,
-        "prerelease": false,
-        "draft": false,
-        "assets": [
-          {
-            "name": "HongguoManjuMac-3.5.1-arm64.dmg",
-            "size": 1920214,
-            "download_count": 1,
-            "url": "https://github.com/yinglongwu0222/hongguo-manju-ultimate-mac/releases/download/v3.5.1/HongguoManjuMac-3.5.1-arm64.dmg"
-          }
-        ],
-        "body": "## Mac 原生输入法支持\n\n- 接入 macOS 原生 `NSTextInputClient`，在搜索框、评论区与弹幕输入框内可直接使用 Mac 本机拼音、五笔、英文及表情输入法，候选词浮窗自动贴近点击位置并实时显示预编辑组合气泡。\n- 彻底屏蔽 Android 内置软键盘弹出（`hw.keyboard.lid=no`、`show_ime_with_hard_keyboard=0` 并停用内置 `com.android.inputmethod.latin`），输入时不再遮挡画面。\n- 自动区分观剧模式与文本编辑模式：输入组合期间由 macOS 输入法独占按键；输入框内支持空格、方向键移光标及 `⌘A` / `⌘X` / `⌘Z`…",
-        "html_url": "https://github.com/yinglongwu0222/hongguo-manju-ultimate-mac/releases/tag/v3.5.1"
-      },
-      "commits": [
-        {
-          "sha": "7b78e09",
-          "message": "feat(v3.5.1): 接入 Mac 原生输入法、屏蔽内置软键盘并修复多项底层边界问题",
-          "date": "2026-12-22T16:55:56Z"
-        },
-        {
-          "sha": "21b41c0",
-          "message": "feat(v3.5.0): 一键退出、首播预热与全屏切换优化",
-          "date": "2026-12-22T09:42:30Z"
-        },
-        {
-          "sha": "0feab69",
-          "message": "feat(v3.4.0): 优化 Apple Silicon 混音直连、Metal 画质与播放稳定性",
-          "date": "2026-12-22T02:03:53Z"
-        },
-        {
-          "sha": "c7c742d",
-          "message": "feat(v3.3.0): 广播级零电流声音频引擎、真 1080P/2K 视网膜超清渲染与全中文主页打磨",
-          "date": "2026-12-22T01:15:37Z"
-        },
-        {
-          "sha": "aec25e6",
-          "message": "docs: polish Chinese README, SVG banner, Non-Commercial LICENSE, CHANGELOG and public DMG build option for GitHub release",
-          "date": "2026-12-22T01:01:43Z"
-        },
-        {
-          "sha": "1345250",
-          "message": "docs: bump README to v3.2",
-          "date": "2026-12-22T00:52:21Z"
-        },
-        {
-          "sha": "525ede3",
-          "message": "v3.2.0: fix stuck-finger freeze in 选集, stop cropping 选集 column 4, fix hover bar click-steal, axis-locked trackpad scroll, auto-reopen gRPC input stream, AirPods audio recovery",
-          "date": "2026-12-22T00:51:15Z"
-        },
-        {
-          "sha": "d78834d",
-          "message": "fix: use direct pgrep/pkill with bracket pattern so process cleanup never matches parent shell",
-          "date": "2026-12-22T00:39:12Z"
-        },
-        {
-          "sha": "48b1fd0",
-          "message": "v3.1.1: fix orphan QEMU lock death spiral on quit/reopen, fail-fast boot monitor with auto-heal retry, live boot progress & parallel launch",
-          "date": "2026-12-22T00:37:52Z"
-        },
-        {
-          "sha": "6899d9f",
-          "message": "v3.1.0: YouTube -14 LUFS loudness calibration, ProMotion 120Hz pacing, Metal CAS sharpening, Media Keys, cursor auto-hide, event-driven watchdog, power-off sync",
-          "date": "2026-12-22T00:31:23Z"
-        },
-        {
-          "sha": "2ba5edf",
-          "message": "chore: bump default build script version to 3.0.0",
-          "date": "2026-12-22T00:24:14Z"
-        },
-        {
-          "sha": "f3c00bc",
-          "message": "v3.0.0: true zero-copy Apple Silicon MTLBuffer, direct gRPC streamAudio + 15/15 max volume, caffeinate anti-App-Nap, 0.1s standby wake",
-          "date": "2026-12-22T00:22:51Z"
-        },
-        {
-          "sha": "e1e1435",
-          "message": "v2.0.2: place MMAP framebuffer in NSTemporaryDirectory allowlist and handle gRPC HEADERS errors",
-          "date": "2026-12-22T00:00:42Z"
-        },
-        {
-          "sha": "ac3f27a",
-          "message": "v2.0.1: fix landscape Metal UV rotation, add hardware gRPC streamInputEvent touch, modal-aware Kiosk Back",
-          "date": "2026-12-21T23:54:36Z"
-        },
-        {
-          "sha": "e9e25f8",
-          "message": "docs: update README for v2.0.0 Direct Metal MMAP RGBA8888 engine",
-          "date": "2026-12-21T23:46:21Z"
-        },
-        {
-          "sha": "f5fd545",
-          "message": "v2.0.0: Rewrite video engine to Zero-Copy Direct Metal MMAP RGBA8888 + 16:9 landscape shader crop + Kiosk lock",
-          "date": "2026-12-21T23:45:43Z"
-        },
-        {
-          "sha": "4343b51",
-          "message": "fix: use -no-snapshot for 100% reliable 6s boot without gfxstream offline hangs while preserving userdata",
-          "date": "2026-12-21T23:31:24Z"
-        },
-        {
-          "sha": "eb2d555",
-          "message": "v1.1.0: True 16:9 1080p 24Mbps zero-letterbox Full Screen, official mobile AppIcon, bulletproof login persistence",
-          "date": "2026-12-21T23:30:30Z"
-        },
-        {
-          "sha": "e892c63",
-          "message": "v1.0.0: Single-window native macOS Theater app (VideoToolbox + AVAudioEngine + Trackpad swipe + Auto macOS Full Screen)",
-          "date": "2026-12-21T23:22:42Z"
-        },
-        {
-          "sha": "f66bf08",
-          "message": "docs: update README for Pure AOSP Android 14 Metal GLES 3.0",
-          "date": "2026-12-21T23:11:07Z"
-        }
-      ],
-      "hits": {
-        "P0": [
-          "directory"
-        ],
-        "P1": [
-          "1080p",
-          "选集",
-          "签名"
-        ],
-        "P2": [
-          "apk",
-          "arm64"
-        ]
-      },
-      "tier": "B",
-      "tier_signals": [
-        "directory"
-      ],
-      "error": null,
-      "renamed_from": null
-    },
-    {
       "id": 1408861718,
       "full_name": "aston314/hongguo-tv-releases",
       "owner": "aston314",
@@ -557,13 +557,13 @@
           {
             "name": "hongguo-tv-android5-0.2.195.apk",
             "size": 31433383,
-            "download_count": 84,
+            "download_count": 85,
             "url": "https://github.com/aston314/hongguo-tv-releases/releases/download/v0.2.195/hongguo-tv-android5-0.2.195.apk"
           },
           {
             "name": "hongguo-tv-mpv-0.2.195.apk",
             "size": 49393829,
-            "download_count": 165,
+            "download_count": 167,
             "url": "https://github.com/aston314/hongguo-tv-releases/releases/download/v0.2.195/hongguo-tv-mpv-0.2.195.apk"
           },
           {
@@ -920,7 +920,7 @@
       "latest_release": {
         "tag": "v0.8.14",
         "published_at": "2026-12-22T16:17:16Z",
-        "is_new": true,
+        "is_new": false,
         "prerelease": false,
         "draft": false,
         "assets": [
@@ -1080,7 +1080,7 @@
       "latest_release": {
         "tag": "kotlin-v0.1.46",
         "published_at": "2026-12-22T16:08:28Z",
-        "is_new": true,
+        "is_new": false,
         "prerelease": false,
         "draft": false,
         "assets": [
@@ -1305,7 +1305,7 @@
           {
             "name": "latest.json",
             "size": 1960,
-            "download_count": 500,
+            "download_count": 501,
             "url": "https://github.com/bijinfeng/hongguo-tv/releases/download/v0.1.15/latest.json"
           },
           {
@@ -1329,7 +1329,7 @@
           {
             "name": "tv-latest.json",
             "size": 1695,
-            "download_count": 441,
+            "download_count": 442,
             "url": "https://github.com/bijinfeng/hongguo-tv/releases/download/v0.1.15/tv-latest.json"
           },
           {
@@ -1490,7 +1490,7 @@
       "latest_release": {
         "tag": "v1.1.4",
         "published_at": "2026-12-22T17:06:44Z",
-        "is_new": true,
+        "is_new": false,
         "prerelease": false,
         "draft": false,
         "assets": [
@@ -2188,7 +2188,7 @@
       "full_name": "Sxuan-Coder/open-apex-drama",
       "owner": "Sxuan-Coder",
       "description": "多端都能看的水果短剧客户端，免登录、免广告，支持真人剧、漫剧等，给你一流的播放体验。支持Windows、MacOS、Linux和安卓、IOS多端播放。ApexDrama(Apexduanju)",
-      "stars": 915,
+      "stars": 916,
       "forks": 131,
       "language": "Dart",
       "repo_kind": "MIXED",
@@ -3451,7 +3451,7 @@
       "repo_kind": "SOURCE",
       "source": "discovered",
       "pushed_at": "2026-12-22T01:03:03Z",
-      "gap_days": 0.8,
+      "gap_days": 0.9,
       "state": "ACTIVE",
       "last_notified_pushed_at": null,
       "latest_release": null,
@@ -5900,7 +5900,7 @@
           {
             "name": "guoapp-2.0.7+119-pre.20261218.a82a327-arm64-v8a.apk",
             "size": 44086993,
-            "download_count": 2028,
+            "download_count": 2029,
             "url": "https://github.com/Xanerix/guoapp/releases/download/app-pre-release/guoapp-2.0.7%2B119-pre.20261218.a82a327-arm64-v8a.apk"
           },
           {
@@ -8345,7 +8345,7 @@
       "published_at": "2026-12-22T17:06:44Z",
       "body": "### 本版要点\n- Release v1.1.4: split playback modules, harden route relay, bump version.\n- 刷剧和详情播放状态拆到独立模块，评分和线路面板独立\n- 封面加载、首页缓存和官网首页解析拆出，登录校验回到 auth\n- 线路中转拦截采集客户端并按 IP 限流，健康检查不再暴露上游\n\n### 说明\n- 版本号：1.1.4（1104）\n- 近些年的手机安装 HGV8a.apk；较老的 32 位机型安装 HGV7a.apk",
       "html_url": "https://github.com/bei123/Huangguo-Short-Drama-App/releases/tag/v1.1.4",
-      "is_new": true,
+      "is_new": false,
       "prerelease": false
     },
     {
@@ -8369,7 +8369,7 @@
       "published_at": "2026-12-22T16:17:16Z",
       "body": "**Full Changelog**: https://github.com/bobvane/hongguo-tv/compare/v0.8.13...v0.8.14",
       "html_url": "https://github.com/bobvane/hongguo-tv/releases/tag/v0.8.14",
-      "is_new": true,
+      "is_new": false,
       "prerelease": false
     },
     {
@@ -8381,7 +8381,7 @@
       "published_at": "2026-12-22T16:08:28Z",
       "body": "果映 TV 0.1.46 更新说明\n\n- 末集结束时补查或等待下一季，并提示跨季连播开关状态\n- 丢弃同一页面已被替换的请求回调并释放过期资源\n- 精简收藏、历史、预约和排行榜顶部布局，扩大作品展示区\n- 观看历史改为连续滚动并按需追加云端记录\n- 将首页续看移至分类栏并改善账户历史末集判定和筛选计数\n- 增加首页续播、历史筛选、数字选集直接播放和快进步长设置\n\n支持 Android 6.0 及以上；保持新包名与原签名，同包名旧版可覆盖更新并保留数据。",
       "html_url": "https://github.com/tsukiyo-zero/hongguoTV/releases/tag/kotlin-v0.1.46",
-      "is_new": true,
+      "is_new": false,
       "prerelease": false
     },
     {
@@ -8713,6 +8713,38 @@
     {
       "full_name": "autobcb/fqnovel-unidbg",
       "reason": "超过 90 天无推送（334 天）"
+    },
+    {
+      "full_name": "510790312-qq/xiaoduanju",
+      "reason": "未命中安卓客户端信号（严格只留安卓）"
+    },
+    {
+      "full_name": "laimao570/maoguo",
+      "reason": "未命中安卓客户端信号（严格只留安卓）"
+    },
+    {
+      "full_name": "ICHI0221/ai-short-drama-director",
+      "reason": "命中排除词「ai短剧」（非取流/解密方向）"
+    },
+    {
+      "full_name": "Guanqi-Li/scripting-18mh",
+      "reason": "未命中安卓客户端信号（严格只留安卓）"
+    },
+    {
+      "full_name": "Arkbiubiubiu/kaixinguo",
+      "reason": "未命中安卓客户端信号（严格只留安卓）"
+    },
+    {
+      "full_name": "YYC-Cube/YYC3-Drama-Verse-Mobile",
+      "reason": "未命中安卓客户端信号（严格只留安卓）"
+    },
+    {
+      "full_name": "cjm2004/fnmedia-ext-turbo",
+      "reason": "未命中安卓客户端信号（严格只留安卓）"
+    },
+    {
+      "full_name": "Xg-ju/AidenK",
+      "reason": "未命中安卓客户端信号（严格只留安卓）"
     },
     {
       "full_name": "jiaguoliang2022/hongguo",
