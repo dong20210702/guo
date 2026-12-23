@@ -107,3 +107,22 @@ data class RateLimitSampleEntity(
     val graphqlCost: Int? = null,
     val source: String = "",
 )
+
+/**
+ * 内置下载历史：按 url 去重，记录最后一次下载结果及其来源仓库。
+ * [repoId] 是仓库的 databaseId，点击历史项直接跳 App 内详情页；
+ * [filePath] 指向私有 filesDir/downloads/ 下的文件，若被系统清理则安装按钮自动隐藏。
+ */
+@Entity(tableName = "download_history")
+data class DownloadHistoryEntity(
+    @PrimaryKey val url: String,
+    val name: String,
+    val repoId: Long? = null,
+    val repoFullName: String? = null,
+    /** DONE / FAILED / CANCELLED，与 DownloadStatus 对应。 */
+    val status: String = "DONE",
+    val isApk: Boolean = false,
+    val sizeBytes: Long = 0L,
+    val filePath: String? = null,
+    val downloadedAt: Long = System.currentTimeMillis(),
+)

@@ -236,7 +236,7 @@ fun DetailScreen(
                     assets = release.assets,
                     downloads = downloads,
                     onCopy = { label, url -> viewModel.copy(label, url) },
-                    onDownload = { url, name -> viewModel.download(url, name) },
+                    onDownload = { url, name -> viewModel.download(url, name, repo.databaseId, repo.fullName) },
                     onCancel = { url -> viewModel.cancelDownload(url) },
                     onInstall = { task -> installApk(context, task) },
                 )

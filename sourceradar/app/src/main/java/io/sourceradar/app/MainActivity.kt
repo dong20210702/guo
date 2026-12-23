@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.AlertDialog
@@ -37,8 +38,11 @@ import io.sourceradar.core.data.BackgroundScheduler
 import io.sourceradar.core.data.CheckFrequency
 import io.sourceradar.core.data.RepoCatalogRepository
 import io.sourceradar.core.data.UpdateNotifier
+import io.sourceradar.core.model.SubscriptionLinks
 import io.sourceradar.feature.detail.DetailScreen
 import io.sourceradar.feature.detail.DetailViewModel
+import io.sourceradar.feature.detail.DownloadHistoryScreen
+import io.sourceradar.feature.detail.DownloadHistoryViewModel
 import io.sourceradar.feature.detail.ReleaseDetailScreen
 import io.sourceradar.feature.list.DiscoverScreen
 import io.sourceradar.feature.list.DiscoverViewModel
@@ -134,6 +138,7 @@ private sealed interface Screen {
     data object Groups : Screen
     data object Quota : Screen
     data object Diagnostics : Screen
+    data object DownloadHistory : Screen
     /** App 内发布详情：带快照里的 notes 摘要先铺屏，再拉全文与附件。 */
     data class Release(
         val repoId: Long,
@@ -150,7 +155,8 @@ private fun SourceRadarApp(
     onOpenNotificationSettings: () -> Unit,
     onExit: () -> Unit,
 ) {
-    val context = LocalContext.current.applicationContext
+    val activityContext = LocalContext.current
+    val context = activityContext.applicationContext
     val catalog = remember { RepoCatalogRepository.get(context) }
 
     // ---- 返回栈 ----
@@ -204,6 +210,12 @@ private fun SourceRadarApp(
                     verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp),
                 ) {
                     FloatingActionButton(
+                        onClick = { go(Screen.DownloadHistory) },
+                        modifier = Modifier.align(Alignment.End),
+                    ) {
+                        Icon(Icons.Filled.History, contentDescription = "下载历史")
+                    }
+                    FloatingActionButton(
                         onClick = { go(Screen.Settings) },
                         modifier = Modifier.align(Alignment.End),
                     ) {
@@ -242,7 +254,7 @@ private fun SourceRadarApp(
                 downloads = detailVm.downloads,
                 onBack = { back() },
                 onCopy = { label, url -> detailVm.copy(label, url) },
-                onDownload = { url, name -> detailVm.download(url, name) },
+                onDownload = { url, name -> detailVm.download(url, name, screen.repoId, screen.fullName) },
                 onCancel = { url -> detailVm.cancelDownload(url) },
                 onInstall = { task -> detailVm.install(task) },
             )
@@ -268,6 +280,36 @@ private fun SourceRadarApp(
                 onOpenGroups = { go(Screen.Groups) },
                 onOpenDiscover = { go(Screen.Discover) },
                 onOpenDiagnostics = { go(Screen.Diagnostics) },
+                onOpenDownloadHistory = { go(Screen.DownloadHistory) },
+            )
+        }
+
+        Screen.DownloadHistory -> {
+            val vm: DownloadHistoryViewModel = viewModel()
+            DownloadHistoryScreen(
+                viewModel = vm,
+                onBack = { back() },
+                onOpenRepo = { repoId, fullName ->
+                    if (repoId != null && catalog.findById(repoId) != null) {
+                        go(Screen.Detail(repoId))
+                    } else {
+                        // 仓库已从索引移除时用 owner/name 兜底打开 GitHub 页面，不让点击落空。
+                        val url = fullName
+                            ?.takeIf { it.count { c -> c == '/' } == 1 && !it.startsWith("/") && !it.endsWith("/") }
+                            ?.let { "https://github.com/$it" }
+                        if (url != null && SubscriptionLinks.isSafeHttpUrl(url)) {
+                            runCatching {
+                                activityContext.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                            }
+                        } else {
+                            android.widget.Toast.makeText(
+                                activityContext,
+                                "该仓库已不在当前索引中",
+                                android.widget.Toast.LENGTH_SHORT,
+                            ).show()
+                        }
+                    }
+                },
             )
         }
 

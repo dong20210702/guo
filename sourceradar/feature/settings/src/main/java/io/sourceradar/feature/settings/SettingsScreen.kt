@@ -58,6 +58,7 @@ fun SettingsScreen(
     onOpenGroups: () -> Unit,
     onOpenDiscover: () -> Unit,
     onOpenDiagnostics: () -> Unit,
+    onOpenDownloadHistory: () -> Unit,
 ) {
     val frequencies = listOf(
         CheckFrequency.OFF to "关闭",
@@ -220,6 +221,10 @@ fun SettingsScreen(
             Spacer(Modifier.height(8.dp))
             Button(onClick = onOpenGroups, modifier = Modifier.fillMaxWidth()) {
                 Text("仓库分组与静音通知")
+            }
+            Spacer(Modifier.height(8.dp))
+            Button(onClick = onOpenDownloadHistory, modifier = Modifier.fillMaxWidth()) {
+                Text("下载历史（点击记录直达仓库）")
             }
             Spacer(Modifier.height(8.dp))
             TextButton(onClick = onOpenDiscover, modifier = Modifier.fillMaxWidth()) {

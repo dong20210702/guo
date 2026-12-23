@@ -62,13 +62,19 @@ class Downloader private constructor(context: Context) {
     val tasks: StateFlow<Map<String, DownloadTask>> = _tasks.asStateFlow()
 
     /** 同一 url 正在下载时不重复启动；DONE/FAILED/CANCELLED 后再点会重新开始。 */
-    fun enqueue(url: String, name: String, isApk: Boolean) {
+    fun enqueue(
+        url: String,
+        name: String,
+        isApk: Boolean,
+        repoId: Long? = null,
+        repoFullName: String? = null,
+    ) {
         val key = url
         if (jobs[key]?.isActive == true) return
         cancelled.remove(key)
         val safeName = sanitize(name)
         val job = scope.launch {
-            run(url, safeName, isApk)
+            run(url, safeName, isApk, repoId, repoFullName)
         }
         jobs[key] = job
     }
@@ -83,8 +89,15 @@ class Downloader private constructor(context: Context) {
         }
     }
 
-    private suspend fun run(url: String, name: String, isApk: Boolean) = withContext(Dispatchers.IO) {
-        publish(url, name, DownloadStatus.RUNNING, isApk = isApk)
+    private suspend fun run(
+        url: String,
+        name: String,
+        isApk: Boolean,
+        repoId: Long?,
+        repoFullName: String?,
+    ) = withContext(Dispatchers.IO) {
+        val ref = RepoRef(repoId, repoFullName)
+        publish(url, name, DownloadStatus.RUNNING, isApk = isApk, ref = ref)
         val target = File(dir, name)
 
         try {
@@ -110,7 +123,7 @@ class Downloader private constructor(context: Context) {
             val supportsRange = probe.second
             if (total <= 0L) throw IllegalStateException("无法获取文件大小")
 
-            publish(url, name, DownloadStatus.RUNNING, total = total, isApk = isApk)
+            publish(url, name, DownloadStatus.RUNNING, total = total, isApk = isApk, ref = ref)
 
             // 目标文件先按总大小占好位；RandomAccessFile.setLength 不会真的写完磁盘。
             val raf = RandomAccessFile(target, "rw")
@@ -122,9 +135,9 @@ class Downloader private constructor(context: Context) {
 
             val done = AtomicLong(0L)
             if (supportsRange && total >= MIN_MULTI_SIZE) {
-                multiPart(url, total, name, done, isApk)
+                multiPart(url, total, name, done, isApk, ref)
             } else {
-                singlePart(url, total, name, done, isApk)
+                singlePart(url, total, name, done, isApk, ref)
             }
 
             // 校验：实际字节数必须与探测值一致，否则宁可判失败也不给「安装」按钮
@@ -133,10 +146,13 @@ class Downloader private constructor(context: Context) {
                 target.delete()
                 throw IllegalStateException("文件不完整（${actual}/${total} 字节）")
             }
-            publish(url, name, DownloadStatus.DONE, done.get(), total, 100, file = target, isApk = isApk)
+            publish(
+                url, name, DownloadStatus.DONE, done.get(), total, 100,
+                file = target, isApk = isApk, ref = ref,
+            )
         } catch (t: Throwable) {
             if (isCancelled(url, name)) {
-                publish(url, name, DownloadStatus.CANCELLED, error = "已取消", isApk = isApk)
+                publish(url, name, DownloadStatus.CANCELLED, error = "已取消", isApk = isApk, ref = ref)
             } else {
                 // 失败不删文件：下次重下会 setLength 覆盖，避免半截文件被误安装
                 val msg = when (t) {
@@ -144,7 +160,7 @@ class Downloader private constructor(context: Context) {
                     is IllegalStateException -> t.message ?: "下载失败"
                     else -> t.message ?: "下载失败"
                 }
-                publish(url, name, DownloadStatus.FAILED, error = msg, isApk = isApk)
+                publish(url, name, DownloadStatus.FAILED, error = msg, isApk = isApk, ref = ref)
             }
         } finally {
             jobs.remove(url)
@@ -158,6 +174,7 @@ class Downloader private constructor(context: Context) {
         name: String,
         done: AtomicLong,
         isApk: Boolean,
+        ref: RepoRef,
     ) = coroutineScope {
         val partSize = total / PARTS
         val ranges = (0 until PARTS).map { i ->
@@ -186,7 +203,7 @@ class Downloader private constructor(context: Context) {
                                 raf.write(buf, 0, read)
                                 written += read
                                 val now = done.addAndGet(read.toLong())
-                                publishProgress(url, name, now, total, isApk)
+                                publishProgress(url, name, now, total, isApk, ref)
                             }
                             if (written != end - start + 1) {
                                 throw IllegalStateException("分段长度不符（$start-$end）")
@@ -205,6 +222,7 @@ class Downloader private constructor(context: Context) {
         name: String,
         done: AtomicLong,
         isApk: Boolean,
+        ref: RepoRef,
     ) = withContext(Dispatchers.IO) {
         val request = Request.Builder().url(url).build()
         client.newCall(request).execute().use { resp ->
@@ -220,7 +238,7 @@ class Downloader private constructor(context: Context) {
                         if (!coroutineContext.isActive) return@withContext
                         raf.write(buf, 0, read)
                         val now = done.addAndGet(read.toLong())
-                        publishProgress(url, name, now, total, isApk)
+                        publishProgress(url, name, now, total, isApk, ref)
                     }
                 }
             }
@@ -237,24 +255,43 @@ class Downloader private constructor(context: Context) {
         error: String? = null,
         file: File? = null,
         isApk: Boolean = false,
+        ref: RepoRef = RepoRef(null, null),
     ) {
         _tasks.update { current ->
-            current + (url to DownloadTask(url, name, status, downloaded, total, progress, error, file, isApk))
+            current + (
+                url to DownloadTask(
+                    url, name, status, downloaded, total, progress, error, file, isApk,
+                    ref.repoId, ref.repoFullName,
+                )
+            )
         }
     }
 
-    private fun publishProgress(url: String, name: String, downloaded: Long, total: Long, isApk: Boolean) {
+    private fun publishProgress(
+        url: String,
+        name: String,
+        downloaded: Long,
+        total: Long,
+        isApk: Boolean,
+        ref: RepoRef,
+    ) {
         if (cancelled.contains(url)) return
         val pct = if (total > 0) ((downloaded * 100) / total).toInt().coerceIn(0, 100) else 0
         // 每段每次 write 都会调一次，节流到 1% 粒度，避免刷新过于频繁
         val prev = _tasks.value[url]?.progress ?: -1
         if (pct == prev && pct != 100) return
         _tasks.update { current ->
-            val t = current[url] ?: DownloadTask(url, name, DownloadStatus.RUNNING, isApk = isApk)
+            val t = current[url] ?: DownloadTask(
+                url, name, DownloadStatus.RUNNING, isApk = isApk,
+                repoId = ref.repoId, repoFullName = ref.repoFullName,
+            )
             if (t.status != DownloadStatus.RUNNING) current
             else current + (url to t.copy(downloaded = downloaded, total = total, progress = pct))
         }
     }
+
+    /** 下载任务的来源仓库，随任务流透传给历史记录模块。 */
+    private data class RepoRef(val repoId: Long?, val repoFullName: String?)
 
     private fun isCancelled(url: String, name: String): Boolean = cancelled.contains(url)
 

@@ -23,6 +23,9 @@ data class DownloadTask(
     val error: String? = null,
     val file: File? = null,
     val isApk: Boolean = false,
+    /** 来源仓库：供下载历史直接跳回仓库详情页。 */
+    val repoId: Long? = null,
+    val repoFullName: String? = null,
 ) {
     val isActive: Boolean get() = status == DownloadStatus.RUNNING
 }

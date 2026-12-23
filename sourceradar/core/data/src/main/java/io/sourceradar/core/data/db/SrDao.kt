@@ -118,4 +118,18 @@ interface SrDao {
 
     @Query("DELETE FROM rate_limit_samples WHERE capturedAt < :before")
     suspend fun pruneRateSamples(before: Long)
+
+    // ---- 下载历史 ----
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertDownloadHistory(entity: DownloadHistoryEntity)
+
+    @Query("SELECT * FROM download_history ORDER BY downloadedAt DESC LIMIT 200")
+    fun observeDownloadHistory(): Flow<List<DownloadHistoryEntity>>
+
+    @Query("DELETE FROM download_history WHERE url = :url")
+    suspend fun deleteDownloadHistory(url: String)
+
+    @Query("DELETE FROM download_history")
+    suspend fun clearDownloadHistory()
 }

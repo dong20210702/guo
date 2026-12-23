@@ -7,6 +7,7 @@ import android.widget.Toast
 import androidx.core.content.getSystemService
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import io.sourceradar.core.data.DownloadHistoryStore
 import io.sourceradar.core.data.RepoCatalogRepository
 import io.sourceradar.core.model.CommitDetail
 import io.sourceradar.core.model.Repo
@@ -37,6 +38,10 @@ data class DetailUiState(
 class DetailViewModel(app: Application) : AndroidViewModel(app) {
     private val catalog = RepoCatalogRepository.get(app)
     private val downloader = Downloader.get(app)
+    init {
+        // 先启动历史监听，保证任何一次下载进入终态都能落库。
+        DownloadHistoryStore.get(app)
+    }
     private val _uiState = MutableStateFlow(DetailUiState())
     val uiState: StateFlow<DetailUiState> = _uiState.asStateFlow()
 
@@ -128,13 +133,13 @@ class DetailViewModel(app: Application) : AndroidViewModel(app) {
      * 内置多线程下载（替代系统 DownloadManager）。
      * 只接受 http(s) 直链；同一链接重复点不重复启动；进度经 [downloads] 实时下发。
      */
-    fun download(url: String, name: String) {
+    fun download(url: String, name: String, repoId: Long? = null, repoFullName: String? = null) {
         if (!SubscriptionLinks.isSafeHttpUrl(url)) {
             toast("已拦截不安全链接")
             return
         }
         val isApk = name.lowercase().endsWith(".apk")
-        downloader.enqueue(url, name, isApk)
+        downloader.enqueue(url, name, isApk, repoId, repoFullName)
         toast("开始下载：4 线程加速")
     }
 

@@ -17,8 +17,9 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         RepoGroupEntity::class,
         RepoGroupMemberEntity::class,
         RateLimitSampleEntity::class,
+        DownloadHistoryEntity::class,
     ],
-    version = 3,
+    version = 4,
     exportSchema = false,
 )
 abstract class SrDatabase : RoomDatabase() {
@@ -107,13 +108,35 @@ abstract class SrDatabase : RoomDatabase() {
             }
         }
 
+        /** v3 → v4：内置多线程下载器的下载历史表。 */
+        val MIGRATION_3_4 = object : Migration(3, 4) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS `download_history` (
+                        `url` TEXT NOT NULL,
+                        `name` TEXT NOT NULL,
+                        `repoId` INTEGER,
+                        `repoFullName` TEXT,
+                        `status` TEXT NOT NULL,
+                        `isApk` INTEGER NOT NULL,
+                        `sizeBytes` INTEGER NOT NULL,
+                        `filePath` TEXT,
+                        `downloadedAt` INTEGER NOT NULL,
+                        PRIMARY KEY(`url`)
+                    )
+                    """.trimIndent(),
+                )
+            }
+        }
+
         fun get(context: Context): SrDatabase = instance ?: synchronized(this) {
             instance ?: Room.databaseBuilder(
                 context.applicationContext,
                 SrDatabase::class.java,
                 "sourceradar.db",
             )
-                .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
                 .build().also { instance = it }
         }
     }
