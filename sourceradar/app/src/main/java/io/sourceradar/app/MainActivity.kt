@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.AlertDialog
@@ -193,6 +192,7 @@ private fun SourceRadarApp(
                     onOpenDetail = { id -> go(Screen.Detail(id)) },
                     onOpenDiscover = { go(Screen.Discover) },
                     onOpenManage = { go(Screen.Manage) },
+                    onOpenDownloads = { go(Screen.DownloadHistory) },
                     onOpenRelease = { event ->
                         go(
                             Screen.Release(
@@ -209,12 +209,6 @@ private fun SourceRadarApp(
                     modifier = Modifier.align(Alignment.BottomEnd).padding(16.dp),
                     verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp),
                 ) {
-                    FloatingActionButton(
-                        onClick = { go(Screen.DownloadHistory) },
-                        modifier = Modifier.align(Alignment.End),
-                    ) {
-                        Icon(Icons.Filled.History, contentDescription = "下载历史")
-                    }
                     FloatingActionButton(
                         onClick = { go(Screen.Settings) },
                         modifier = Modifier.align(Alignment.End),
@@ -280,7 +274,6 @@ private fun SourceRadarApp(
                 onOpenGroups = { go(Screen.Groups) },
                 onOpenDiscover = { go(Screen.Discover) },
                 onOpenDiagnostics = { go(Screen.Diagnostics) },
-                onOpenDownloadHistory = { go(Screen.DownloadHistory) },
             )
         }
 

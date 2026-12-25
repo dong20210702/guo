@@ -12,6 +12,8 @@ import io.sourceradar.core.model.RepoGroup
 import io.sourceradar.core.model.RepoStatus
 import io.sourceradar.core.model.TechTier
 import io.sourceradar.core.model.status
+import io.sourceradar.core.network.DownloadTask
+import io.sourceradar.core.network.Downloader
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -68,6 +70,9 @@ data class HomeUiState(
 class HomeViewModel(app: Application) : AndroidViewModel(app) {
 
     private val catalog = RepoCatalogRepository.get(app)
+
+    /** 内置下载器实时任务：供首页右上角下载图标显示进行中角标。 */
+    val downloads: StateFlow<Map<String, DownloadTask>> = Downloader.get(app).tasks
 
     private val _query = MutableStateFlow("")
     private val _filter = MutableStateFlow(HomeFilter.ALL)

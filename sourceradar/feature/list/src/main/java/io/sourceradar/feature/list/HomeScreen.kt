@@ -22,6 +22,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Star
@@ -72,6 +73,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import io.sourceradar.core.network.ApiError
+import io.sourceradar.core.network.DownloadStatus
 import io.sourceradar.core.model.LinkedState
 import io.sourceradar.core.model.ReleaseEvent
 import io.sourceradar.core.model.Repo
@@ -94,10 +96,14 @@ fun HomeScreen(
     onOpenDetail: (Long) -> Unit,
     onOpenDiscover: () -> Unit,
     onOpenManage: () -> Unit,
+    /** 顶栏右上角下载图标：进入下载中心（实时进度 + 历史）。 */
+    onOpenDownloads: () -> Unit = {},
     /** 点「查看发布详情 ›」：进 App 内发布详情页，不再弹外部打开方式 chooser。 */
     onOpenRelease: (ReleaseEvent) -> Unit = {},
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val downloads by viewModel.downloads.collectAsStateWithLifecycle()
+    val activeDownloadCount = downloads.values.count { it.status == DownloadStatus.RUNNING }
     val pullState = rememberPullToRefreshState()
     val releaseListState = rememberLazyListState()
     val repoListState = rememberLazyListState()
@@ -145,6 +151,21 @@ fun HomeScreen(
                         else MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(end = 8.dp),
                     )
+                    IconButton(onClick = onOpenDownloads) {
+                        Box {
+                            Icon(Icons.Filled.Download, contentDescription = "下载与历史")
+                            if (activeDownloadCount > 0) {
+                                // 有任务在跑时给个红点，首页不用进下载页也知道进度在走
+                                Box(
+                                    modifier = Modifier
+                                        .align(Alignment.TopEnd)
+                                        .size(8.dp)
+                                        .clip(CircleShape)
+                                        .background(MaterialTheme.colorScheme.error),
+                                )
+                            }
+                        }
+                    }
                     IconButton(onClick = onOpenDiscover) {
                         Icon(Icons.Filled.Public, contentDescription = "增量发现")
                     }

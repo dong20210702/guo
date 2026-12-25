@@ -18,6 +18,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.OpenInNew
@@ -26,6 +27,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -50,6 +52,7 @@ import io.sourceradar.core.data.DownloadHistoryStore
 import io.sourceradar.core.data.db.DownloadHistoryEntity
 import io.sourceradar.core.network.DownloadStatus
 import io.sourceradar.core.network.DownloadTask
+import io.sourceradar.core.network.Downloader
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
@@ -61,9 +64,15 @@ import java.util.Locale
 
 class DownloadHistoryViewModel(app: Application) : AndroidViewModel(app) {
     private val store = DownloadHistoryStore.get(app)
+    private val downloader = Downloader.get(app)
 
     val history: StateFlow<List<DownloadHistoryEntity>> = store.history
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+
+    /** 内置下载器实时任务：进入本页即可看到正在下载的任务进度。 */
+    val downloads: StateFlow<Map<String, DownloadTask>> = downloader.tasks
+
+    fun cancel(url: String) = downloader.cancel(url)
 
     fun delete(url: String) = viewModelScope.launch { store.delete(url) }
 
@@ -97,7 +106,8 @@ class DownloadHistoryViewModel(app: Application) : AndroidViewModel(app) {
 }
 
 /**
- * 下载历史：记录内置下载器的每一次终态结果，点条目直达来源仓库详情页。
+ * 下载中心：顶部展示进行中任务的实时进度，下方是持久化下载历史。
+ * 点任意进行中任务或历史记录，都直达来源仓库详情页。
  *
  * [onOpenRepo] 第一个参数是仓库 databaseId，第二个是 owner/name；
  * MainActivity 优先在 App 内打开仓库详情，若仓库已从索引移除则回退到 GitHub 网页。
@@ -110,11 +120,13 @@ fun DownloadHistoryScreen(
     onOpenRepo: (Long?, String?) -> Unit,
 ) {
     val items by viewModel.history.collectAsStateWithLifecycle()
+    val tasks by viewModel.downloads.collectAsStateWithLifecycle()
+    val running = tasks.values.filter { it.status == DownloadStatus.RUNNING }
 
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("下载历史") },
+                title = { Text("下载") },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "返回")
@@ -123,7 +135,7 @@ fun DownloadHistoryScreen(
                 actions = {
                     if (items.isNotEmpty()) {
                         TextButton(onClick = viewModel::clear) {
-                            Text("清空", fontSize = 12.sp)
+                            Text("清空历史", fontSize = 12.sp)
                         }
                     }
                 },
@@ -137,35 +149,62 @@ fun DownloadHistoryScreen(
                 .padding(horizontal = 12.dp),
         ) {
             Text(
-                "点击任意记录可直接跳转到对应仓库；已下载的 APK 若文件仍在，可点「安装」直接重装。",
+                "进行中的任务实时显示进度；完成后进入历史，点任意记录直达对应仓库。",
                 fontSize = 11.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = 8.dp, bottom = 8.dp),
             )
-            if (items.isEmpty()) {
-                Column(
-                    modifier = Modifier.fillMaxSize().padding(bottom = 64.dp),
-                    verticalArrangement = Arrangement.Center,
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    Icon(
-                        Icons.Filled.History,
-                        contentDescription = null,
-                        modifier = Modifier.size(48.dp),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    Spacer(Modifier.height(12.dp))
-                    Text("还没有下载记录", fontSize = 14.sp, fontWeight = FontWeight.Bold)
-                    Spacer(Modifier.height(4.dp))
-                    Text(
-                        "在仓库详情页下载 Release 附件后，记录会保留在这里。",
-                        fontSize = 12.sp,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+            LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (running.isNotEmpty()) {
+                    item {
+                        Text(
+                            "进行中（${running.size}）",
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.primary,
+                        )
+                    }
+                    items(running, key = { "run:${it.url}" }) { task ->
+                        RunningTaskRow(
+                            task = task,
+                            onCancel = { viewModel.cancel(task.url) },
+                            onOpenRepo = { onOpenRepo(task.repoId, task.repoFullName) },
+                        )
+                    }
+                    item { Spacer(Modifier.height(8.dp)) }
                 }
-            } else {
-                LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    items(items, key = { it.url }) { item ->
+                if (items.isEmpty() && running.isEmpty()) {
+                    item {
+                        Column(
+                            modifier = Modifier.fillMaxWidth().padding(top = 72.dp),
+                            verticalArrangement = Arrangement.Center,
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                        ) {
+                            Icon(
+                                Icons.Filled.History,
+                                contentDescription = null,
+                                modifier = Modifier.size(48.dp),
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            Spacer(Modifier.height(12.dp))
+                            Text("还没有下载记录", fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                            Spacer(Modifier.height(4.dp))
+                            Text(
+                                "在仓库详情页下载 Release 附件后，进度与记录都会显示在这里。",
+                                fontSize = 12.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
+                } else if (items.isNotEmpty()) {
+                    item {
+                        Text(
+                            "下载历史（${items.size}）",
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Bold,
+                        )
+                    }
+                    items(items, key = { "hist:${it.url}" }) { item ->
                         HistoryRow(
                             item = item,
                             onOpenRepo = { onOpenRepo(item.repoId, item.repoFullName) },
@@ -173,7 +212,70 @@ fun DownloadHistoryScreen(
                             onDelete = { viewModel.delete(item.url) },
                         )
                     }
-                    item { Spacer(Modifier.height(24.dp)) }
+                }
+                item { Spacer(Modifier.height(24.dp)) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun RunningTaskRow(
+    task: DownloadTask,
+    onCancel: () -> Unit,
+    onOpenRepo: () -> Unit,
+) {
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(10.dp))
+            .clickable(onClick = onOpenRepo),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
+    ) {
+        Column(Modifier.padding(12.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    task.name,
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f),
+                )
+                Spacer(Modifier.width(8.dp))
+                Text("${task.progress}%", fontSize = 12.sp, color = MaterialTheme.colorScheme.primary)
+                IconButton(onClick = onCancel, modifier = Modifier.size(32.dp)) {
+                    Icon(
+                        Icons.Filled.Close,
+                        contentDescription = "取消下载",
+                        modifier = Modifier.size(16.dp),
+                    )
+                }
+            }
+            Spacer(Modifier.height(6.dp))
+            LinearProgressIndicator(
+                progress = { task.progress / 100f },
+                modifier = Modifier.fillMaxWidth().height(5.dp),
+            )
+            Spacer(Modifier.height(6.dp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    "已下 ${formatHistorySize(task.downloaded)} / ${formatHistorySize(task.total)}（4 线程）",
+                    fontSize = 10.sp,
+                    fontFamily = FontFamily.Monospace,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                    modifier = Modifier.weight(1f),
+                )
+                val repoName = task.repoFullName
+                if (repoName != null) {
+                    Text(
+                        repoName,
+                        fontSize = 10.sp,
+                        color = MaterialTheme.colorScheme.primary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.padding(start = 8.dp),
+                    )
                 }
             }
         }
