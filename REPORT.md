@@ -1,12 +1,12 @@
-# 源追踪日报 · 2026-12-29 02:55
+# 源追踪日报 · 2026-12-29 03:02
 
-> 数据截至 2026-12-29 02:55（北京时间）｜ 70 个仓库 · 6 个有新 Release
+> 数据截至 2026-12-29 03:02（北京时间）｜ 70 个仓库 · 0 个有新 Release
 
 ## 🔴 需要立刻看（P0 命中 / 复活）
 
 ### gybeyond1/Veyra  ★306  Java
 - 12-28 23:21 更新 · 最近提交：`v0.31.364 curl加-q不读用户配置 + 后端版本过低提示 + HEVC首帧看门狗 (issue #40)`
-- 最新版本：`v0.31.364`（新） · 12-28 23:25
+- 最新版本：`v0.31.364` · 12-28 23:25
 - 🎯 命中：`取流`
 - 能力相关：`下载` `缓存` `签名`
 - 去看：https://github.com/gybeyond1/Veyra/commits
@@ -142,25 +142,23 @@
 
 ## 🟡 有新版本
 
-| 仓库 | 新 tag | 产物 | 时间 |
-|---|---|---|---|
-| [seanshigit/hongguoTV-livingroom](https://github.com/seanshigit/hongguoTV-livingroom/releases) | `tv-v0.14.46-local` | `hongguotv-0.14.46-local-android8.apk`, `update.json` | 12-29 02:11 |
-| [N3urda/hongguoTV](https://github.com/N3urda/hongguoTV/releases) | `kotlin-v0.16.38` | `hongguotv-kotlin-0.16.38-android5.apk`, `hongguotv-kotlin-0.16.38-android6-arm32-v7a.apk` 等 7 个 | 12-28 22:58 |
-| [gybeyond1/Veyra](https://github.com/gybeyond1/Veyra/releases) | `v0.31.364` | `Veyra-Android-TV-Pad-0.31.364.apk`, `veyra-backend-0.31.364-amd64.tar.gz` 等 6 个 | 12-28 23:25 |
-| [tsukiyo-zero/hongguoTV](https://github.com/tsukiyo-zero/hongguoTV/releases) | `kotlin-v0.2.0` | `hongguotv-kotlin-0.2.0-android6.apk`, `release-notes.md` 等 3 个 | 12-28 16:42 |
-| [clowndest-svg/HongGuoWuGuangGang](https://github.com/clowndest-svg/HongGuoWuGuangGang/releases) | `desktop-v1.0.18` | `hongguotv-desktop-1.0.18-win64.exe` | 12-28 17:44 |
-| [a312354805/hongguo-desktop](https://github.com/a312354805/hongguo-desktop/releases) | `v1.1.87` | `hongguo-desktop-1.1.87-remote-signing-x64-setup.exe`, `hongguo-desktop-1.1.87-remote-signing-x64-setup.exe.sig` 等 3 个 | 12-28 16:36 |
+本轮没有新 Release。
 
 ## ⚪ 其余动态
 
 - 02:45 · [ch6vip/novel-sound](https://github.com/ch6vip/novel-sound) · 2288★ · Dart · 最近：`Merge pull request #1036 from ch6vip/ci/pr-scope-report`
 - 02:36 · [xycvip/HongGuoTV](https://github.com/xycvip/HongGuoTV) · 54★ · Kotlin · 最近：`fix(lan): 恢复自动同步双向回发并保持自动静默、手动提示`
+- 02:11 · [seanshigit/hongguoTV-livingroom](https://github.com/seanshigit/hongguoTV-livingroom) · 22★ · Kotlin · 最近：`feat(tv): zero-jank RecyclerView waterfall switching, rich …`
 - 00:52 · [Sxuan-Coder/open-apex-drama](https://github.com/Sxuan-Coder/open-apex-drama) · 975★ · Dart · 最近：`Merge pull request #176 from Sxuan-Coder/fix/tv-textfield-a…`
+- 00:30 · [N3urda/hongguoTV](https://github.com/N3urda/hongguoTV) · 3055★ · Kotlin · 最近：`Merge pull request #237 from N3urda/release/0.16.38`
 - 12-28 23:40 · [aston314/hongguo-tv](https://github.com/aston314/hongguo-tv) · 134★ · JavaScript · 最近：`feat: add artwork-only focus scale and scrollport clearance`
+- 12-28 22:41 · [tsukiyo-zero/hongguoTV](https://github.com/tsukiyo-zero/hongguoTV) · 399★ · Kotlin · 最近：`chore: 合入 TV 0.2.0 正式发布准备`
 - 12-28 22:31 · [Xanerix/guoapp](https://github.com/Xanerix/guoapp) · 5156★ · Dart · 最近：`fix(playback): 优化 ExoPlayer 连播预加载复用和队列切集起播恢复（#379）`
 - 12-28 21:43 · [bijinfeng/hongguo-tv](https://github.com/bijinfeng/hongguo-tv) · 3★ · Rust · 最近：`feat(mobile): improve touch baseline, landscape layouts and…`
 - 12-28 18:26 · [sfytj/hongguo-konglong](https://github.com/sfytj/hongguo-konglong) · 33★ · Dart · 最近：`Update README.md`
+- 12-28 17:44 · [clowndest-svg/HongGuoWuGuangGang](https://github.com/clowndest-svg/HongGuoWuGuangGang) · 1★ · Kotlin · 最近：`feat: 全平台安全稳播深度加固、跨端能力统一与桌面端模块化瘦身升级 (TV v0.16.55 / Mobile v…`
 - 12-28 17:35 · [CyberTvod/TVOD](https://github.com/CyberTvod/TVOD) · 9★ · RELEASE_ONLY
+- 12-28 16:36 · [a312354805/hongguo-desktop](https://github.com/a312354805/hongguo-desktop) · 61★ · RELEASE_ONLY
 - 12-28 16:05 · [OOIUa/hongguo-android](https://github.com/OOIUa/hongguo-android) · 672★ · Kotlin · 最近：`支持单剧追更同步到红果账号并回读核对结果`
 - 12-28 14:49 · [DearLicy/Dramora](https://github.com/DearLicy/Dramora) · 422★ · Dart · 最近：`chore: sync verified sources and cover CDNs [skip ci]`
 - 12-28 13:14 · [271611347/hongguo-android-tv](https://github.com/271611347/hongguo-android-tv) · 0★ · RELEASE_ONLY
@@ -196,7 +194,7 @@
 - `Cr3zy-dev/CEncrypt` — 超过 90 天无推送（577 天）
 - `chaogei/fqnovel-booksource` — 名称/描述未命中主题词，也未命中 P0
 - `svier0/fqnovelapi` — 名称/描述未命中主题词，也未命中 P0
-- `x3fang/fqnovel` — 超过 90 天无推送（137 天）
+- `x3fang/fqnovel` — 超过 90 天无推送（138 天）
 - `rui2423/fqnovel.txt` — 超过 90 天无推送（145 天）
 - `Astralpole/fqnovel-downloader-docker` — 超过 90 天无推送（146 天）
 - `leey668/fqnovel` — 超过 90 天无推送（153 天）
