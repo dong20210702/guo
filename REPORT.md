@@ -1,8 +1,18 @@
-# 源追踪日报 · 2026-12-29 15:08
+# 源追踪日报 · 2026-12-29 19:24
 
-> 数据截至 2026-12-29 15:08（北京时间）｜ 70 个仓库 · 1 个有新 Release
+> 数据截至 2026-12-29 19:24（北京时间）｜ 71 个仓库 · 2 个有新 Release
+
+> ⚠️ 自动收录 1 个新仓库
 
 ## 🔴 需要立刻看（P0 命中 / 复活）
+
+### bobvane/hongguo-tv  ★1  Go
+- 12-29 16:49 更新 · 最近提交：`feat(v1.0.1): 顶部「我的」菜单同步追更更新红点`
+- 最新版本：`v1.0.1`（新） · 12-29 16:54
+- 🎯 命中：`解密`
+- 能力相关：`倍速` `下载` `缓存` `连播` `sign` `sig`
+- 去看：https://github.com/bobvane/hongguo-tv/commits
+- 产物：https://github.com/bobvane/hongguo-tv/releases
 
 ### jiabenguiyin/hongguo-watch  ★189  Kotlin
 - 12-29 10:11 更新 · 最近提交：`发布红果终端 0.8.2 · 看剧偏好、默认倍速与播放阅读优化 (#170)`
@@ -20,7 +30,7 @@
 - 去看：https://github.com/zhaobinghua283-oss/hongguo-pad/commits
 - 产物：https://github.com/zhaobinghua283-oss/hongguo-pad/releases
 
-### gybeyond1/Veyra  ★310  Java
+### gybeyond1/Veyra  ★311  Java
 - 12-28 23:21 更新 · 最近提交：`v0.31.364 curl加-q不读用户配置 + 后端版本过低提示 + HEVC首帧看门狗 (issue #40)`
 - 最新版本：`v0.31.364` · 12-28 23:25
 - 🎯 命中：`取流`
@@ -28,7 +38,7 @@
 - 去看：https://github.com/gybeyond1/Veyra/commits
 - 产物：https://github.com/gybeyond1/Veyra/releases
 
-### never88gone/THLRedGuo  ★468  Dart
+### never88gone/THLRedGuo  ★469  Dart
 - 12-28 19:45 更新 · 最近提交：`Merge branch 'dev'`
 - 最新版本：`v1.0.0` · 11-07 23:12
 - 🎯 命中：`取流`
@@ -36,21 +46,13 @@
 - 去看：https://github.com/never88gone/THLRedGuo/commits
 - 产物：https://github.com/never88gone/THLRedGuo/releases
 
-### kid941005/hongguo-web  ★243  JavaScript
+### kid941005/hongguo-web  ★244  JavaScript
 - 12-28 14:20 更新 · 最近提交：`feat: optimize startup latency and persist HLS cache (v0.22.0)`
 - 最新版本：`v0.22.0` · 12-28 14:29
 - 🎯 命中：`kid`
 - 能力相关：`倍速` `下载` `选集`
 - 去看：https://github.com/kid941005/hongguo-web/commits
 - 产物：https://github.com/kid941005/hongguo-web/releases
-
-### bobvane/hongguo-tv  ★1  Go
-- 12-27 23:10 更新 · 最近提交：`style(v0.9.7): 浅色皮肤海报焦点改淡红 3dp 宽边；找剧分类默认收起`
-- 最新版本：`v0.9.7` · 12-27 23:14
-- 🎯 命中：`解密`
-- 能力相关：`倍速` `下载` `缓存` `连播` `sign` `sig`
-- 去看：https://github.com/bobvane/hongguo-tv/commits
-- 产物：https://github.com/bobvane/hongguo-tv/releases
 
 ### jifenghahacao/hongguo-tv  ★1  JavaScript
 - 12-27 19:38 更新 · 最近提交：`release: v1.0.42 update manifest`
@@ -68,7 +70,7 @@
 - 去看：https://github.com/wowzhhlm/hongguo-tv-huawei-screen/commits
 - 产物：https://github.com/wowzhhlm/hongguo-tv-huawei-screen/releases
 
-### skydeadpeng/hongguo-android-cast  ★553  Java
+### skydeadpeng/hongguo-android-cast  ★555  Java
 - 12-26 12:50 更新 · 最近提交：`release(android): publish tvNative 0.1.62 per-ABI feed, release recor…`
 - 最新版本：`v0.1.62` · 12-26 12:49
 - 🎯 命中：`cenc`
@@ -136,26 +138,27 @@
 
 | 仓库 | 新 tag | 产物 | 时间 |
 |---|---|---|---|
-| [kachekakaka/hongguo-personal-releases](https://github.com/kachekakaka/hongguo-personal-releases/releases) | `v0.13.30-HG048` | `Hongguo-Phone-0.13.30-HG048.apk` | 12-29 12:15 |
+| [Sxuan-Coder/open-apex-drama](https://github.com/Sxuan-Coder/open-apex-drama/releases) | `v1.11.0` | `ApexDrama-1.11.0-linux-x64.tar.gz`, `ApexDrama-1.11.0-macos-universal.zip` 等 7 个 | 12-26 18:51 |
+| [bobvane/hongguo-tv](https://github.com/bobvane/hongguo-tv/releases) | `v1.0.1` | `hongguo-tv-v1.0.1.apk` | 12-29 16:54 |
 
 ## ⚪ 其余动态
 
-- 14:45 · [xycvip/HongGuoTV](https://github.com/xycvip/HongGuoTV) · 55★ · Kotlin · 最近：`fix(adb): 持锁操作加看门狗与会话自愈，避免目录扫描卡死全局通道`
-- 14:41 · [ch6vip/novel-sound](https://github.com/ch6vip/novel-sound) · 2291★ · Dart · 最近：`Merge pull request #1041 from ch6vip/mad-catfish`
-- 11:54 · [sfytj/hongguo-konglong](https://github.com/sfytj/hongguo-konglong) · 33★ · Dart · 最近：`Update README.md`
+- 19:15 · [ch6vip/novel-sound](https://github.com/ch6vip/novel-sound) · 2296★ · Dart · 最近：`Merge pull request #1047 from ch6vip/mad-catfish`
+- 18:57 · [aston314/hongguo-tv](https://github.com/aston314/hongguo-tv) · 134★ · JavaScript · 最近：`fix(player): make desktop comment editor keyboard navigable`
+- 18:12 · [heyvye/hongguo-mini](https://github.com/heyvye/hongguo-mini) · 0★ · Kotlin · 最近：`docs: refresh README overview and screenshots`
+- 18:08 · [tsukiyo-zero/hongguoTV](https://github.com/tsukiyo-zero/hongguoTV) · 398★ · Kotlin · 最近：`chore: 合入 TV 0.2.0 正式发布准备`
+- 18:07 · [Xanerix/guoapp](https://github.com/Xanerix/guoapp) · 5172★ · Dart · 最近：`feat(desktop): 支持用老板键恢复窗口时自动继续播放（#390）`
+- 18:00 · [sfytj/hongguo-konglong](https://github.com/sfytj/hongguo-konglong) · 33★ · Dart · 最近：`Update README.md`
+- 16:29 · [xycvip/HongGuoTV](https://github.com/xycvip/HongGuoTV) · 55★ · Kotlin · 最近：`fix(adb): resolve folder-load stall and serialize app icon …`
+- 15:56 · [qq294716498/HongguoTV-Phone-TV-NoAds](https://github.com/qq294716498/HongguoTV-Phone-TV-NoAds) · 138★ · Dart · 最近：`fix: 0.1.65 修复播放定期掉帧卡顿与全屏点击画面缩放压缩`
+- 12:16 · [kachekakaka/hongguo-personal-releases](https://github.com/kachekakaka/hongguo-personal-releases) · 0★ · RELEASE_ONLY
 - 11:15 · [superhuluwa/hongguoTV](https://github.com/superhuluwa/hongguoTV) · 46★ · Kotlin · 最近：`fix: 电视首页三个频道按红果单列协议区分换批刷新与游标续页`
-- 11:12 · [aston314/hongguo-tv](https://github.com/aston314/hongguo-tv) · 134★ · JavaScript · 最近：`fix(player): make desktop comment editor keyboard navigable`
-- 10:37 · [tsukiyo-zero/hongguoTV](https://github.com/tsukiyo-zero/hongguoTV) · 398★ · Kotlin · 最近：`chore: 合入 TV 0.2.0 正式发布准备`
 - 10:29 · [yinglongwu0222/hongguo-manju-ultimate-mac](https://github.com/yinglongwu0222/hongguo-manju-ultimate-mac) · 1★ · Swift · 最近：`docs(readme): sync version headers to v4.2.1`
-- 08:57 · [aston314/hongguo-tv-releases](https://github.com/aston314/hongguo-tv-releases) · 2345★ · JavaScript · 最近：`Publish Android TV update-android5.json v0.2.209`
-- 05:13 · [CyberTvod/TVOD](https://github.com/CyberTvod/TVOD) · 15★ · RELEASE_ONLY
-- 04:14 · [Xanerix/guoapp](https://github.com/Xanerix/guoapp) · 5165★ · Dart · 最近：`fix(playback): 优化 ExoPlayer 连播预加载复用和队列切集起播恢复（#379）`
+- 08:57 · [aston314/hongguo-tv-releases](https://github.com/aston314/hongguo-tv-releases) · 2353★ · JavaScript · 最近：`Publish Android TV update-android5.json v0.2.209`
+- 05:13 · [CyberTvod/TVOD](https://github.com/CyberTvod/TVOD) · 17★ · RELEASE_ONLY
 - 02:11 · [seanshigit/hongguoTV-livingroom](https://github.com/seanshigit/hongguoTV-livingroom) · 21★ · Kotlin · 最近：`feat(tv): zero-jank RecyclerView waterfall switching, rich …`
-- 00:52 · [Sxuan-Coder/open-apex-drama](https://github.com/Sxuan-Coder/open-apex-drama) · 976★ · Dart · 最近：`Merge pull request #176 from Sxuan-Coder/fix/tv-textfield-a…`
-- 00:30 · [N3urda/hongguoTV](https://github.com/N3urda/hongguoTV) · 3068★ · Kotlin · 最近：`Merge pull request #237 from N3urda/release/0.16.38`
+- 00:30 · [N3urda/hongguoTV](https://github.com/N3urda/hongguoTV) · 3081★ · Kotlin · 最近：`Merge pull request #237 from N3urda/release/0.16.38`
 - 12-28 21:43 · [bijinfeng/hongguo-tv](https://github.com/bijinfeng/hongguo-tv) · 3★ · Rust · 最近：`feat(mobile): improve touch baseline, landscape layouts and…`
-- 12-28 17:44 · [clowndest-svg/HongGuoWuGuangGang](https://github.com/clowndest-svg/HongGuoWuGuangGang) · 1★ · Kotlin · 最近：`feat: 全平台安全稳播深度加固、跨端能力统一与桌面端模块化瘦身升级 (TV v0.16.55 / Mobile v…`
-- 12-28 16:36 · [a312354805/hongguo-desktop](https://github.com/a312354805/hongguo-desktop) · 62★ · RELEASE_ONLY
 
 ## 🚫 已失联
 
@@ -164,25 +167,24 @@
 - `qqw5102433/hongguo-tv` — 404 已失联（删除 / 私有化 / 被限制）
 - `Zihium/Huangguo-Pure` — 404 已失联（删除 / 私有化 / 被限制）
 
-<details><summary>本轮被拒绝的新候选（32）</summary>
+<details><summary>本轮被拒绝的新候选（31）</summary>
 
-- `margbug01/MyDouyin` — 精确黑名单（用户判定无关）
-- `sunnysky123/hongguo-web` — 命中排除词「批量下载」（非取流/解密方向）
 - `jackotom/hongguo-drama` — 精确黑名单（用户判定无关）
-- `cybergoat520/hongguoTV-tizen` — 未命中安卓客户端信号（严格只留安卓）
-- `sleeps887/hongguo` — 未命中安卓客户端信号（严格只留安卓）
-- `xwll723/hongguo-rex` — 命中模块/插件信号「模块」
-- `xycvip/HongGuoAPI` — 精确黑名单（用户判定无关）
-- `wq880824/gkd-hongguo-subscription` — 未命中安卓客户端信号（严格只留安卓）
+- `margbug01/MyDouyin` — 精确黑名单（用户判定无关）
 - `chengxue-official/hongguoA` — 精确黑名单（用户判定无关）
+- `qq783862-droid/hongguo-tv-config` — 未命中安卓客户端信号（严格只留安卓）
+- `AaronHsuu/hongguo-radar-cloud` — 精确黑名单（用户判定无关）
+- `2252399314-cyber/hongguo-radar` — 未命中安卓客户端信号（严格只留安卓）
+- `wp995638a/hongguo-monitor` — 精确黑名单（用户判定无关）
+- `kikihki/module-hongguo` — 命中模块/插件信号「module」
 - `m314dev/m314dl` — 精确黑名单（用户判定无关）
 - `ChenRue/sodamusic-cache-dumper` — 命中桌面版信号「macos」（无安卓版本）
 - `arsham6ix/decryptune` — 名称/描述未命中主题词，也未命中 P0
 - `azot-labs/shifro` — 名称/描述未命中主题词，也未命中 P0
 - `frodobots-org/robocap-decryption-sdk` — 精确黑名单（用户判定无关）
 - `Hugoved/pydecrypt` — 超过 90 天无推送（165 天）
-- `outhud/dashpipe` — 超过 90 天无推送（193 天）
-- `czkwg8/webmdec` — 超过 90 天无推送（220 天）
+- `outhud/dashpipe` — 超过 90 天无推送（194 天）
+- `czkwg8/webmdec` — 超过 90 天无推送（221 天）
 - `Cr3zy-dev/CEncrypt` — 超过 90 天无推送（578 天）
 - `chaogei/fqnovel-booksource` — 名称/描述未命中主题词，也未命中 P0
 - `svier0/fqnovelapi` — 名称/描述未命中主题词，也未命中 P0
@@ -196,6 +198,7 @@
 - `autobcb/fqnovel-unidbg` — 超过 90 天无推送（341 天）
 - `Erlmo/shortplay` — 404 已失联（删除 / 私有化 / 被限制）
 - `jiaguoliang2022/hongguo` — 404 已失联（删除 / 私有化 / 被限制）
-- …其余 2 条见 data.json
+- `qqw5102433/hongguo-tv` — 404 已失联（删除 / 私有化 / 被限制）
+- …其余 1 条见 data.json
 
 </details>
