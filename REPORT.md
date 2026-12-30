@@ -1,18 +1,18 @@
-# 源追踪日报 · 2026-12-31 00:07
+# 源追踪日报 · 2026-12-31 03:26
 
-> 数据截至 2026-12-31 00:07（北京时间）｜ 74 个仓库 · 1 个有新 Release
+> 数据截至 2026-12-31 03:26（北京时间）｜ 74 个仓库 · 2 个有新 Release
 
 ## 🔴 需要立刻看（P0 命中 / 复活）
 
-### net900/freeplayer  ★12  Rust
-- 12-30 23:57 更新 · 最近提交：`iOS diagnostics: stamp layout=top-anchor marker in log header`
-- 最新版本：`ipa-build-e33fcbb`（新） · 12-30 23:50
+### net900/freeplayer  ★13  Rust
+- 12-31 00:36 更新 · 最近提交：`Merge pull request #17 from net900/cursor/readme-desensitize-hongguo-…`
+- 最新版本：`ipa-build-f26e995`（新） · 12-31 00:11
 - 🎯 命中：`cenc`
 - 能力相关：`sign` `sig`
 - 去看：https://github.com/net900/freeplayer/commits
 - 产物：https://github.com/net900/freeplayer/releases
 
-### kid941005/hongguo-web  ★266  JavaScript
+### kid941005/hongguo-web  ★267  JavaScript
 - 12-30 20:56 更新 · 最近提交：`test: make large NFO manifest regression portable across filesystems`
 - 最新版本：`v0.24.0` · 12-30 21:04
 - 🎯 命中：`kid`
@@ -119,15 +119,17 @@
 
 | 仓库 | 新 tag | 产物 | 时间 |
 |---|---|---|---|
-| [net900/freeplayer](https://github.com/net900/freeplayer/releases) | `ipa-build-e33fcbb` | `FreePlayer-iOS-unsigned.ipa`, `ios-sha256.txt` | 12-30 23:50 |
+| [wowzhhlm/hongguo-tv-huawei-screen](https://github.com/wowzhhlm/hongguo-tv-huawei-screen/releases) | `v0.24.30-huawei-screen` | `hongguo-screen-v0.24.30.apk`, `update.json` | 12-31 00:53 |
+| [net900/freeplayer](https://github.com/net900/freeplayer/releases) | `ipa-build-f26e995` | `FreePlayer-iOS-unsigned.ipa`, `ios-sha256.txt` | 12-31 00:11 |
 
 ## ⚪ 其余动态
 
-- 00:04 · [Xanerix/guoapp](https://github.com/Xanerix/guoapp) · 5201★ · Dart · 最近：`feat(player): Windows 播放器和迷你窗口支持调节窗口不透明度（#357）`
-- 12-30 23:45 · [Sxuan-Coder/open-apex-drama](https://github.com/Sxuan-Coder/open-apex-drama) · 1001★ · Dart · 最近：`Merge pull request #206 from Sxuan-Coder/chore/release-1.13…`
-- 12-30 23:32 · [ch6vip/novel-sound](https://github.com/ch6vip/novel-sound) · 2315★ · Dart · 最近：`feat(阅读器): 改进 AI 校对报告与会话正文显示 (#1052)`
-- 12-30 23:20 · [N3urda/hongguoTV](https://github.com/N3urda/hongguoTV) · 3121★ · Kotlin · 最近：`Merge pull request #240 from N3urda/release/0.16.40`
-- 12-30 23:00 · [xycvip/HongGuoTV](https://github.com/xycvip/HongGuoTV) · 55★ · Kotlin · 最近：`fix: 预约上线剧按精确云端行/季签/同名候选进入正片并支持 TV 与手机选择弹窗`
+- 03:13 · [ch6vip/novel-sound](https://github.com/ch6vip/novel-sound) · 2318★ · Dart · 最近：`feat(书源): 补齐 Legado 解析、阅读恢复与书源管理体验 (#1055)`
+- 01:09 · [Sxuan-Coder/open-apex-drama](https://github.com/Sxuan-Coder/open-apex-drama) · 1001★ · Dart · 最近：`Merge pull request #195 from BestMaxNA/feat/iphone-duo`
+- 00:16 · [xycvip/HongGuoTV](https://github.com/xycvip/HongGuoTV) · 55★ · Kotlin · 最近：`fix: 预约上线提醒改为合并 toast 通知并修复审计问题`
+- 00:14 · [DearLicy/Dramora](https://github.com/DearLicy/Dramora) · 439★ · Dart · 最近：`chore: sync verified sources and cover CDNs [skip ci]`
+- 00:04 · [Xanerix/guoapp](https://github.com/Xanerix/guoapp) · 5202★ · Dart · 最近：`feat(player): Windows 播放器和迷你窗口支持调节窗口不透明度（#357）`
+- 12-30 23:20 · [N3urda/hongguoTV](https://github.com/N3urda/hongguoTV) · 3122★ · Kotlin · 最近：`Merge pull request #240 from N3urda/release/0.16.40`
 - 12-30 22:56 · [bijinfeng/hongguo-tv](https://github.com/bijinfeng/hongguo-tv) · 3★ · TypeScript · 最近：`perf(tooling): preflight NSH and deduplicate UI suites (#18…`
 - 12-30 22:47 · [aston314/hongguo-tv](https://github.com/aston314/hongguo-tv) · 136★ · JavaScript · 最近：`fix(android): release playback media when leaving player pa…`
 - 12-30 21:40 · [heyvye/hongguo-mini](https://github.com/heyvye/hongguo-mini) · 0★ · Kotlin · 最近：`docs: update 1.0.0 release notes`
@@ -137,10 +139,8 @@
 - 12-30 17:09 · [sfytj/hongguo-konglong](https://github.com/sfytj/hongguo-konglong) · 34★ · Dart · 最近：`Update README.md`
 - 12-30 16:18 · [never88gone/THLRedGuo](https://github.com/never88gone/THLRedGuo) · 471★ · Dart · 最近：`Merge branch 'dev' into main`
 - 12-30 15:10 · [ILikeVideo/HongGuoTV](https://github.com/ILikeVideo/HongGuoTV) · 201★ · RELEASE_ONLY
-- 12-30 14:41 · [DearLicy/Dramora](https://github.com/DearLicy/Dramora) · 437★ · Dart · 最近：`chore: sync verified sources and cover CDNs [skip ci]`
 - 12-30 14:14 · [ILikeVideo/HongGuoMobile](https://github.com/ILikeVideo/HongGuoMobile) · 12★ · RELEASE_ONLY
 - 12-30 10:00 · [tsukiyo-zero/hongguoTV](https://github.com/tsukiyo-zero/hongguoTV) · 402★ · Kotlin · 最近：`chore: 合入 TV 0.2.1 正式发布准备`
-- 12-30 03:18 · [qqw5102433/hongguo-tv-releases](https://github.com/qqw5102433/hongguo-tv-releases) · 0★ · RELEASE_ONLY
 
 ## 🚫 已失联
 
@@ -149,26 +149,27 @@
 - `qqw5102433/hongguo-tv` — 404 已失联（删除 / 私有化 / 被限制）
 - `Zihium/Huangguo-Pure` — 404 已失联（删除 / 私有化 / 被限制）
 
-<details><summary>本轮被拒绝的新候选（35）</summary>
+<details><summary>本轮被拒绝的新候选（30）</summary>
 
-- `imeepos/hongguo-downloader` — 命中非客户端工具信号「downloader」
-- `margbug01/MyDouyin` — 精确黑名单（用户判定无关）
 - `dlyuanfen/hongguo` — 命中模块/插件信号「插件」
-- `xycvip/HongGuoAPI` — 精确黑名单（用户判定无关）
-- `jackotom/hongguo-drama` — 精确黑名单（用户判定无关）
-- `bainano/HongGuo-PC` — 命中桌面版信号「windows」（无安卓版本）
+- `imeepos/hongguo-downloader` — 命中非客户端工具信号「downloader」
+- `yy05idiot/finewisdom-api` — 未命中安卓客户端信号（严格只留安卓）
+- `sunnysky123/hongguo-web` — 命中排除词「批量下载」（非取流/解密方向）
+- `liangzai-kk/hongguo-short-drama-desktop` — 命中桌面版信号「windows」（无安卓版本）
+- `margbug01/MyDouyin` — 精确黑名单（用户判定无关）
+- `TimeseekerKK/Pure-Hongguo` — 命中模块/插件信号「模块」
 - `m314dev/m314dl` — 精确黑名单（用户判定无关）
 - `ChenRue/sodamusic-cache-dumper` — 命中桌面版信号「macos」（无安卓版本）
 - `arsham6ix/decryptune` — 名称/描述未命中主题词，也未命中 P0
 - `azot-labs/shifro` — 名称/描述未命中主题词，也未命中 P0
 - `frodobots-org/robocap-decryption-sdk` — 精确黑名单（用户判定无关）
-- `Hugoved/pydecrypt` — 超过 90 天无推送（166 天）
+- `Hugoved/pydecrypt` — 超过 90 天无推送（167 天）
 - `outhud/dashpipe` — 超过 90 天无推送（195 天）
 - `czkwg8/webmdec` — 超过 90 天无推送（222 天）
 - `Cr3zy-dev/CEncrypt` — 超过 90 天无推送（579 天）
 - `chaogei/fqnovel-booksource` — 名称/描述未命中主题词，也未命中 P0
 - `svier0/fqnovelapi` — 名称/描述未命中主题词，也未命中 P0
-- `x3fang/fqnovel` — 超过 90 天无推送（139 天）
+- `x3fang/fqnovel` — 超过 90 天无推送（140 天）
 - `rui2423/fqnovel.txt` — 超过 90 天无推送（147 天）
 - `Astralpole/fqnovel-downloader-docker` — 超过 90 天无推送（148 天）
 - `leey668/fqnovel` — 超过 90 天无推送（155 天）
@@ -176,11 +177,9 @@
 - `xiaotian2333/FQNovel-Web` — 超过 90 天无推送（214 天）
 - `22JeanSim/fqnovel-deploy` — 超过 90 天无推送（245 天）
 - `autobcb/fqnovel-unidbg` — 超过 90 天无推送（342 天）
-- `327044572/111330-xifandl` — 命中非客户端工具信号「下载器」
-- `RongleXie/reelo` — 未命中安卓客户端信号（严格只留安卓）
-- `AsherHuangDong/omiyra` — 命中桌面版信号「windows」（无安卓版本）
-- `AsherHuangDong/juhe-movie` — 命中桌面版信号「windows」（无安卓版本）
-- `caigen-agent/maihuojuben` — 名称/描述未命中主题词，也未命中 P0
-- …其余 5 条见 data.json
+- `Erlmo/shortplay` — 404 已失联（删除 / 私有化 / 被限制）
+- `jiaguoliang2022/hongguo` — 404 已失联（删除 / 私有化 / 被限制）
+- `qqw5102433/hongguo-tv` — 404 已失联（删除 / 私有化 / 被限制）
+- `Zihium/Huangguo-Pure` — 404 已失联（删除 / 私有化 / 被限制）
 
 </details>
