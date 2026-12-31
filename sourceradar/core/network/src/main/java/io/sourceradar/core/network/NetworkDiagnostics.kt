@@ -102,7 +102,7 @@ class NetworkDiagnostics(
 
         /** 一键复制的纯文本，方便用户直接贴回来。 */
         fun asText(): String = buildString {
-            appendLine("[SourceRadar 网络诊断]")
+            appendLine("[果果动态监测 网络诊断]")
             appendLine("结论：$verdict")
             appendLine()
             appendLine("-- 线路 --")

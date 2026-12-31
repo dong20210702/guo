@@ -138,7 +138,7 @@ fun HomeScreen(
     Scaffold(
         topBar = {
             SmallTopAppBar(
-                title = "SourceRadar",
+                title = "果果动态监测",
                 actions = {
                     // 顶栏也要能看出滞后：列表区的警告需要滚到顶部才见，
                     // 而用户可能在任意 tab 停留，顶栏是唯一全程可见的位置。

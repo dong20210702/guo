@@ -332,7 +332,7 @@ private fun SourceRadarApp(
     if (confirmExit) {
         AlertDialog(
             onDismissRequest = { confirmExit = false },
-            title = { Text("要退出 SourceRadar 吗？") },
+            title = { Text("要退出果果动态监测吗？") },
             text = {
                 Text(
                     "退出后正在进行的刷新会中断。已缓存的仓库快照、收藏和取数轨迹都会保留，" +

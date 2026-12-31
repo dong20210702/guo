@@ -206,7 +206,7 @@ fun DiagnosticsScreen(
                                 if (trace.isNotBlank()) append("\n-- 上一轮取数 --\n$trace")
                             }
                             cm.setPrimaryClip(
-                                ClipData.newPlainText("SourceRadar 诊断", it.asText() + extra),
+                                ClipData.newPlainText("果果动态监测 诊断", it.asText() + extra),
                             )
                             copied = true
                         }

@@ -548,7 +548,7 @@ class RepoCatalogRepository private constructor(context: Context) {
         val backup = runCatching { BACKUP_JSON.decodeFromString<SubscriptionBackup>(json) }
             .getOrElse { throw IllegalArgumentException("备份文件无法解析，确认是本应用导出的 JSON", it) }
         require(backup.format == SubscriptionBackup.FORMAT) {
-            "不是 SourceRadar 订阅备份（格式标记：${backup.format}）"
+            "不是果果动态监测订阅备份（格式标记：${backup.format}）"
         }
 
         var groupsAdded = 0
