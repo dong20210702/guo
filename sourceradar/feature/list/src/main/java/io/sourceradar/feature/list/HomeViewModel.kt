@@ -23,6 +23,8 @@ import kotlinx.coroutines.launch
 
 enum class HomeFilter(val label: String) {
     ALL("全部"),
+    /** 不筛选，只把全部项目按 star 数从多到少重排（热度榜）。 */
+    HOT("最热"),
     NEW_VERSION("有新版"),
     ACTIVE("活跃"),
     STARRED("已收藏"),
@@ -142,6 +144,12 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
             .filter { matchesFilter(it, filterState.filter) }
             .filter { matchesQuery(it, filterState.query) }
             .filter { inGroup(it.databaseId) }
+            // 「最热」：全部项目按 star 数从高到低；star 相同时保持原顺序（稳定排序）。
+            .let { list ->
+                if (filterState.filter == HomeFilter.HOT) {
+                    list.sortedByDescending { it.stargazerCount }
+                } else list
+            }
         val queryMatched = if (filterState.filter == HomeFilter.NEW_VERSION) {
             catalogState.releaseEvents
                 .filter { matchesEventQuery(it, filterState.query) }
@@ -210,7 +218,7 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     private fun matchesFilter(repo: Repo, filter: HomeFilter): Boolean = when (filter) {
-        HomeFilter.ALL -> true
+        HomeFilter.ALL, HomeFilter.HOT -> true
         HomeFilter.NEW_VERSION -> repo.status() == RepoStatus.NEW_VERSION
         HomeFilter.ACTIVE -> repo.status() == RepoStatus.ACTIVE
         HomeFilter.STARRED -> repo.isStarred

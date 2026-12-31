@@ -190,8 +190,12 @@ fun HomeScreen(
                 leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
             )
 
+            // 筛选 chip 已超过一屏（加了「最热」后 6 个），改为横向滚动，避免末尾项被裁掉。
             Row(
-                modifier = Modifier.padding(horizontal = 12.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState())
+                    .padding(horizontal = 12.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 HomeFilter.entries.forEach { filter ->
@@ -430,7 +434,8 @@ fun HomeScreen(
                     }
 
                     state.repos.isEmpty() -> {
-                        val filtering = state.query.isNotBlank() || state.filter != HomeFilter.ALL
+                        val filtering = state.query.isNotBlank() ||
+                            (state.filter != HomeFilter.ALL && state.filter != HomeFilter.HOT)
                         EmptyState(
                             title = if (filtering) "没有匹配的仓库" else "目录为空",
                             message = if (state.query.isNotBlank()) {
