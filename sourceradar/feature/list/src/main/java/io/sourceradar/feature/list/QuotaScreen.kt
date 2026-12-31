@@ -16,18 +16,17 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
+import top.yukonga.miuix.kmp.basic.Button
+import top.yukonga.miuix.kmp.basic.Card
+import top.yukonga.miuix.kmp.basic.CardDefaults
+import top.yukonga.miuix.kmp.basic.Icon
+import top.yukonga.miuix.kmp.basic.IconButton
+import top.yukonga.miuix.kmp.basic.LinearProgressIndicator
+import top.yukonga.miuix.kmp.theme.MiuixTheme
+import top.yukonga.miuix.kmp.basic.Scaffold
+import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.basic.TextButton
+import top.yukonga.miuix.kmp.basic.SmallTopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -41,7 +40,6 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun QuotaScreen(
     viewModel: QuotaViewModel,
@@ -52,8 +50,8 @@ fun QuotaScreen(
 
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = { Text("额度用量") },
+            SmallTopAppBar(
+                title = "额度用量",
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "返回")
@@ -78,9 +76,9 @@ fun QuotaScreen(
             state.message?.let {
                 Spacer(Modifier.height(8.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(it, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    Text(it, fontSize = 12.sp, color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                         modifier = Modifier.weight(1f))
-                    TextButton(onClick = viewModel::clearMessage) { Text("关闭") }
+                    TextButton(text = "关闭", onClick = viewModel::clearMessage)
                 }
             }
 
@@ -95,7 +93,7 @@ fun QuotaScreen(
                     if (latest.authenticated) "已认证 · 采样于 ${formatTime(latest.capturedAt)}"
                     else "匿名模式 · 采样于 ${formatTime(latest.capturedAt)}",
                     fontSize = 11.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                 )
                 Spacer(Modifier.height(8.dp))
                 BucketCard("REST core", latest.coreLimit, latest.coreRemaining, latest.coreReset, null)
@@ -109,7 +107,7 @@ fun QuotaScreen(
                 Text("额度余量趋势", fontWeight = FontWeight.Bold)
                 Spacer(Modifier.height(4.dp))
                 Text("最近 ${state.samples.size} 次采样的 REST core 剩余量", fontSize = 11.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    color = MiuixTheme.colorScheme.onSurfaceVariantSummary)
                 Spacer(Modifier.height(8.dp))
                 TrendBars(state.samples)
             }
@@ -127,7 +125,7 @@ private fun BucketCard(
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+        colors = CardDefaults.defaultColors(color = MiuixTheme.colorScheme.surfaceVariant),
     ) {
         Column(Modifier.padding(12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -135,12 +133,12 @@ private fun BucketCard(
                 val value = if (limit != null && remaining != null) "$remaining / $limit"
                 else if (remaining != null) "剩余 $remaining"
                 else "未采集"
-                Text(value, fontSize = 13.sp, color = MaterialTheme.colorScheme.primary)
+                Text(value, fontSize = 13.sp, color = MiuixTheme.colorScheme.primary)
             }
             Spacer(Modifier.height(8.dp))
             if (limit != null && remaining != null && limit > 0) {
                 LinearProgressIndicator(
-                    progress = { (remaining.toFloat() / limit.toFloat()).coerceIn(0f, 1f) },
+                    progress = (remaining.toFloat() / limit.toFloat()).coerceIn(0f, 1f),
                     modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp)),
                 )
             } else {
@@ -151,7 +149,7 @@ private fun BucketCard(
                 append("重置：${formatReset(resetEpochSec)}")
                 if (cost != null) append(" · 上次消耗 $cost points")
             }
-            Text(detail, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(detail, fontSize = 11.sp, color = MiuixTheme.colorScheme.onSurfaceVariantSummary)
         }
     }
 }
@@ -160,7 +158,7 @@ private fun BucketCard(
 private fun TrendBars(samples: List<io.sourceradar.core.data.db.RateLimitSampleEntity>) {
     val points = samples.take(24).reversed().mapNotNull { it.coreRemaining?.toFloat() }
     if (points.isEmpty()) {
-        Text("暂无 core 曲线数据", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text("暂无 core 曲线数据", fontSize = 12.sp, color = MiuixTheme.colorScheme.onSurfaceVariantSummary)
         return
     }
     val max = points.max().coerceAtLeast(1f)
@@ -177,7 +175,7 @@ private fun TrendBars(samples: List<io.sourceradar.core.data.db.RateLimitSampleE
                         .fillMaxWidth()
                         .height((80 * ratio).dp)
                         .clip(RoundedCornerShape(topStart = 2.dp, topEnd = 2.dp))
-                        .background(MaterialTheme.colorScheme.primary),
+                        .background(MiuixTheme.colorScheme.primary),
                 )
             }
         }

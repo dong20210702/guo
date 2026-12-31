@@ -17,15 +17,14 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
+import top.yukonga.miuix.kmp.basic.Card
+import top.yukonga.miuix.kmp.basic.CardDefaults
+import top.yukonga.miuix.kmp.basic.Icon
+import top.yukonga.miuix.kmp.basic.IconButton
+import top.yukonga.miuix.kmp.theme.MiuixTheme
+import top.yukonga.miuix.kmp.basic.Scaffold
+import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.basic.SmallTopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -41,7 +40,6 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun UpdatesScreen(
     viewModel: UpdatesViewModel,
@@ -52,8 +50,8 @@ fun UpdatesScreen(
 
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = { Text("更新列表") },
+            SmallTopAppBar(
+                title = "更新列表",
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "返回")
@@ -97,7 +95,7 @@ private fun UpdateEventCard(event: UpdateEventEntity, clickable: Boolean, onClic
     }
     Card(
         modifier = Modifier.fillMaxWidth().then(if (clickable) Modifier.clickable { onClick() } else Modifier),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+        colors = CardDefaults.defaultColors(color = MiuixTheme.colorScheme.surfaceVariant),
     ) {
         Column(Modifier.padding(12.dp)) {
             Text(event.fullName, fontWeight = FontWeight.Bold, fontSize = 13.sp)
@@ -113,7 +111,7 @@ private fun UpdateEventCard(event: UpdateEventEntity, clickable: Boolean, onClic
                 Text(event.detail, fontSize = 12.sp)
             }
             Spacer(Modifier.height(4.dp))
-            Text(formatTime(event.detectedAt), fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(formatTime(event.detectedAt), fontSize = 10.sp, color = MiuixTheme.colorScheme.onSurfaceVariantSummary)
         }
     }
 }

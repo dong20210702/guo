@@ -167,6 +167,22 @@ v1.0.7 之后取数正常了，但详情页「资源与下载」还是恒显示�
 | 诊断 / 额度 / 订阅管理（从设置进） | 回到设置，而不是跳首页 |
 | 首页 | 弹「要退出 SourceRadar 吗？」确认框（同 Media Vault：`手误点错` / `确认退出`） |
 
+### Miuix（HyperOS）UI 整改 + 顶栏入口收敛（v1.0.25）
+
+- **顶栏入口**：原右下角「设置」「更新」两个悬浮按钮移到首页顶栏，排在下载图标左侧；
+  顶栏只保留 状态文字 / 设置 / 更新 / 下载（红点角标）四项，发现与订阅管理仍可从设置页进入。
+- **Miuix 0.9.4 全面替换 Material3 组件**：引入 `miuix-ui` + `miuix-preference`，
+  全局 `MiuixTheme`（跟随系统深浅色）；Scaffold / TopAppBar / Card / Button / TextButton /
+  TextField / IconButton / Icon / 进度条 / 下拉刷新 / Checkbox / RadioButton 全部换成 Miuix，
+  颜色统一走 `MiuixTheme.colorScheme`；Miuix 没有 Chip，筛选 chip 改为自绘 Miuix 风格胶囊 `SrChip`。
+- **设置页按 Miuix Preference 重排**：分组卡片（GitHub Token / 后台检查与提醒 / 订阅与监控 /
+  网络 / 关于），频率改 `RadioButtonPreference`，Wi-Fi 与更新提醒改 `SwitchPreference`，
+  其余入口改 `ArrowPreference` 行。
+- **工具链升级**（Miuix 0.9.4 要求）：AGP 8.7.3→9.1.1、Gradle 8.11.1→9.3.1、Kotlin 2.0.21→2.5.0、
+  Compose BOM 2024.10.01→2026.12.00、compileSdk 36→37、Room 2.8.5、KSP 2.3.16、Apollo 4.4.4；
+  `kotlinOptions` 迁到顶层 `compilerOptions`，补 `android.builtInKotlin=false` / `android.newDsl=false`。
+- 退出确认与提交详情弹窗仍用系统 Dialog（Miuix OverlayDialog 需要 Scaffold popupHost）。
+
 ### 右上角下载入口与实时进度（v1.0.24）
 
 - 首页 TopAppBar 右上角新增下载图标（有任务运行时带红点角标），统一进入「下载」页；

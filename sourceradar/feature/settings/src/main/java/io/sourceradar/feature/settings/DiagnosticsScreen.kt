@@ -16,18 +16,17 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
+import top.yukonga.miuix.kmp.basic.Button
+import top.yukonga.miuix.kmp.basic.Card
+import top.yukonga.miuix.kmp.basic.CardDefaults
+import top.yukonga.miuix.kmp.basic.CircularProgressIndicator
+import top.yukonga.miuix.kmp.basic.Icon
+import top.yukonga.miuix.kmp.basic.IconButton
+import top.yukonga.miuix.kmp.theme.MiuixTheme
+import top.yukonga.miuix.kmp.basic.Button
+import top.yukonga.miuix.kmp.basic.Scaffold
+import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.basic.SmallTopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -53,7 +52,6 @@ import io.sourceradar.core.network.NetworkDiagnostics
  *
  * 一次只跑一轮、顺序探测：弱网并发只会互相抢带宽，测出来的反而不是单条线路的真实表现。
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DiagnosticsScreen(
     onBack: () -> Unit,
@@ -85,8 +83,8 @@ fun DiagnosticsScreen(
 
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = { Text("网络诊断") },
+            SmallTopAppBar(
+                title = "网络诊断",
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "返回")
@@ -107,7 +105,7 @@ fun DiagnosticsScreen(
                 "前面几条只读前 8KB，只能证明「能连上」；最后一条会把精简快照整包下完，"
                     + "那才是刷新时真正会发生的事。弱网下这一项可能要几十秒。",
                 fontSize = 12.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
             )
 
             when {
@@ -120,11 +118,11 @@ fun DiagnosticsScreen(
                 report != null -> {
                     val r = report!!
                     Card(
-                        colors = CardDefaults.cardColors(
-                            containerColor = if (r.probes.any { it.ok }) {
-                                MaterialTheme.colorScheme.secondaryContainer
+                        colors = CardDefaults.defaultColors(
+                            color = if (r.probes.any { it.ok }) {
+                                MiuixTheme.colorScheme.secondaryContainer
                             } else {
-                                MaterialTheme.colorScheme.errorContainer
+                                MiuixTheme.colorScheme.errorContainer
                             },
                         ),
                         modifier = Modifier.fillMaxWidth(),
@@ -152,9 +150,9 @@ fun DiagnosticsScreen(
                                 },
                                 fontSize = 11.sp,
                                 color = if (d.error != null) {
-                                    MaterialTheme.colorScheme.error
+                                    MiuixTheme.colorScheme.error
                                 } else {
-                                    MaterialTheme.colorScheme.onSurfaceVariant
+                                    MiuixTheme.colorScheme.onSurfaceVariantSummary
                                 },
                             )
                         }
@@ -165,7 +163,7 @@ fun DiagnosticsScreen(
                     Text(
                         summary.ifBlank { "还没有刷新记录" },
                         fontSize = 12.sp,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                     )
 
                     Spacer(Modifier.height(4.dp))
@@ -174,12 +172,12 @@ fun DiagnosticsScreen(
                         Text(
                             "还没有取数记录。回首页下拉刷新一次，再回来看这里就能知道远端实际给了什么。",
                             fontSize = 12.sp,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                         )
                     } else {
                         Card(
-                            colors = CardDefaults.cardColors(
-                                containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                            colors = CardDefaults.defaultColors(
+                                color = MiuixTheme.colorScheme.surfaceVariant,
                             ),
                             modifier = Modifier.fillMaxWidth(),
                         ) {
@@ -198,7 +196,7 @@ fun DiagnosticsScreen(
             Spacer(Modifier.height(4.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(onClick = { attempt++ }, enabled = !running) { Text("重新检测") }
-                OutlinedButton(
+                Button(
                     onClick = {
                         report?.let {
                             val cm = context.getSystemService(Context.CLIPBOARD_SERVICE)
@@ -221,7 +219,7 @@ fun DiagnosticsScreen(
                 "如果结论指向「流量没走代理」，请在代理软件里把本应用加入应用代理，或确认分流规则覆盖 "
                     + "api.github.com / raw.githubusercontent.com / jsdelivr.net。",
                 fontSize = 11.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
             )
         }
     }
@@ -247,9 +245,9 @@ private fun ProbeRow(p: NetworkDiagnostics.ProbeResult) {
                 fontSize = 12.sp,
                 fontFamily = FontFamily.Monospace,
                 color = if (ok) {
-                    MaterialTheme.colorScheme.primary
+                    MiuixTheme.colorScheme.primary
                 } else {
-                    MaterialTheme.colorScheme.error
+                    MiuixTheme.colorScheme.error
                 },
             )
         }
@@ -261,10 +259,10 @@ private fun ProbeRow(p: NetworkDiagnostics.ProbeResult) {
                 p.error?.let { append("  ·  $it") }
             },
             fontSize = 11.sp,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
         )
         p.hint?.let {
-            Text(it, fontSize = 11.sp, color = MaterialTheme.colorScheme.error)
+            Text(it, fontSize = 11.sp, color = MiuixTheme.colorScheme.error)
         }
     }
 }

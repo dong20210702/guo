@@ -1,6 +1,6 @@
 package io.sourceradar.feature.detail
 
-import androidx.compose.material3.MaterialTheme
+import top.yukonga.miuix.kmp.theme.MiuixTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -10,7 +10,7 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.sp
-import androidx.compose.material3.Text
+import top.yukonga.miuix.kmp.basic.Text
 import io.sourceradar.core.model.SubscriptionLinks
 
 /**
@@ -91,11 +91,11 @@ private fun AnnotatedString.Builder.appendInline(line: String, linkColor: Color)
 @Composable
 internal fun SafeMarkdownText(source: String, modifier: Modifier = Modifier) {
     Text(
-        text = renderSafeMarkdown(source, MaterialTheme.colorScheme.primary),
+        text = renderSafeMarkdown(source, MiuixTheme.colorScheme.primary),
         modifier = modifier,
         fontSize = 12.sp,
         lineHeight = 18.sp,
-        color = MaterialTheme.colorScheme.onSurface,
+        color = MiuixTheme.colorScheme.onSurface,
     )
 }
 

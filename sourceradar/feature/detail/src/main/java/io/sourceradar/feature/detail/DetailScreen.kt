@@ -17,7 +17,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.LinearProgressIndicator
+import top.yukonga.miuix.kmp.basic.LinearProgressIndicator
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -30,18 +30,17 @@ import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.OpenInBrowser
 import androidx.compose.material.icons.filled.Star
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
+import top.yukonga.miuix.kmp.basic.Button
+import top.yukonga.miuix.kmp.basic.Card
+import top.yukonga.miuix.kmp.basic.CardDefaults
+import top.yukonga.miuix.kmp.basic.Icon
+import top.yukonga.miuix.kmp.basic.IconButton
+import top.yukonga.miuix.kmp.theme.MiuixTheme
+import top.yukonga.miuix.kmp.basic.Button
+import top.yukonga.miuix.kmp.basic.Scaffold
+import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.basic.TextButton
+import top.yukonga.miuix.kmp.basic.SmallTopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -71,7 +70,6 @@ import io.sourceradar.core.model.relativePushedAt
 import io.sourceradar.core.network.DownloadStatus
 import io.sourceradar.core.network.DownloadTask
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DetailScreen(
     repo: Repo,
@@ -87,8 +85,8 @@ fun DetailScreen(
 
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = { Text("详情", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+            SmallTopAppBar(
+                title = "详情",
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "返回")
@@ -115,7 +113,7 @@ fun DetailScreen(
                 Spacer(Modifier.width(12.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(repo.name, fontWeight = FontWeight.Bold, fontSize = 18.sp)
-                    Text(repo.fullName, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(repo.fullName, fontSize = 12.sp, color = MiuixTheme.colorScheme.onSurfaceVariantSummary)
                 }
                 IconButton(onClick = { viewModel.toggleStar(repo.databaseId) }) {
                     Icon(
@@ -133,7 +131,7 @@ fun DetailScreen(
             Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                 Text("★ ${repo.stargazerCount}", fontSize = 13.sp)
                 Text("⑂ ${repo.forkCount}", fontSize = 13.sp)
-                Text(repo.relativePushedAt(), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(repo.relativePushedAt(), fontSize = 13.sp, color = MiuixTheme.colorScheme.onSurfaceVariantSummary)
             }
             if (repo.linkedState == LinkedState.LOST) {
                 Spacer(Modifier.height(8.dp))
@@ -142,7 +140,7 @@ fun DetailScreen(
 
             Spacer(Modifier.height(16.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(
+                Button(
                     onClick = { clipboard.setText(AnnotatedString(repo.htmlUrl)) },
                     modifier = Modifier.weight(1f),
                 ) {
@@ -176,7 +174,7 @@ fun DetailScreen(
                     Text(
                         "${repo.hitCommits.size} 条",
                         fontSize = 11.sp,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                     )
                 }
                 Spacer(Modifier.height(8.dp))
@@ -203,7 +201,7 @@ fun DetailScreen(
                     Text(
                         "下载链接未加载：${res.error}",
                         fontSize = 12.sp,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                     )
                     repo.latestReleaseTag?.takeIf { it.isNotBlank() }?.let { tag ->
                         Spacer(Modifier.height(6.dp))
@@ -213,7 +211,7 @@ fun DetailScreen(
                             fontWeight = FontWeight.Medium,
                         )
                     }
-                    TextButton(onClick = { viewModel.retry(repo.databaseId) }) { Text("重新加载资源") }
+                    TextButton(text = "重新加载资源", onClick = { viewModel.retry(repo.databaseId) })
                 }
 
                 res.loadedAt > 0L && res.releases.isEmpty() && res.configFiles.isEmpty() &&
@@ -222,7 +220,7 @@ fun DetailScreen(
                     Text(
                         "这个仓库暂时没有 Release 产物或可识别的订阅文件",
                         fontSize = 12.sp,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                     )
                 }
             }
@@ -274,7 +272,7 @@ fun DetailScreen(
                 }
                 else -> {
                     Spacer(Modifier.height(6.dp))
-                    Text("暂无更新说明", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text("暂无更新说明", fontSize = 12.sp, color = MiuixTheme.colorScheme.onSurfaceVariantSummary)
                 }
             }
 
@@ -341,7 +339,7 @@ private fun CommitDetailDialog(
                     ).joinToString(" · "),
                     fontSize = 11.sp,
                     fontFamily = FontFamily.Monospace,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                 )
             }
         },
@@ -370,7 +368,7 @@ private fun CommitDetailDialog(
                             Text(
                                 "+${detail.additions}  −${detail.deletions}  ·  ${detail.files.size} 个文件",
                                 fontSize = 11.sp,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                             )
                             Spacer(Modifier.height(6.dp))
                         }
@@ -388,7 +386,7 @@ private fun CommitDetailDialog(
                             Text(
                                 "等 ${detail.files.size} 个文件",
                                 fontSize = 11.sp,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                             )
                         }
                     }
@@ -396,16 +394,16 @@ private fun CommitDetailDialog(
                     else -> Text(
                         error ?: "没有拿到提交内容",
                         fontSize = 12.sp,
-                        color = MaterialTheme.colorScheme.error,
+                        color = MiuixTheme.colorScheme.error,
                     )
                 }
             }
         },
         dismissButton = {
-            TextButton(onClick = { onCopy(url) }) { Text("复制链接") }
+            TextButton(text = "复制链接", onClick = { onCopy(url) })
         },
         confirmButton = {
-            TextButton(onClick = { onOpenBrowser(url) }) { Text("在 GitHub 查看") }
+            TextButton(text = "在 GitHub 查看", onClick = { onOpenBrowser(url) })
         },
     )
 }
@@ -423,7 +421,7 @@ private fun HitCommitRow(commit: HitCommit, onClick: () -> Unit) {
             .fillMaxWidth()
             .padding(vertical = 3.dp)
             .clip(RoundedCornerShape(8.dp))
-            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
+            .background(MiuixTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
             .clickable { onClick() }
             .padding(horizontal = 10.dp, vertical = 8.dp),
         verticalAlignment = Alignment.Top,
@@ -432,10 +430,10 @@ private fun HitCommitRow(commit: HitCommit, onClick: () -> Unit) {
             commit.sha,
             fontSize = 10.sp,
             fontFamily = FontFamily.Monospace,
-            color = MaterialTheme.colorScheme.onSecondaryContainer,
+            color = MiuixTheme.colorScheme.onSecondaryContainer,
             modifier = Modifier
                 .clip(RoundedCornerShape(4.dp))
-                .background(MaterialTheme.colorScheme.secondaryContainer)
+                .background(MiuixTheme.colorScheme.secondaryContainer)
                 .padding(horizontal = 5.dp, vertical = 2.dp),
         )
         Spacer(Modifier.width(8.dp))
@@ -448,7 +446,7 @@ private fun HitCommitRow(commit: HitCommit, onClick: () -> Unit) {
             )
             commit.date?.take(10)?.let { day ->
                 Spacer(Modifier.height(2.dp))
-                Text(day, fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(day, fontSize = 10.sp, color = MiuixTheme.colorScheme.onSurfaceVariantSummary)
             }
         }
     }
@@ -457,13 +455,13 @@ private fun HitCommitRow(commit: HitCommit, onClick: () -> Unit) {
 /** 资源区骨架：加载 UI 时保持与真实卡片一致的高度，避免内容跳动。 */
 @Composable
 private fun ResourceSkeletons() {
-    val shimmer = MaterialTheme.colorScheme.surfaceVariant
+    val shimmer = MiuixTheme.colorScheme.surfaceVariant
     repeat(2) {
         Spacer(Modifier.height(10.dp))
         Card(
             modifier = Modifier.fillMaxWidth(),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
-            shape = RoundedCornerShape(12.dp),
+            colors = CardDefaults.defaultColors(color = MiuixTheme.colorScheme.surfaceVariant),
+            cornerRadius = 12.dp,
         ) {
             Column(Modifier.padding(12.dp)) {
                 Box(Modifier.fillMaxWidth(0.4f).height(14.dp).clip(RoundedCornerShape(4.dp)).background(shimmer))
@@ -490,17 +488,17 @@ internal fun ReleaseCard(
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+        colors = CardDefaults.defaultColors(color = MiuixTheme.colorScheme.surfaceVariant),
     ) {
         Column(Modifier.padding(12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(tag, fontWeight = FontWeight.Bold, fontSize = 13.sp)
                 if (isLatest) {
                     Spacer(Modifier.width(6.dp))
-                    Text("最新", fontSize = 10.sp, color = MaterialTheme.colorScheme.primary)
+                    Text("最新", fontSize = 10.sp, color = MiuixTheme.colorScheme.primary)
                 }
                 Spacer(Modifier.weight(1f))
-                Text(formatPublished(published), fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(formatPublished(published), fontSize = 10.sp, color = MiuixTheme.colorScheme.onSurfaceVariantSummary)
             }
             assets.forEach { asset ->
                 Spacer(Modifier.height(8.dp))
@@ -515,7 +513,7 @@ internal fun ReleaseCard(
             }
             if (assets.isEmpty()) {
                 Spacer(Modifier.height(4.dp))
-                Text("该版本无附件", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("该版本无附件", fontSize = 11.sp, color = MiuixTheme.colorScheme.onSurfaceVariantSummary)
             }
         }
     }
@@ -547,22 +545,22 @@ internal fun AssetRow(
                     sizeText,
                     fontSize = 10.sp,
                     fontFamily = FontFamily.Monospace,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                     modifier = Modifier.padding(end = 6.dp),
                 )
             }
             Text(
                 asset.name, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f),
-                color = if (asset.abi == "arm64-v8a") MaterialTheme.colorScheme.primary else Color.Unspecified,
+                color = if (asset.abi == "arm64-v8a") MiuixTheme.colorScheme.primary else Color.Unspecified,
             )
             Spacer(Modifier.width(6.dp))
             Box(
                 modifier = Modifier
                     .clip(RoundedCornerShape(50))
                     .background(
-                        if (asset.kind == AssetKind.APK) MaterialTheme.colorScheme.primaryContainer
-                        else MaterialTheme.colorScheme.surfaceVariant,
+                        if (asset.kind == AssetKind.APK) MiuixTheme.colorScheme.primaryContainer
+                        else MiuixTheme.colorScheme.surfaceVariant,
                     )
                     .clickable { onCopy(label, asset.downloadUrl) }
                     .padding(horizontal = 8.dp, vertical = 2.dp),
@@ -571,8 +569,8 @@ internal fun AssetRow(
                     label,
                     fontSize = 10.sp,
                     color = if (asset.kind == AssetKind.APK)
-                        MaterialTheme.colorScheme.onPrimaryContainer
-                    else MaterialTheme.colorScheme.onSurfaceVariant,
+                        MiuixTheme.colorScheme.onPrimaryContainer
+                    else MiuixTheme.colorScheme.onSurfaceVariantSummary,
                 )
             }
             IconButton(onClick = { onCopy(label, asset.downloadUrl) }, modifier = Modifier.size(32.dp)) {
@@ -601,26 +599,26 @@ internal fun AssetRow(
             when (task.status) {
                 DownloadStatus.RUNNING -> {
                     LinearProgressIndicator(
-                        progress = { task.progress / 100f },
+                        progress = task.progress / 100f,
                         modifier = Modifier.fillMaxWidth().height(4.dp),
                     )
                     Spacer(Modifier.height(2.dp))
                     Text(
                         "下载中 ${task.progress}% · ${formatBytes(task.downloaded)}/${formatBytes(task.total)}（4 线程）",
-                        fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontSize = 10.sp, color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                     )
                 }
                 DownloadStatus.DONE -> Text(
                     if (task.isApk) "已下载到应用目录，点「安装」完成" else "已下载 · ${formatBytes(task.downloaded)}",
-                    fontSize = 10.sp, color = MaterialTheme.colorScheme.primary,
+                    fontSize = 10.sp, color = MiuixTheme.colorScheme.primary,
                 )
                 DownloadStatus.FAILED -> Text(
                     "下载失败：${task.error} · 点下载图标重试",
-                    fontSize = 10.sp, color = MaterialTheme.colorScheme.error,
+                    fontSize = 10.sp, color = MiuixTheme.colorScheme.error,
                 )
                 DownloadStatus.CANCELLED -> Text(
                     "已取消 · 点下载图标重新开始",
-                    fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontSize = 10.sp, color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                 )
             }
         }
@@ -660,13 +658,13 @@ private fun SubscriptionCard(
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+        colors = CardDefaults.defaultColors(color = MiuixTheme.colorScheme.surfaceVariant),
     ) {
         Column(Modifier.padding(12.dp)) {
             Text("订阅地址", fontWeight = FontWeight.Bold, fontSize = 13.sp)
             Spacer(Modifier.height(4.dp))
             Text("检测到 ${paths.size} 个配置/数据文件，点击复制 raw 地址", fontSize = 11.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant)
+                color = MiuixTheme.colorScheme.onSurfaceVariantSummary)
             paths.take(5).forEach { path ->
                 Spacer(Modifier.height(6.dp))
                 val links = SubscriptionLinks.build(repo.owner, repo.name, repo.defaultBranch, path)
@@ -687,9 +685,7 @@ private fun SubscriptionCard(
                 }
                 if (expanded) {
                     links.forEach { link ->
-                        TextButton(onClick = { onCopy(link.label, link.url) }, modifier = Modifier.fillMaxWidth()) {
-                            Text("复制 ${link.label}", fontSize = 11.sp)
-                        }
+                        TextButton(text = "复制 ${link.label}", onClick = { onCopy(link.label, link.url) }, modifier = Modifier.fillMaxWidth())
                     }
                 }
             }
@@ -703,21 +699,21 @@ private fun ReadmeFoldbackCard(repo: Repo) {
     var expanded = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
     Card(
         modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+        colors = CardDefaults.defaultColors(color = MiuixTheme.colorScheme.surfaceVariant),
     ) {
         Column(Modifier.padding(12.dp)) {
-            TextButton(onClick = { expanded.value = !expanded.value }, modifier = Modifier.fillMaxWidth()) {
-                Text(if (expanded.value) "收起 README" else "展开 README")
-            }
+            TextButton(
+                text = if (expanded.value) "收起 README" else "展开 README",
+                onClick = { expanded.value = !expanded.value },
+                modifier = Modifier.fillMaxWidth(),
+            )
             if (expanded.value) {
                 // README 正文不在元数据 API 里，也不为一个装饰区额外花配额；给出链接让用户自行查看。
                 val readmeUrl = repo.htmlUrl.ifBlank { "https://github.com/${repo.fullName}" }
                 Text("README 内容长且可能含远程图片，不在此加载。", fontSize = 11.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Text(readmeUrl, fontSize = 11.sp, color = MaterialTheme.colorScheme.primary)
-                TextButton(onClick = { clipboard.setText(AnnotatedString(readmeUrl)) }) {
-                    Text("复制 README 地址", fontSize = 11.sp)
-                }
+                    color = MiuixTheme.colorScheme.onSurfaceVariantSummary)
+                Text(readmeUrl, fontSize = 11.sp, color = MiuixTheme.colorScheme.primary)
+                TextButton(text = "复制 README 地址", onClick = { clipboard.setText(AnnotatedString(readmeUrl)) })
             }
         }
     }

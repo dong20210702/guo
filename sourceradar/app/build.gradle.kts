@@ -22,14 +22,14 @@ fun signingValue(key: String): String =
 
 android {
     namespace = "io.sourceradar.app"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "io.sourceradar.repo_watch"
         minSdk = 26
         targetSdk = 35
-        versionCode = 34
-        versionName = "1.0.24"
+        versionCode = 35
+        versionName = "1.0.25"
         // Step 1 只出 arm64-v8a；与既有主工程保持一致，包体/兼容性可控。
         ndk { abiFilters += listOf("arm64-v8a") }
     }
@@ -62,7 +62,6 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    kotlinOptions { jvmTarget = "17" }
     buildFeatures { compose = true }
 
     packaging {
@@ -80,6 +79,13 @@ android {
     }
 }
 
+// Kotlin 2.5 起旧 kotlinOptions 已移除，统一用顶层 compilerOptions。
+kotlin {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+    }
+}
+
 dependencies {
     implementation(project(":core:model"))
     implementation(project(":core:network"))
@@ -93,6 +99,7 @@ dependencies {
     implementation(libs.compose.foundation)
     implementation(libs.compose.material3)
     implementation(libs.compose.icons.extended)
+    implementation(libs.miuix.ui)
     implementation(libs.compose.ui.tooling.preview)
 
     implementation(libs.androidx.core.ktx)

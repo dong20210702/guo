@@ -22,18 +22,17 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.OpenInNew
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
+import top.yukonga.miuix.kmp.basic.Button
+import top.yukonga.miuix.kmp.basic.Card
+import top.yukonga.miuix.kmp.basic.CardDefaults
+import top.yukonga.miuix.kmp.basic.Icon
+import top.yukonga.miuix.kmp.basic.LinearProgressIndicator
+import top.yukonga.miuix.kmp.basic.IconButton
+import top.yukonga.miuix.kmp.theme.MiuixTheme
+import top.yukonga.miuix.kmp.basic.Scaffold
+import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.basic.TextButton
+import top.yukonga.miuix.kmp.basic.SmallTopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -112,7 +111,6 @@ class DownloadHistoryViewModel(app: Application) : AndroidViewModel(app) {
  * [onOpenRepo] 第一个参数是仓库 databaseId，第二个是 owner/name；
  * MainActivity 优先在 App 内打开仓库详情，若仓库已从索引移除则回退到 GitHub 网页。
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DownloadHistoryScreen(
     viewModel: DownloadHistoryViewModel,
@@ -125,8 +123,8 @@ fun DownloadHistoryScreen(
 
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = { Text("下载") },
+            SmallTopAppBar(
+                title = "下载",
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "返回")
@@ -134,9 +132,7 @@ fun DownloadHistoryScreen(
                 },
                 actions = {
                     if (items.isNotEmpty()) {
-                        TextButton(onClick = viewModel::clear) {
-                            Text("清空历史", fontSize = 12.sp)
-                        }
+                        TextButton(text = "清空历史", onClick = viewModel::clear)
                     }
                 },
             )
@@ -151,7 +147,7 @@ fun DownloadHistoryScreen(
             Text(
                 "进行中的任务实时显示进度；完成后进入历史，点任意记录直达对应仓库。",
                 fontSize = 11.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                 modifier = Modifier.padding(top = 8.dp, bottom = 8.dp),
             )
             LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -161,7 +157,7 @@ fun DownloadHistoryScreen(
                             "进行中（${running.size}）",
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.primary,
+                            color = MiuixTheme.colorScheme.primary,
                         )
                     }
                     items(running, key = { "run:${it.url}" }) { task ->
@@ -184,7 +180,7 @@ fun DownloadHistoryScreen(
                                 Icons.Filled.History,
                                 contentDescription = null,
                                 modifier = Modifier.size(48.dp),
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                tint = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                             )
                             Spacer(Modifier.height(12.dp))
                             Text("还没有下载记录", fontSize = 14.sp, fontWeight = FontWeight.Bold)
@@ -192,7 +188,7 @@ fun DownloadHistoryScreen(
                             Text(
                                 "在仓库详情页下载 Release 附件后，进度与记录都会显示在这里。",
                                 fontSize = 12.sp,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                             )
                         }
                     }
@@ -230,7 +226,7 @@ private fun RunningTaskRow(
             .fillMaxWidth()
             .clip(RoundedCornerShape(10.dp))
             .clickable(onClick = onOpenRepo),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
+        colors = CardDefaults.defaultColors(color = MiuixTheme.colorScheme.primaryContainer),
     ) {
         Column(Modifier.padding(12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -243,7 +239,7 @@ private fun RunningTaskRow(
                     modifier = Modifier.weight(1f),
                 )
                 Spacer(Modifier.width(8.dp))
-                Text("${task.progress}%", fontSize = 12.sp, color = MaterialTheme.colorScheme.primary)
+                Text("${task.progress}%", fontSize = 12.sp, color = MiuixTheme.colorScheme.primary)
                 IconButton(onClick = onCancel, modifier = Modifier.size(32.dp)) {
                     Icon(
                         Icons.Filled.Close,
@@ -254,7 +250,7 @@ private fun RunningTaskRow(
             }
             Spacer(Modifier.height(6.dp))
             LinearProgressIndicator(
-                progress = { task.progress / 100f },
+                progress = task.progress / 100f,
                 modifier = Modifier.fillMaxWidth().height(5.dp),
             )
             Spacer(Modifier.height(6.dp))
@@ -263,7 +259,7 @@ private fun RunningTaskRow(
                     "已下 ${formatHistorySize(task.downloaded)} / ${formatHistorySize(task.total)}（4 线程）",
                     fontSize = 10.sp,
                     fontFamily = FontFamily.Monospace,
-                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                    color = MiuixTheme.colorScheme.onPrimaryContainer,
                     modifier = Modifier.weight(1f),
                 )
                 val repoName = task.repoFullName
@@ -271,7 +267,7 @@ private fun RunningTaskRow(
                     Text(
                         repoName,
                         fontSize = 10.sp,
-                        color = MaterialTheme.colorScheme.primary,
+                        color = MiuixTheme.colorScheme.primary,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.padding(start = 8.dp),
@@ -291,10 +287,10 @@ private fun HistoryRow(
 ) {
     val status = runCatching { DownloadStatus.valueOf(item.status) }.getOrDefault(DownloadStatus.DONE)
     val statusColor = when (status) {
-        DownloadStatus.DONE -> MaterialTheme.colorScheme.primary
-        DownloadStatus.FAILED -> MaterialTheme.colorScheme.error
-        DownloadStatus.CANCELLED -> MaterialTheme.colorScheme.onSurfaceVariant
-        DownloadStatus.RUNNING -> MaterialTheme.colorScheme.secondary
+        DownloadStatus.DONE -> MiuixTheme.colorScheme.primary
+        DownloadStatus.FAILED -> MiuixTheme.colorScheme.error
+        DownloadStatus.CANCELLED -> MiuixTheme.colorScheme.onSurfaceVariantSummary
+        DownloadStatus.RUNNING -> MiuixTheme.colorScheme.secondary
     }
     val statusText = when (status) {
         DownloadStatus.DONE -> "已完成"
@@ -310,7 +306,7 @@ private fun HistoryRow(
             .fillMaxWidth()
             .clip(RoundedCornerShape(10.dp))
             .clickable(onClick = onOpenRepo),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+        colors = CardDefaults.defaultColors(color = MiuixTheme.colorScheme.surfaceVariant),
     ) {
         Column(Modifier.padding(12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -331,13 +327,13 @@ private fun HistoryRow(
                     Icons.Filled.OpenInNew,
                     contentDescription = null,
                     modifier = Modifier.size(14.dp),
-                    tint = MaterialTheme.colorScheme.primary,
+                    tint = MiuixTheme.colorScheme.primary,
                 )
                 Spacer(Modifier.width(4.dp))
                 Text(
                     item.repoFullName ?: "来源仓库未知",
                     fontSize = 11.sp,
-                    color = MaterialTheme.colorScheme.primary,
+                    color = MiuixTheme.colorScheme.primary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
@@ -350,14 +346,14 @@ private fun HistoryRow(
                         (if (item.isApk) "  ·  APK" else ""),
                     fontSize = 10.sp,
                     fontFamily = FontFamily.Monospace,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                     modifier = Modifier.weight(1f),
                 )
                 if (canInstall) {
                     Button(
                         onClick = onInstall,
                         modifier = Modifier.height(30.dp),
-                        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 10.dp),
+                        insideMargin = androidx.compose.foundation.layout.PaddingValues(horizontal = 10.dp),
                     ) {
                         Text("安装", fontSize = 11.sp)
                     }

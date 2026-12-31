@@ -7,7 +7,7 @@ plugins {
 
 android {
     namespace = "io.sourceradar.core.network"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig { minSdk = 26 }
 
@@ -15,7 +15,6 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    kotlinOptions { jvmTarget = "17" }
 }
 
 // Apollo：用本地 vendor 的 schema，构建期不需要 GITHUB_TOKEN、不需要联网下 schema。
@@ -25,6 +24,13 @@ apollo {
         packageName.set("io.sourceradar.core.network.generated")
         // GitHub 的 DateTime 是 ISO-8601 字符串；映射成 String 省去 Any? 强转
         mapScalar("DateTime", "kotlin.String")
+    }
+}
+
+// Kotlin 2.5 起旧 kotlinOptions 已移除，统一用顶层 compilerOptions。
+kotlin {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
     }
 }
 

@@ -14,11 +14,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.FloatingActionButton
-import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import top.yukonga.miuix.kmp.basic.FloatingActionButton
+import top.yukonga.miuix.kmp.basic.Icon
+import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.basic.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.LaunchedEffect
@@ -58,6 +57,10 @@ import io.sourceradar.feature.list.UpdatesViewModel
 import io.sourceradar.feature.settings.DiagnosticsScreen
 import io.sourceradar.feature.settings.SettingsScreen
 import io.sourceradar.feature.settings.SettingsViewModel
+import top.yukonga.miuix.kmp.theme.ColorSchemeMode
+import top.yukonga.miuix.kmp.theme.MiuixTheme
+import top.yukonga.miuix.kmp.theme.ThemeController
+import androidx.compose.material3.AlertDialog
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
@@ -81,11 +84,15 @@ class MainActivity : ComponentActivity() {
         // 前台兜底在 onResume 里做（冷启动也会触发一次），避免 onCreate+onResume 双重入队浪费配额。
 
         setContent {
-            SourceRadarApp(
-                initialUpdates = openUpdates,
-                onOpenNotificationSettings = { openNotificationSettings() },
-                onExit = { finish() },
-            )
+            // 全局 Miuix（HyperOS）主题：System 模式自动跟随系统深浅色。
+            val controller = remember { ThemeController(ColorSchemeMode.System) }
+            MiuixTheme(controller = controller) {
+                SourceRadarApp(
+                    initialUpdates = openUpdates,
+                    onOpenNotificationSettings = { openNotificationSettings() },
+                    onExit = { finish() },
+                )
+            }
         }
     }
 
@@ -193,6 +200,9 @@ private fun SourceRadarApp(
                     onOpenDiscover = { go(Screen.Discover) },
                     onOpenManage = { go(Screen.Manage) },
                     onOpenDownloads = { go(Screen.DownloadHistory) },
+                    // 原右下角两个 FAB 收进顶栏：设置、更新铃铛排在下载图标前面。
+                    onOpenSettings = { go(Screen.Settings) },
+                    onOpenUpdates = { go(Screen.Updates) },
                     onOpenRelease = { event ->
                         go(
                             Screen.Release(
@@ -205,23 +215,6 @@ private fun SourceRadarApp(
                         )
                     },
                 )
-                androidx.compose.foundation.layout.Column(
-                    modifier = Modifier.align(Alignment.BottomEnd).padding(16.dp),
-                    verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp),
-                ) {
-                    FloatingActionButton(
-                        onClick = { go(Screen.Settings) },
-                        modifier = Modifier.align(Alignment.End),
-                    ) {
-                        Icon(Icons.Filled.Settings, contentDescription = "设置")
-                    }
-                    FloatingActionButton(
-                        onClick = { go(Screen.Updates) },
-                        modifier = Modifier.align(Alignment.End),
-                    ) {
-                        Icon(Icons.Filled.Notifications, contentDescription = "更新列表")
-                    }
-                }
             }
         }
 
@@ -348,13 +341,16 @@ private fun SourceRadarApp(
                 )
             },
             dismissButton = {
-                TextButton(onClick = { confirmExit = false }) { Text("手误点错") }
+                TextButton(text = "手误点错", onClick = { confirmExit = false })
             },
             confirmButton = {
-                TextButton(onClick = {
-                    confirmExit = false
-                    onExit()
-                }) { Text("确认退出") }
+                TextButton(
+                    text = "确认退出",
+                    onClick = {
+                        confirmExit = false
+                        onExit()
+                    },
+                )
             },
         )
     }

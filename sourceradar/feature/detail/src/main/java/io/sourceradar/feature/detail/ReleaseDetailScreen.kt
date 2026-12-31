@@ -17,15 +17,14 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.OpenInBrowser
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
+import top.yukonga.miuix.kmp.basic.CircularProgressIndicator
+import top.yukonga.miuix.kmp.basic.Icon
+import top.yukonga.miuix.kmp.basic.IconButton
+import top.yukonga.miuix.kmp.theme.MiuixTheme
+import top.yukonga.miuix.kmp.basic.Scaffold
+import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.basic.TextButton
+import top.yukonga.miuix.kmp.basic.SmallTopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -56,7 +55,6 @@ import io.sourceradar.core.network.DownloadTask
  * 数据：先从情报快照带进来的 `initialBody`（已截断 320 字）铺一屏，
  * 同时拉 `/releases/tags/{tag}` 补 notes 全文与 assets；拉失败也还能读摘要、能打开 GitHub。
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ReleaseDetailScreen(
     repoId: Long,
@@ -90,8 +88,8 @@ fun ReleaseDetailScreen(
 
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = { Text("发布详情", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+            SmallTopAppBar(
+                title = "发布详情",
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "返回")
@@ -125,7 +123,7 @@ fun ReleaseDetailScreen(
             Text(
                 fullName,
                 fontSize = 12.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -133,7 +131,7 @@ fun ReleaseDetailScreen(
             Text(tag.ifBlank { "最新版本" }, fontSize = 24.sp, fontWeight = FontWeight.Bold)
             info?.publishedAt?.takeIf { it.isNotBlank() }?.let {
                 Spacer(Modifier.height(4.dp))
-                Text(formatPublished(it), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(formatPublished(it), fontSize = 12.sp, color = MiuixTheme.colorScheme.onSurfaceVariantSummary)
             }
 
             if (loading) {
@@ -150,9 +148,9 @@ fun ReleaseDetailScreen(
                 Text(
                     "完整内容没拉到：$message",
                     fontSize = 12.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                 )
-                TextButton(onClick = { attempt++ }) { Text("重新加载") }
+                TextButton(text = "重新加载", onClick = { attempt++ })
             }
 
             // ---- 更新说明 ----
@@ -169,13 +167,13 @@ fun ReleaseDetailScreen(
                         Text(
                             "（以上是情报快照里的摘要，完整说明未加载）",
                             fontSize = 11.sp,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                         )
                     }
                 }
                 !loading -> {
                     Spacer(Modifier.height(6.dp))
-                    Text("这个版本没有写更新说明", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text("这个版本没有写更新说明", fontSize = 12.sp, color = MiuixTheme.colorScheme.onSurfaceVariantSummary)
                 }
             }
 
@@ -185,7 +183,7 @@ fun ReleaseDetailScreen(
                 SectionTitle("下载")
                 info?.assets?.size?.takeIf { it > 0 }?.let {
                     Spacer(Modifier.width(6.dp))
-                    Text("$it 个", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text("$it 个", fontSize = 11.sp, color = MiuixTheme.colorScheme.onSurfaceVariantSummary)
                 }
             }
             val assets = info?.assets.orEmpty()
@@ -194,7 +192,7 @@ fun ReleaseDetailScreen(
                 Text(
                     if (loading) "正在加载附件…" else "该版本没有可下载的附件",
                     fontSize = 12.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                 )
             } else {
                 Spacer(Modifier.height(8.dp))

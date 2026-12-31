@@ -1,4 +1,6 @@
 package io.sourceradar.feature.list
+import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material.icons.filled.Settings
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -26,21 +28,16 @@ import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Star
-import androidx.compose.material3.AssistChip
-import androidx.compose.material3.AssistChipDefaults
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.pulltorefresh.PullToRefreshBox
-import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
+import top.yukonga.miuix.kmp.basic.Card
+import top.yukonga.miuix.kmp.basic.CardDefaults
+import top.yukonga.miuix.kmp.basic.Icon
+import top.yukonga.miuix.kmp.basic.IconButton
+import top.yukonga.miuix.kmp.basic.TextButton
+import top.yukonga.miuix.kmp.theme.MiuixTheme
+import top.yukonga.miuix.kmp.basic.TextField
+import top.yukonga.miuix.kmp.basic.Scaffold
+import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.basic.SmallTopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -74,6 +71,8 @@ import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import io.sourceradar.core.network.ApiError
 import io.sourceradar.core.network.DownloadStatus
+import top.yukonga.miuix.kmp.basic.PullToRefresh
+import top.yukonga.miuix.kmp.basic.rememberPullToRefreshState
 import io.sourceradar.core.model.LinkedState
 import io.sourceradar.core.model.ReleaseEvent
 import io.sourceradar.core.model.Repo
@@ -89,7 +88,6 @@ import java.util.Locale
 /**
  * 首页：搜索框 + 筛选 chip 行 + LazyColumn 单列卡片。按 pushedAt 倒序（不让 star 决定排序）。
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(
     viewModel: HomeViewModel,
@@ -98,6 +96,10 @@ fun HomeScreen(
     onOpenManage: () -> Unit,
     /** 顶栏右上角下载图标：进入下载中心（实时进度 + 历史）。 */
     onOpenDownloads: () -> Unit = {},
+    /** 原右下角设置 FAB，现收进顶栏、位于下载图标左侧。 */
+    onOpenSettings: () -> Unit = {},
+    /** 原右下角更新铃铛 FAB，现收进顶栏、位于下载图标左侧。 */
+    onOpenUpdates: () -> Unit = {},
     /** 点「查看发布详情 ›」：进 App 内发布详情页，不再弹外部打开方式 chooser。 */
     onOpenRelease: (ReleaseEvent) -> Unit = {},
 ) {
@@ -135,22 +137,29 @@ fun HomeScreen(
 
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = { Text("SourceRadar", fontWeight = FontWeight.Bold) },
+            SmallTopAppBar(
+                title = "SourceRadar",
                 actions = {
                     // 顶栏也要能看出滞后：列表区的警告需要滚到顶部才见，
                     // 而用户可能在任意 tab 停留，顶栏是唯一全程可见的位置。
                     val topStaleHours = dataStaleHours(state.dataAsOf)
                     Text(
                         text = if (topStaleHours >= STALE_DATA_HOURS)
-                            "⚠ 数据滞后 ${topStaleHours}h"
-                        else "数据截至 ${formatTime(state.dataAsOf)}",
+                            "⚠ 滞后 ${topStaleHours}h"
+                        else formatTime(state.dataAsOf),
                         fontSize = 11.sp,
                         color = if (topStaleHours >= STALE_DATA_HOURS)
-                            MaterialTheme.colorScheme.error
-                        else MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(end = 8.dp),
+                            MiuixTheme.colorScheme.error
+                        else MiuixTheme.colorScheme.onSurfaceVariantSummary,
+                        modifier = Modifier.padding(end = 4.dp),
                     )
+                    // 原右下角两个旋钮：设置、更新，排在下载图标前面
+                    IconButton(onClick = onOpenSettings) {
+                        Icon(Icons.Filled.Settings, contentDescription = "设置")
+                    }
+                    IconButton(onClick = onOpenUpdates) {
+                        Icon(Icons.Filled.Notifications, contentDescription = "更新列表")
+                    }
                     IconButton(onClick = onOpenDownloads) {
                         Box {
                             Icon(Icons.Filled.Download, contentDescription = "下载与历史")
@@ -161,29 +170,24 @@ fun HomeScreen(
                                         .align(Alignment.TopEnd)
                                         .size(8.dp)
                                         .clip(CircleShape)
-                                        .background(MaterialTheme.colorScheme.error),
+                                        .background(MiuixTheme.colorScheme.error),
                                 )
                             }
                         }
-                    }
-                    IconButton(onClick = onOpenDiscover) {
-                        Icon(Icons.Filled.Public, contentDescription = "增量发现")
-                    }
-                    IconButton(onClick = onOpenManage) {
-                        Icon(Icons.Filled.Add, contentDescription = "订阅管理")
                     }
                 },
             )
         },
     ) { padding ->
         Column(modifier = Modifier.fillMaxSize().padding(padding)) {
-            OutlinedTextField(
+            TextField(
                 value = state.query,
                 onValueChange = viewModel::onQueryChange,
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
                 singleLine = true,
+                label = "搜项目 / 作者 / 关键词",
+                useLabelAsPlaceholder = true,
                 leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
-                placeholder = { Text("搜项目 / 作者 / 关键词") },
             )
 
             Row(
@@ -191,14 +195,10 @@ fun HomeScreen(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 HomeFilter.entries.forEach { filter ->
-                    AssistChip(
+                    SrChip(
+                        text = filter.label,
+                        selected = state.filter == filter,
                         onClick = { viewModel.onFilterChange(filter) },
-                        label = { Text(filter.label) },
-                        colors = AssistChipDefaults.assistChipColors(
-                            containerColor = if (state.filter == filter)
-                                MaterialTheme.colorScheme.primaryContainer
-                            else Color.Transparent,
-                        ),
                     )
                 }
             }
@@ -215,32 +215,21 @@ fun HomeScreen(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text("分组", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    AssistChip(
+                    Text("分组", fontSize = 11.sp, color = MiuixTheme.colorScheme.onSurfaceVariantSummary)
+                    SrChip(
+                        text = "全部",
+                        selected = state.groupFilter == 0L,
                         onClick = { viewModel.onGroupFilterChange(0L) },
-                        label = { Text("全部", fontSize = 11.sp) },
-                        colors = AssistChipDefaults.assistChipColors(
-                            containerColor = if (state.groupFilter == 0L)
-                                MaterialTheme.colorScheme.primaryContainer else Color.Transparent,
-                        ),
                     )
                     state.groups.forEach { group ->
                         val selected = state.groupFilter == group.id
-                        AssistChip(
+                        SrChip(
+                            text = group.name,
+                            selected = selected,
                             onClick = { viewModel.onGroupFilterChange(group.id) },
-                            label = { Text(group.name, fontSize = 11.sp) },
-                            leadingIcon = {
-                                Box(
-                                    Modifier.size(8.dp).clip(CircleShape).background(Color(group.color)),
-                                )
-                            },
-                            colors = AssistChipDefaults.assistChipColors(
-                                containerColor = if (selected) Color(group.color) else Color.Transparent,
-                                labelColor = if (selected) Color.White
-                                else MaterialTheme.colorScheme.onSurface,
-                                leadingIconContentColor = if (selected) Color.White
-                                else MaterialTheme.colorScheme.onSurface,
-                            ),
+                            dotColor = Color(group.color),
+                            selectedBackground = Color(group.color),
+                            selectedContentColor = Color.White,
                         )
                     }
                 }
@@ -256,23 +245,13 @@ fun HomeScreen(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text("版本类型", fontSize = 11.sp,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        color = MiuixTheme.colorScheme.onSurfaceVariantSummary)
                     ReleaseFilter.entries.forEach { rf ->
-                        AssistChip(
+                        SrChip(
+                            text = if (rf == ReleaseFilter.PRERELEASE && state.hiddenPrereleaseCount > 0)
+                                "${rf.label} ${state.hiddenPrereleaseCount}" else rf.label,
+                            selected = state.releaseFilter == rf,
                             onClick = { viewModel.onReleaseFilterChange(rf) },
-                            label = {
-                                Text(
-                                    if (rf == ReleaseFilter.PRERELEASE && state.hiddenPrereleaseCount > 0)
-                                        "${rf.label} ${state.hiddenPrereleaseCount}"
-                                    else rf.label,
-                                    fontSize = 11.sp,
-                                )
-                            },
-                            colors = AssistChipDefaults.assistChipColors(
-                                containerColor = if (state.releaseFilter == rf)
-                                    MaterialTheme.colorScheme.primaryContainer
-                                else Color.Transparent,
-                            ),
                         )
                     }
                 }
@@ -289,8 +268,8 @@ fun HomeScreen(
                     text = "现在显示的是 ${formatTime(state.dataAsOf)} 的抓包数据",
                     fontSize = 12.sp,
                     color = if (dataStaleHours(state.dataAsOf) >= STALE_DATA_HOURS)
-                        MaterialTheme.colorScheme.error
-                    else MaterialTheme.colorScheme.onSurfaceVariant,
+                        MiuixTheme.colorScheme.error
+                    else MiuixTheme.colorScheme.onSurfaceVariantSummary,
                 )
                 Spacer(Modifier.width(6.dp))
                 Text(
@@ -298,8 +277,8 @@ fun HomeScreen(
                         "· 本次发现 ${state.newRepoCount} 个新仓库"
                     else "· 本次没有发现新仓库",
                     fontSize = 12.sp,
-                    color = if (state.newRepoCount > 0) MaterialTheme.colorScheme.primary
-                    else MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = if (state.newRepoCount > 0) MiuixTheme.colorScheme.primary
+                    else MiuixTheme.colorScheme.onSurfaceVariantSummary,
                 )
             }
 
@@ -314,7 +293,7 @@ fun HomeScreen(
                         "下拉刷新后若时间不变，说明上游定时任务未运行，" +
                         "App 取数本身正常；可到「网络诊断」看取数轨迹确认。",
                     fontSize = 11.sp,
-                    color = MaterialTheme.colorScheme.error,
+                    color = MiuixTheme.colorScheme.error,
                     modifier = Modifier.padding(horizontal = 14.dp, vertical = 2.dp),
                 )
             }
@@ -357,10 +336,11 @@ fun HomeScreen(
                     Text(
                         seenLabel,
                         fontSize = 11.sp,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                         modifier = Modifier.weight(1f),
                     )
                     TextButton(
+                        text = "回到上次位置",
                         onClick = {
                             val target = if (state.filter == HomeFilter.NEW_VERSION) {
                                 state.releaseEvents.indexOfFirst {
@@ -381,7 +361,7 @@ fun HomeScreen(
                                 }
                             }
                         },
-                    ) { Text("回到上次位置", fontSize = 11.sp) }
+                    )
                 }
             }
 
@@ -394,19 +374,19 @@ fun HomeScreen(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(MaterialTheme.colorScheme.secondaryContainer)
+                        .background(MiuixTheme.colorScheme.secondaryContainer)
                         .padding(horizontal = 12.dp, vertical = 6.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(note, fontSize = 11.sp,
-                        color = MaterialTheme.colorScheme.onSecondaryContainer)
+                        color = MiuixTheme.colorScheme.onSecondaryContainer)
                 }
             }
 
-            PullToRefreshBox(
+            PullToRefresh(
                 isRefreshing = state.refresh.isRefreshing,
                 onRefresh = { viewModel.refresh() },
-                state = pullState,
+                pullToRefreshState = pullState,
                 modifier = Modifier.fillMaxSize(),
             ) {
                 when {
@@ -552,7 +532,7 @@ private fun ReleaseFeedCard(
                 modifier = Modifier
                     .size(24.dp)
                     .clip(CircleShape)
-                    .background(MaterialTheme.colorScheme.surfaceVariant),
+                    .background(MiuixTheme.colorScheme.surfaceVariant),
             )
             Spacer(Modifier.width(8.dp))
             Text(
@@ -563,7 +543,7 @@ private fun ReleaseFeedCard(
                 modifier = Modifier.weight(1f),
             )
             event.relativePublishedAt().takeIf { it.isNotBlank() }?.let { time ->
-                Text(time, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(time, fontSize = 11.sp, color = MiuixTheme.colorScheme.onSurfaceVariantSummary)
             }
         }
 
@@ -571,15 +551,15 @@ private fun ReleaseFeedCard(
             modifier = Modifier
                 .fillMaxWidth()
                 .clickable(enabled = event.databaseId > 0) { onOpenRepo() },
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-            shape = RoundedCornerShape(12.dp),
+            colors = CardDefaults.defaultColors(color = MiuixTheme.colorScheme.surface),
+            cornerRadius = 12.dp,
         ) {
             Column(modifier = Modifier.fillMaxWidth().padding(14.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         "${event.owner} / ${event.repoName}",
                         fontSize = 11.sp,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f),
@@ -589,13 +569,13 @@ private fun ReleaseFeedCard(
                         Box(
                             Modifier
                                 .clip(RoundedCornerShape(50))
-                                .background(MaterialTheme.colorScheme.tertiaryContainer)
+                                .background(MiuixTheme.colorScheme.tertiaryContainer)
                                 .padding(horizontal = 8.dp, vertical = 2.dp),
                         ) {
                             Text(
                                 "预发布",
                                 fontSize = 10.sp,
-                                color = MaterialTheme.colorScheme.onTertiaryContainer,
+                                color = MiuixTheme.colorScheme.onTertiaryContainer,
                             )
                         }
                     }
@@ -604,13 +584,13 @@ private fun ReleaseFeedCard(
                         Box(
                             Modifier
                                 .clip(RoundedCornerShape(50))
-                                .background(MaterialTheme.colorScheme.primary)
+                                .background(MiuixTheme.colorScheme.primary)
                                 .padding(horizontal = 8.dp, vertical = 2.dp),
                         ) {
                             Text(
                                 "新版本",
                                 fontSize = 10.sp,
-                                color = MaterialTheme.colorScheme.onPrimary,
+                                color = MiuixTheme.colorScheme.onPrimary,
                             )
                         }
                     }
@@ -631,7 +611,7 @@ private fun ReleaseFeedCard(
                         body.trim(),
                         fontSize = 12.sp,
                         lineHeight = 19.sp,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                         maxLines = 6,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -646,9 +626,9 @@ private fun ReleaseFeedCard(
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Medium,
                         color = if (event.htmlUrl.isNullOrBlank()) {
-                            MaterialTheme.colorScheme.onSurfaceVariant
+                            MiuixTheme.colorScheme.onSurfaceVariantSummary
                         } else {
-                            MaterialTheme.colorScheme.primary
+                            MiuixTheme.colorScheme.primary
                         },
                         modifier = Modifier
                             .clip(RoundedCornerShape(50))
@@ -679,12 +659,12 @@ private fun RepoCard(
                 else Modifier
             )
             .clickable(enabled = !lost) { onClick() },
-        colors = CardDefaults.cardColors(
-            containerColor = if (lost)
-                MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
-            else MaterialTheme.colorScheme.surface,
+        colors = CardDefaults.defaultColors(
+            color = if (lost)
+                MiuixTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
+            else MiuixTheme.colorScheme.surface,
         ),
-        shape = RoundedCornerShape(12.dp),
+        cornerRadius = 12.dp,
     ) {
         Row(modifier = Modifier.padding(12.dp)) {
             AsyncImage(
@@ -697,7 +677,7 @@ private fun RepoCard(
                 modifier = Modifier
                     .size(48.dp)
                     .clip(RoundedCornerShape(12.dp))
-                    .background(MaterialTheme.colorScheme.surfaceVariant),
+                    .background(MiuixTheme.colorScheme.surfaceVariant),
             )
             Spacer(Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
@@ -705,7 +685,7 @@ private fun RepoCard(
                 Text(
                     repo.fullName,
                     fontSize = 12.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -714,7 +694,7 @@ private fun RepoCard(
                     Text(
                         desc,
                         fontSize = 12.sp,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -738,7 +718,7 @@ private fun RepoCard(
                     }
                     Text("★ ${repo.stargazerCount}", fontSize = 11.sp)
                     Spacer(Modifier.width(8.dp))
-                    Text(repo.relativePushedAt(), fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(repo.relativePushedAt(), fontSize = 11.sp, color = MiuixTheme.colorScheme.onSurfaceVariantSummary)
                     if (repo.isOffline) {
                         Spacer(Modifier.width(6.dp))
                         Text("离线", fontSize = 10.sp, color = Color.Gray)
@@ -750,11 +730,11 @@ private fun RepoCard(
                         Box(
                             Modifier
                                 .clip(RoundedCornerShape(50))
-                                .background(MaterialTheme.colorScheme.primaryContainer)
+                                .background(MiuixTheme.colorScheme.primaryContainer)
                                 .padding(horizontal = 8.dp, vertical = 2.dp),
                         ) {
                             Text("有产物 ${repo.latestReleaseTag}", fontSize = 10.sp,
-                                color = MaterialTheme.colorScheme.onPrimaryContainer)
+                                color = MiuixTheme.colorScheme.onPrimaryContainer)
                         }
                     }
                     // 情报源命中：P0 是「和解析/取流直接相关」的提交，优先单独标出来
@@ -893,13 +873,13 @@ private fun ErrorStrip(error: ApiError, onDismiss: () -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.errorContainer)
+            .background(MiuixTheme.colorScheme.errorContainer)
             .padding(horizontal = 12.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(message, fontSize = 11.sp, color = MaterialTheme.colorScheme.onErrorContainer,
+        Text(message, fontSize = 11.sp, color = MiuixTheme.colorScheme.onErrorContainer,
             modifier = Modifier.weight(1f))
-        Text("关闭", fontSize = 11.sp, color = MaterialTheme.colorScheme.onErrorContainer,
+        Text("关闭", fontSize = 11.sp, color = MiuixTheme.colorScheme.onErrorContainer,
             modifier = Modifier.clickable { onDismiss() })
     }
 }
@@ -962,4 +942,38 @@ private fun isoMillis(text: String): Long = try {
     java.time.OffsetDateTime.parse(text).toInstant().toEpochMilli()
 } catch (_: Throwable) {
     0L
+}
+
+
+/** Miuix 风格胶囊筛选芯片：替代 Material3 AssistChip/FilterChip（Miuix 没有 chip 组件）。 */
+@Composable
+internal fun SrChip(
+    text: String,
+    selected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    dotColor: Color? = null,
+    selectedBackground: Color = MiuixTheme.colorScheme.primaryContainer,
+    selectedContentColor: Color = MiuixTheme.colorScheme.onPrimaryContainer,
+    unselectedContentColor: Color = MiuixTheme.colorScheme.onSurface,
+) {
+    Row(
+        modifier = modifier
+            .clip(RoundedCornerShape(50))
+            .background(if (selected) selectedBackground else MiuixTheme.colorScheme.surfaceContainer)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 12.dp, vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (dotColor != null) {
+            Box(Modifier.size(8.dp).clip(CircleShape).background(dotColor))
+            Spacer(Modifier.width(4.dp))
+        }
+        Text(
+            text = text,
+            fontSize = 11.sp,
+            color = if (selected) selectedContentColor else unselectedContentColor,
+            maxLines = 1,
+        )
+    }
 }

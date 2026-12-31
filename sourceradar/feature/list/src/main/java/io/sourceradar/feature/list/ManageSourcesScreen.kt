@@ -17,19 +17,17 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material3.AssistChip
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
+import top.yukonga.miuix.kmp.basic.Button
+import top.yukonga.miuix.kmp.basic.Card
+import top.yukonga.miuix.kmp.basic.CardDefaults
+import top.yukonga.miuix.kmp.basic.Icon
+import top.yukonga.miuix.kmp.basic.IconButton
+import top.yukonga.miuix.kmp.theme.MiuixTheme
+import top.yukonga.miuix.kmp.basic.Button
+import top.yukonga.miuix.kmp.basic.TextField
+import top.yukonga.miuix.kmp.basic.Scaffold
+import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.basic.SmallTopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -41,7 +39,6 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import java.util.Locale
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ManageSourcesScreen(
     viewModel: ManageSourcesViewModel,
@@ -59,8 +56,8 @@ fun ManageSourcesScreen(
 
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = { Text("订阅管理") },
+            SmallTopAppBar(
+                title = "订阅管理",
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "返回")
@@ -78,14 +75,16 @@ fun ManageSourcesScreen(
         ) {
             Text("自定义仓库", fontWeight = FontWeight.Bold)
             Spacer(Modifier.height(8.dp))
-            OutlinedTextField(
+            TextField(
                 value = state.repoInput,
                 onValueChange = viewModel::onRepoInputChange,
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
-                placeholder = { Text("owner/repo") },
-                supportingText = { Text("会先验证仓库存在，再按 databaseId 加入监控") },
+                label = "owner/repo",
+                useLabelAsPlaceholder = true,
             )
+            Text("会先验证仓库存在，再按 databaseId 加入监控", fontSize = 11.sp,
+                color = MiuixTheme.colorScheme.onSurfaceVariantSummary)
             Spacer(Modifier.height(8.dp))
             Button(
                 onClick = viewModel::addRepo,
@@ -94,12 +93,12 @@ fun ManageSourcesScreen(
 
             Spacer(Modifier.height(12.dp))
             if (state.customRepos.isEmpty()) {
-                Text("还没有自定义仓库", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("还没有自定义仓库", fontSize = 12.sp, color = MiuixTheme.colorScheme.onSurfaceVariantSummary)
             } else {
                 state.customRepos.forEach { repo ->
                     Card(
                         modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp),
-                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+                        colors = CardDefaults.defaultColors(color = MiuixTheme.colorScheme.surfaceVariant),
                     ) {
                         Row(
                             modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
@@ -108,7 +107,7 @@ fun ManageSourcesScreen(
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(repo.fullName, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                 Text("★ ${repo.stargazerCount}", fontSize = 11.sp,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    color = MiuixTheme.colorScheme.onSurfaceVariantSummary)
                             }
                             IconButton(onClick = { viewModel.removeRepo(repo) }) {
                                 Icon(Icons.Filled.Delete, contentDescription = "移除仓库", modifier = Modifier.size(18.dp))
@@ -121,14 +120,16 @@ fun ManageSourcesScreen(
             Spacer(Modifier.height(24.dp))
             Text("发现关键词", fontWeight = FontWeight.Bold)
             Spacer(Modifier.height(8.dp))
-            OutlinedTextField(
+            TextField(
                 value = state.keywordInput,
                 onValueChange = viewModel::onKeywordInputChange,
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
-                placeholder = { Text("例如 android-player") },
-                supportingText = { Text("保存到本地，可在「增量发现」里一键搜索") },
+                label = "例如 android-player",
+                useLabelAsPlaceholder = true,
             )
+            Text("保存到本地，可在「增量发现」里一键搜索", fontSize = 11.sp,
+                color = MiuixTheme.colorScheme.onSurfaceVariantSummary)
             Spacer(Modifier.height(8.dp))
             Button(
                 onClick = viewModel::addKeyword,
@@ -137,16 +138,17 @@ fun ManageSourcesScreen(
 
             Spacer(Modifier.height(12.dp))
             if (state.keywords.isEmpty()) {
-                Text("还没有保存的关键词", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("还没有保存的关键词", fontSize = 12.sp, color = MiuixTheme.colorScheme.onSurfaceVariantSummary)
             } else {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     state.keywords.forEach { keyword ->
-                        AssistChip(
+                        SrChip(
+                            text = "$keyword ×",
+                            selected = false,
                             onClick = { viewModel.removeKeyword(keyword) },
-                            label = { Text("$keyword ×") },
                         )
                     }
                 }
@@ -157,8 +159,8 @@ fun ManageSourcesScreen(
                 Text(
                     message,
                     fontSize = 12.sp,
-                    color = if (state.isError) MaterialTheme.colorScheme.error
-                    else MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = if (state.isError) MiuixTheme.colorScheme.error
+                    else MiuixTheme.colorScheme.onSurfaceVariantSummary,
                     modifier = Modifier.clickable { viewModel.clearMessage() },
                 )
             }
@@ -169,7 +171,7 @@ fun ManageSourcesScreen(
             Text(
                 "导出包含收藏/自定义仓库、分组颜色与静音设置、关键词；导入按 databaseId 和分组名合并，不覆盖本机已有数据。",
                 fontSize = 11.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
             )
             Spacer(Modifier.height(8.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -181,7 +183,7 @@ fun ManageSourcesScreen(
                     },
                     enabled = !state.busy,
                 ) { Text("导出 JSON") }
-                OutlinedButton(
+                Button(
                     onClick = { importLauncher.launch(arrayOf("application/json", "*/*")) },
                     enabled = !state.busy,
                 ) { Text("导入（合并）") }
@@ -191,7 +193,7 @@ fun ManageSourcesScreen(
             Text(
                 "所有项目按 pushedAt 倒序展示；自定义仓库会一起进入后台检查，分组静音只影响通知、不影响事件记录。",
                 fontSize = 11.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
             )
         }
     }

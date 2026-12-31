@@ -14,20 +14,17 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.AssistChip
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
+import top.yukonga.miuix.kmp.basic.Button
+import top.yukonga.miuix.kmp.basic.Card
+import top.yukonga.miuix.kmp.basic.CardDefaults
+import top.yukonga.miuix.kmp.basic.Icon
+import top.yukonga.miuix.kmp.basic.IconButton
+import top.yukonga.miuix.kmp.theme.MiuixTheme
+import top.yukonga.miuix.kmp.basic.TextField
+import top.yukonga.miuix.kmp.basic.Scaffold
+import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.basic.TextButton
+import top.yukonga.miuix.kmp.basic.SmallTopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -44,7 +41,6 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DiscoverScreen(
     viewModel: DiscoverViewModel,
@@ -54,8 +50,8 @@ fun DiscoverScreen(
 
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = { Text("增量发现") },
+            SmallTopAppBar(
+                title = "增量发现",
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "返回")
@@ -75,41 +71,40 @@ fun DiscoverScreen(
                 "增量起点：${formatDate(state.lastDiscoverAt)}" +
                     if (state.lastDiscoverAt == 0L) "（首次运行按最近 7 天）" else "（上次成功发现）",
                 fontSize = 11.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
             )
             Spacer(Modifier.height(10.dp))
 
-            OutlinedTextField(
+            TextField(
                 value = state.query,
                 onValueChange = viewModel::onQueryChange,
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
-                placeholder = {
-                    Text(if (state.mode == DiscoverMode.TOPIC) "topic 名称，例如 android-player" else "关键词")
-                },
+                label = if (state.mode == DiscoverMode.TOPIC) "topic 名称，例如 android-player" else "关键词",
+                useLabelAsPlaceholder = true,
             )
             Spacer(Modifier.height(8.dp))
 
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilterChip(
+                SrChip(
+                    text = "Topic",
                     selected = state.mode == DiscoverMode.TOPIC,
                     onClick = { viewModel.onModeChange(DiscoverMode.TOPIC) },
-                    label = { Text("Topic") },
                 )
-                FilterChip(
+                SrChip(
+                    text = "关键词",
                     selected = state.mode == DiscoverMode.KEYWORD,
                     onClick = { viewModel.onModeChange(DiscoverMode.KEYWORD) },
-                    label = { Text("关键词") },
                 )
             }
 
             if (state.keywords.isNotEmpty()) {
                 Spacer(Modifier.height(10.dp))
-                Text("已保存关键词", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("已保存关键词", fontSize = 11.sp, color = MiuixTheme.colorScheme.onSurfaceVariantSummary)
                 Spacer(Modifier.height(4.dp))
                 Row(modifier = Modifier.horizontalScroll(rememberScrollState())) {
                     state.keywords.forEach { keyword ->
-                        AssistChip(onClick = { viewModel.pickKeyword(keyword) }, label = { Text(keyword) })
+                        SrChip(text = keyword, selected = false, onClick = { viewModel.pickKeyword(keyword) })
                     }
                 }
             }
@@ -124,8 +119,8 @@ fun DiscoverScreen(
             state.error?.let { error ->
                 Spacer(Modifier.height(8.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(error, fontSize = 12.sp, color = MaterialTheme.colorScheme.error, modifier = Modifier.weight(1f))
-                    TextButton(onClick = viewModel::clearError) { Text("关闭") }
+                    Text(error, fontSize = 12.sp, color = MiuixTheme.colorScheme.error, modifier = Modifier.weight(1f))
+                    TextButton(text = "关闭", onClick = viewModel::clearError)
                 }
             }
 
@@ -138,7 +133,7 @@ fun DiscoverScreen(
                 !state.hasSearched -> Text(
                     "搜索使用独立的 search 配额；结果会排除已在监控中的仓库。",
                     fontSize = 12.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                 )
 
                 state.results.isEmpty() -> EmptyState(
@@ -148,7 +143,7 @@ fun DiscoverScreen(
 
                 else -> Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("找到 ${state.results.size} 个候选仓库", fontSize = 12.sp,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        color = MiuixTheme.colorScheme.onSurfaceVariantSummary)
                     state.results.forEach { repo ->
                         DiscoveredRepoCard(
                             repo = repo,
@@ -170,14 +165,14 @@ private fun DiscoveredRepoCard(
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+        colors = CardDefaults.defaultColors(color = MiuixTheme.colorScheme.surfaceVariant),
     ) {
         Column(Modifier.padding(12.dp)) {
             Text(repo.fullName, fontWeight = FontWeight.Bold, fontSize = 13.sp, maxLines = 1,
                 overflow = TextOverflow.Ellipsis)
             repo.description?.let {
                 Spacer(Modifier.height(4.dp))
-                Text(it, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2,
+                Text(it, fontSize = 12.sp, color = MiuixTheme.colorScheme.onSurfaceVariantSummary, maxLines = 2,
                     overflow = TextOverflow.Ellipsis)
             }
             Spacer(Modifier.height(8.dp))
@@ -185,10 +180,10 @@ private fun DiscoveredRepoCard(
                 Text("★ ${repo.stargazerCount}", fontSize = 11.sp)
                 Spacer(Modifier.width(8.dp))
                 repo.language?.let {
-                    Text(it, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(it, fontSize = 11.sp, color = MiuixTheme.colorScheme.onSurfaceVariantSummary)
                     Spacer(Modifier.width(8.dp))
                 }
-                Text(repo.relativePushedAt(), fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(repo.relativePushedAt(), fontSize = 11.sp, color = MiuixTheme.colorScheme.onSurfaceVariantSummary)
                 Spacer(Modifier.weight(1f))
                 Button(onClick = onAdd, enabled = !added) {
                     Text(if (added) "已加入" else "加入监控")

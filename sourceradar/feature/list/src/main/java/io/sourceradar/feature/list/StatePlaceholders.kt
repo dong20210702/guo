@@ -12,12 +12,12 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import top.yukonga.miuix.kmp.basic.Button
+import top.yukonga.miuix.kmp.basic.Card
+import top.yukonga.miuix.kmp.basic.CardDefaults
+import top.yukonga.miuix.kmp.theme.MiuixTheme
+import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.basic.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -29,11 +29,11 @@ import androidx.compose.ui.unit.sp
 
 @Composable
 fun RepoCardSkeleton(modifier: Modifier = Modifier) {
-    val shimmer = MaterialTheme.colorScheme.surfaceVariant
+    val shimmer = MiuixTheme.colorScheme.surfaceVariant
     Card(
         modifier = modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        shape = RoundedCornerShape(12.dp),
+        colors = CardDefaults.defaultColors(color = MiuixTheme.colorScheme.surface),
+        cornerRadius = 12.dp,
     ) {
         Row(modifier = Modifier.padding(12.dp)) {
             Box(Modifier.size(48.dp).clip(RoundedCornerShape(12.dp)).background(shimmer))
@@ -75,19 +75,19 @@ fun EmptyState(
                 title,
                 fontSize = 15.sp,
                 fontWeight = FontWeight.Medium,
-                color = MaterialTheme.colorScheme.onSurface,
+                color = MiuixTheme.colorScheme.onSurface,
                 textAlign = TextAlign.Center,
             )
             Spacer(Modifier.height(6.dp))
             Text(
                 message,
                 fontSize = 12.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                 textAlign = TextAlign.Center,
             )
             if (actionLabel != null && onAction != null) {
                 Spacer(Modifier.height(12.dp))
-                TextButton(onClick = onAction) { Text(actionLabel) }
+                TextButton(text = actionLabel, onClick = onAction)
             }
         }
     }
@@ -97,7 +97,7 @@ fun EmptyState(
 fun ErrorState(message: String, onRetry: () -> Unit) {
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(32.dp)) {
-            Text(message, fontSize = 13.sp, color = MaterialTheme.colorScheme.error, textAlign = TextAlign.Center)
+            Text(message, fontSize = 13.sp, color = MiuixTheme.colorScheme.error, textAlign = TextAlign.Center)
             Spacer(Modifier.height(10.dp))
             Button(onClick = onRetry) { Text("重试") }
         }
