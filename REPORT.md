@@ -1,6 +1,6 @@
-# 源追踪日报 · 2027-01-03 03:06
+# 源追踪日报 · 2027-01-03 03:28
 
-> 数据截至 2027-01-03 03:06（北京时间）｜ 77 个仓库 · 4 个有新 Release
+> 数据截至 2027-01-03 03:28（北京时间）｜ 77 个仓库 · 0 个有新 Release
 
 ## 🔴 需要立刻看（P0 命中 / 复活）
 
@@ -36,7 +36,7 @@
 - 去看：https://github.com/zhaobinghua283-oss/hongguo-pad/commits
 - 产物：https://github.com/zhaobinghua283-oss/hongguo-pad/releases
 
-### Xanerix/guoapp  ★5314  Dart
+### Xanerix/guoapp  ★5315  Dart
 - 01-02 17:49 更新 · 最近提交：`fix(network): 兼容模块仓库和站源请求的系统 DNS Fake-IP 解析`
 - 最新版本：`app-v2.0.7-119` · 01-02 11:56
 - 🎯 命中：`cenc` `解密`
@@ -150,19 +150,18 @@
 
 ## 🟡 有新版本
 
-| 仓库 | 新 tag | 产物 | 时间 |
-|---|---|---|---|
-| [dddmiku/hongguo-tv](https://github.com/dddmiku/hongguo-tv/releases) | `v1.3.33` | `hongguo-tv-1.3.33.APK`, `latest.json` 等 3 个 | 01-03 02:52 |
-| [seanshigit/hongguoTV-livingroom](https://github.com/seanshigit/hongguoTV-livingroom/releases) | `tv-v0.14.52-local` | `hongguotv-0.14.52-local-android8.apk`, `update.json` | 01-03 02:00 |
-| [net900/freeplayer](https://github.com/net900/freeplayer/releases) | `v0.3.6` | `apk-sha256.txt`, `FreePlayer-Android-TV.apk` 等 9 个 | 01-03 01:49 |
-| [kachekakaka/hongguo-personal-releases](https://github.com/kachekakaka/hongguo-personal-releases/releases) | `v0.13.30-HG050` | `Hongguo-Phone-0.13.30-HG050.apk` | 01-02 23:37 |
+本轮没有新 Release。
 
 ## ⚪ 其余动态
 
-- 02:48 · [xycvip/HongGuoTV](https://github.com/xycvip/HongGuoTV) · 59★ · Kotlin · 最近：`fix: 真实 Dialog 窗口测试暴露高缩放下演员与出品方弹窗挤压裁切`
+- 03:26 · [xycvip/HongGuoTV](https://github.com/xycvip/HongGuoTV) · 59★ · Kotlin · 最近：`fix: 演员与出品方续页回调按批次去重，补长文本边界与焦点回归测试`
+- 02:58 · [dddmiku/hongguo-tv](https://github.com/dddmiku/hongguo-tv) · 30★ · Java · 最近：`docs(tv): record 1.3.33 release verification`
+- 01:59 · [seanshigit/hongguoTV-livingroom](https://github.com/seanshigit/hongguoTV-livingroom) · 25★ · Kotlin · 最近：`fix(tv): fix left spine drawer vertical D-pad navigation an…`
+- 01:48 · [net900/freeplayer](https://github.com/net900/freeplayer) · 15★ · Rust · 最近：`Release 0.3.6: Daybreak/Moonrake phone redesign, KikyoWave …`
+- 01-02 23:37 · [kachekakaka/hongguo-personal-releases](https://github.com/kachekakaka/hongguo-personal-releases) · 0★ · RELEASE_ONLY
 - 01-02 23:15 · [heyvye/hongguo-mini](https://github.com/heyvye/hongguo-mini) · 1★ · Kotlin · 最近：`chore: release 1.1.0`
 - 01-02 22:12 · [never88gone/THLRedGuo](https://github.com/never88gone/THLRedGuo) · 476★ · Dart · 最近：`Merge branch 'dev' into main`
-- 01-02 19:23 · [DearLicy/Dramora](https://github.com/DearLicy/Dramora) · 479★ · Dart · 最近：`build(deps): bump actions/upload-pages-artifact from 3 to 4…`
+- 01-02 19:23 · [DearLicy/Dramora](https://github.com/DearLicy/Dramora) · 480★ · Dart · 最近：`build(deps): bump actions/upload-pages-artifact from 3 to 4…`
 - 01-02 18:27 · [OOIUa/hongguo-android](https://github.com/OOIUa/hongguo-android) · 753★ · Kotlin · 最近：`修复首页切回频道时重复加载和浏览位置丢失的问题`
 - 01-02 18:13 · [bobvane/hongguo-tv](https://github.com/bobvane/hongguo-tv) · 1★ · Go · 最近：`feat(v1.1.0): OSD 自动隐藏 3/5/8 默认3秒；全项目遥控焦点按来源恢复重构`
 - 01-02 12:18 · [aston314/hongguo-tv-releases](https://github.com/aston314/hongguo-tv-releases) · 2460★ · JavaScript · 最近：`Document macOS and Windows desktop downloads`
@@ -178,6 +177,7 @@
 
 <details><summary>本轮被拒绝的新候选（31）</summary>
 
+- `dddmiku/hongguo-desktop` — 精确黑名单（用户判定无关）
 - `9100synb/hongguo-duanju` — 未命中安卓客户端信号（严格只留安卓）
 - `keance1/hongguo-mac` — 命中桌面版信号「macos」（无安卓版本）
 - `margbug01/MyDouyin` — 精确黑名单（用户判定无关）
@@ -185,7 +185,6 @@
 - `AaronHsuu/hongguo-radar-cloud` — 精确黑名单（用户判定无关）
 - `jackotom/hongguo-drama` — 精确黑名单（用户判定无关）
 - `qaqmin/GuoTelly-iOS` — 未命中安卓客户端信号（严格只留安卓）
-- `KEJIYUNB/hongguo` — 精确黑名单（用户判定无关）
 - `N-o-c-t-i-s/fanqie-audio-decrypt` — 未命中安卓客户端信号（严格只留安卓）
 - `m314dev/m314dl` — 精确黑名单（用户判定无关）
 - `ChenRue/sodamusic-cache-dumper` — 命中桌面版信号「macos」（无安卓版本）
